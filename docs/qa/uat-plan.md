@@ -99,6 +99,26 @@ Each scenario lists steps and the expected result. Record pass/fail, device, bui
 2. Use VoiceOver (iOS) and TalkBack (Android) to request an item. **Expected:** every button is announced.
 3. Run the web build at 360 px width. **Expected:** no horizontal scrolling or clipped buttons.
 
+### UAT-14 Automatic payout after 48 h (AC-LOAN-4a to 4d)
+1. During a loan, Bertil confirms return; Anna does nothing.
+2. **Expected:** Anna is notified with the objection deadline. On staging, fast-forward the clock 47 h: no payout. Fast-forward to 48 h: Bertil is paid once.
+3. Repeat, but Anna taps "Invänd" within 48 h. **Expected:** loan is disputed, no payout.
+
+### UAT-15 Looking for, waitlist and groups (AC-WANT, AC-RES, AC-GRP)
+1. Fredrik posts "Söker: tältsäng". Bertil answers with a new listing. **Expected:** Fredrik is notified and can request it.
+2. Anna joins the waitlist for a booked ladder; the booking is cancelled. **Expected:** Anna is notified.
+3. Bertil creates group "BRF Linden", invites Anna, and posts a group-only drill. **Expected:** Anna sees it; Cecilia does not, even via a direct link.
+
+### UAT-16 Moderation and terms (AC-MOD, AC-TERMS)
+1. Try to list "luftgevär". **Expected:** blocked or flagged.
+2. Report a listing; as admin, hide it. **Expected:** gone from search; action logged.
+3. Publish new terms. **Expected:** users must accept on next launch.
+4. Open the FAQ signed out, in both languages.
+
+### UAT-17 Settings (AC-SET)
+1. Switch to English; restart; sign in on another device. **Expected:** English everywhere, including the next push.
+2. Set Dark, then System, and toggle OS dark mode. **Expected:** the app follows live; maps and date pickers are readable.
+
 ## Bug severity
 
 | Severity | Meaning | Example |

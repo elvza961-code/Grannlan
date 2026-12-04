@@ -87,9 +87,11 @@ See [loan-state-machine.md](loan-state-machine.md) for the transaction types.
 | AC-PTS-9 | Must: declining, cancelling or expiring a REQUESTED loan creates no ledger rows. | I |
 | AC-PTS-10 | Must: a user cannot request their own listing. | I |
 | AC-PTS-11 | Must: the balance shown in the app equals the sum of the user's ledger rows. A reconciliation job/query finds zero mismatches across all users. | I |
-| AC-PTS-12 | Must: conservation. Sum of all users' (available + held) = sum of `SIGNUP_GRANT` + sum of `ADMIN_ADJUST`. Checked by a test after every integration test run. | I |
+| AC-PTS-12 | Must: conservation. Sum of all users' (available + held) = sum of `SIGNUP_GRANT` + `BONUS` + `ADMIN_ADJUST`. Checked by a test after every integration test run. | I |
 | AC-PTS-13 | Must: ledger rows cannot be updated or deleted by the API. Corrections are new `ADMIN_ADJUST` rows with a reason and actor. | I |
 | AC-PTS-14 | Must: no client-supplied field can set a balance or a transaction amount. | I |
+| AC-PTS-16 | Must: bonuses. First-listing bonus is paid once per user (not again after deleting and re-creating a listing); 5-star-return bonus is paid once per loan. Amounts come from server config, not the client. | I |
+| AC-PTS-17 | Should: an admin dashboard shows total points in circulation, points created via bonuses per week, and the share of users with 0 points, so the economy can be tuned. | I |
 | AC-PTS-15 | Should: the user can see their transaction history with date, item, counterparty and amount. | E |
 
 ## 6. Loan flow (LOAN)
@@ -99,7 +101,11 @@ See [loan-state-machine.md](loan-state-machine.md) for the transaction types.
 | AC-LOAN-1 | Must: every transition in the [state machine](loan-state-machine.md) works and produces the listed ledger effect. | I |
 | AC-LOAN-2 | Must: every transition not in the table is refused (409) and changes nothing, e.g. confirm return on REQUESTED, accept on CANCELLED, borrower accepting their own request. | I |
 | AC-LOAN-3 | Must: only the lender can accept/decline; only the borrower can cancel a REQUESTED loan; only the two participants can confirm handover/return or open a dispute. | I |
-| AC-LOAN-4 | Must: handover and return each need confirmation from both parties. One confirmation alone does not change state. | I, E |
+| AC-LOAN-4 | Must: handover needs confirmation from both parties. One confirmation alone does not change state. | I, E |
+| AC-LOAN-4a | Must: payout happens when both confirm the return, or 48 h after the lender confirms if the borrower has not objected. A borrower confirmation alone never pays out. | I |
+| AC-LOAN-4b | Must: at 47 h 59 m after lender confirmation no payout has happened; at 48 h the job pays exactly once, even if the job runs twice or the borrower confirms at the same moment. | I |
+| AC-LOAN-4c | Must: a borrower objection within the 48 h moves the loan to DISPUTED and blocks the automatic payout; an objection after payout is refused. | I |
+| AC-LOAN-4d | Must: the borrower is notified when the lender confirms return, with the deadline to object shown in local time. | I, E |
 | AC-LOAN-5 | Must: unanswered requests expire after 48 h (Q4) and accepted loans with no handover by start date + 48 h are cancelled with `RELEASE`. | I |
 | AC-LOAN-6 | Must: a chat thread opens when a request is created, visible only to the two participants. | I, E |
 | AC-LOAN-7 | Must: after RETURNED, each party can rate the other once (1–5 stars, optional comment). Ratings are visible on profiles after both rate or after 14 days. | I, E |
@@ -133,3 +139,63 @@ See [loan-state-machine.md](loan-state-machine.md) for the transaction types.
 | AC-UX-3 | Must: text contrast meets WCAG 2.1 AA; all interactive elements have accessible labels; tap targets ≥ 44×44 pt. | E, M |
 | AC-UX-4 | Must: the app works on iOS 16+, Android 10+, and the latest two versions of Chrome, Safari, Firefox and Edge, at 360 px width up to desktop. | M |
 | AC-UX-5 | Should: every network action shows loading, success and error states; offline shows a clear message instead of a blank screen. | E |
+
+## 10. "Looking for" posts (WANT)
+
+| ID | Criterion | Layer |
+|---|---|---|
+| AC-WANT-1 | Must: a verified user can post a request for an item (title, category, optional dates, optional max points). | I, E |
+| AC-WANT-2 | Must: posts are visible only to users within 5 km (same rules as AC-SRCH-1, 2, 5, 9). | I |
+| AC-WANT-3 | Must: a neighbour can answer by linking an existing or new listing; the poster is notified and can request it through the normal loan flow. | I, E |
+| AC-WANT-4 | Must: posts expire after 14 days and can be closed by the author; closed posts disappear from feeds. | I |
+| AC-WANT-5 | Must: banned-item rules (AC-MOD-1) apply to posts too. | I |
+
+## 11. Reservations calendar and waitlist (RES)
+
+| ID | Criterion | Layer |
+|---|---|---|
+| AC-RES-1 | Must: each listing shows a calendar with available, booked (accepted/on loan) and unavailable days. | E |
+| AC-RES-2 | Must: future bookings follow AC-DATE-1 to 7; the calendar never offers a booked day. | I, E |
+| AC-RES-3 | Must: a user can join the waitlist for a booked period. If that loan is cancelled, waitlisted users are notified in join order. | I |
+| AC-RES-4 | Must: joining the waitlist holds no points; points are held only on accept. | I |
+| AC-RES-5 | Should: a user can leave the waitlist and does not get further notifications. | I |
+| AC-RES-6 | Should: a maximum booking horizon (default 90 days ahead) is enforced. | I |
+
+## 12. Rules and moderation (MOD)
+
+| ID | Criterion | Layer |
+|---|---|---|
+| AC-MOD-1 | Must: a configurable banned list (e.g. weapons, medicines, alcohol, tobacco) blocks matching categories and flags matching keywords in titles/descriptions on create and edit. | I |
+| AC-MOD-2 | Must: an admin view lists reports with the reported item/user, reason, reporter and date, and lets admins hide a listing, warn, suspend or ban a user, and resolve disputes. | I, E |
+| AC-MOD-3 | Must: admin endpoints return 403 for non-admins. Every admin action is logged with actor, time and reason. | I |
+| AC-MOD-4 | Must: a suspended user cannot sign in to list, request or chat; their listings are hidden; their active loans can still be completed. | I |
+
+## 13. Terms of use and FAQ (TERMS)
+
+| ID | Criterion | Layer |
+|---|---|---|
+| AC-TERMS-1 | Must: sign-up requires accepting the terms and privacy policy; the accepted version and time are stored. | I, E |
+| AC-TERMS-2 | Must: when the terms change, users must accept the new version on next launch before continuing. | I, E |
+| AC-TERMS-3 | Must: the terms state who is responsible for damage or loss and how disputes are handled, and are reachable from settings and from the loan screen. | M |
+| AC-TERMS-4 | Must: an FAQ page in Swedish and English covers points, the 48 h payout rule, disputes, privacy and BankID, reachable from settings and without signing in. | E, M |
+
+## 14. Neighbourhood groups (GRP)
+
+| ID | Criterion | Layer |
+|---|---|---|
+| AC-GRP-1 | Must: a user can create a group (e.g. a BRF) and invite members via link or code. | I, E |
+| AC-GRP-2 | Must: a listing can be shown to everyone within 5 km or only to selected groups. | I |
+| AC-GRP-3 | Must: group-only listings never appear to non-members, including through search, direct link or API. | I |
+| AC-GRP-4 | Must: group membership does not bypass the 5 km rule for public listings (decide with Elvis whether group listings ignore distance; default: they still require 5 km). | I |
+| AC-GRP-5 | Must: group admins can remove members; removed members lose access to group-only listings immediately, without affecting loans in progress. | I |
+
+## 15. Settings: language and dark mode (SET)
+
+| ID | Criterion | Layer |
+|---|---|---|
+| AC-SET-1 | Must: settings let the user pick Swedish or English. The change applies immediately on every screen without restarting, and persists across restarts and devices (saved to the account). | E |
+| AC-SET-2 | Must: on first launch the language follows the device language if Swedish or English, otherwise Swedish. | E |
+| AC-SET-3 | Must: emails and push notifications use the user's chosen language. | I |
+| AC-SET-4 | Must: dark mode offers Light, Dark and System. System follows the OS setting and updates live when the OS changes. | E |
+| AC-SET-5 | Must: every screen, including maps, date pickers, modals and empty states, is readable in dark mode and meets WCAG AA contrast. | E, M |
+| AC-SET-6 | Should: dates and numbers are formatted for the chosen language (e.g. "4 dec" vs "Dec 4"). | U |
