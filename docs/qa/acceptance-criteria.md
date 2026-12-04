@@ -118,6 +118,7 @@ See [loan-state-machine.md](loan-state-machine.md) for the transaction types.
 | AC-LOAN-6 | Must: a chat thread opens when a request is created, visible only to the two participants. | I, E |
 | AC-LOAN-7 | Must: after RETURNED, each party can rate the other once (1–5 stars, optional comment). Ratings are visible on profiles after both rate or after 14 days. | I, E |
 | AC-LOAN-9 | Must: lost-item process. Resolving a dispute as LOST pays the lender, pauses the listing, flags the borrower for admin review, and is explained in the terms and FAQ. | I, M |
+| AC-LOAN-10 | Must: a borrower with an open dispute cannot create new loan requests (error `open_dispute`) until it is resolved (terms §7). | I |
 | AC-LOAN-8 | Must: an open dispute keeps points held until an admin resolves it. | I |
 
 ## 7. Trust, safety and privacy (SAFE)
