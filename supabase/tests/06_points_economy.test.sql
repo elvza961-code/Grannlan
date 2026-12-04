@@ -13,6 +13,7 @@ begin
   values (v_id, lower(p_name) || '-' || v_id || '@test.grannlan.se',
           case when p_verified then now() end, jsonb_build_object('display_name', p_name));
   insert into public.user_locations (user_id, lat, lng) values (v_id, p_lat, p_lng);
+  update public.profiles set birth_date = date '1990-01-01' where id = v_id;
   return v_id;
 end $$;
 
