@@ -86,6 +86,26 @@ export const lightColors = {
       fg: palette.ink600,
       label: { sv: 'Avbruten', en: 'Cancelled' },
     },
+    returnPending: {
+      bg: palette.amber100,
+      fg: palette.amber800,
+      label: { sv: 'Väntar på bekräftelse', en: 'Return pending' },
+    },
+    disputed: {
+      bg: palette.red100,
+      fg: palette.red900,
+      label: { sv: 'Tvist', en: 'Disputed' },
+    },
+    expired: {
+      bg: palette.sand200,
+      fg: palette.ink900,
+      label: { sv: 'Utgången', en: 'Expired' },
+    },
+    lost: {
+      bg: palette.red100,
+      fg: palette.red900,
+      label: { sv: 'Förlorad', en: 'Lost' },
+    },
     overdue: {
       bg: palette.red100,
       fg: palette.red900,
@@ -170,6 +190,26 @@ export const darkColors = {
       bg: darkPalette.surfaceSunken,
       fg: darkPalette.textMuted,
       label: lightColors.status.cancelled.label,
+    },
+    returnPending: {
+      bg: darkPalette.pointsSoft,
+      fg: darkPalette.onPointsSoft,
+      label: lightColors.status.returnPending.label,
+    },
+    disputed: {
+      bg: darkPalette.dangerSoft,
+      fg: darkPalette.onDangerSoft,
+      label: lightColors.status.disputed.label,
+    },
+    expired: {
+      bg: darkPalette.surfaceSunken,
+      fg: darkPalette.text,
+      label: lightColors.status.expired.label,
+    },
+    lost: {
+      bg: darkPalette.dangerSoft,
+      fg: darkPalette.onDangerSoft,
+      label: lightColors.status.lost.label,
     },
     overdue: {
       bg: darkPalette.dangerSoft,
