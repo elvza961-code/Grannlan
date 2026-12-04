@@ -141,7 +141,7 @@ Each scenario lists steps and the expected result. Record pass/fail, device, bui
 3. Set OS text size to maximum and run UAT-03 with a screen reader. **Expected:** completes, nothing clipped.
 
 ### UAT-21 Economy rules (AC-PTS-16, 18, 19, 20)
-1. As Greta (new, 10 points), create 4 listings. **Expected:** +3, +3, +3, then nothing; balance 19.
+1. As Greta (new, 10 points), create 4 listings. **Expected:** no bonus yet. Lend each one once and complete the returns. **Expected:** +3 for each of the first 3 listings on top of the payout, nothing for the 4th; a second loan of the same listing pays no bonus; a loan resolved as lost pays no bonus.
 2. On staging, set Fredrik to 4 points and run the monthly top-up twice. **Expected:** +2 once; balance 6.
 3. Karin (98) lends a drill (6) and the return completes. **Expected:** Karin ends at 100, the borrower is charged 6, and history shows that 4 points were not credited because of the cap. Repeat with Karin at exactly 100. **Expected:** the return still completes with 0 credited.
 4. Try to list an item without an estimated value. **Expected:** refused; with a value it is accepted.
