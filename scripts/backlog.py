@@ -121,7 +121,8 @@ epic('REL', 'Quality and release', 'Ship to the App Store, Google Play and the w
 t('Integration tests for ledger and concurrency (pgTAP)', 'QA', 'M1', ['No double spend, idempotency and overlap tests run against real Postgres in CI'], refs='AC-PTS-2 to 8, AC-DATE-3, 4', deps='GL-36', prio='P0')
 t('End-to-end tests for the core loop', 'QA', 'M1', ['Sign up, list, search, request, accept, hand over, return, rate on web'], refs='AC-UX-2', deps='GL-42')
 t('UAT round with personas', 'QA', 'M2', ['Run docs/qa/uat-plan.md on staging; log findings as tickets'], deps='GL-9, GL-11')
-t('Store listings, icons and release builds', 'LA', 'M3', ['App Store and Google Play listings, privacy labels, production EAS builds, web hosting'], deps='GL-9', prio='P1')
+t('Store listings and privacy forms', 'LA', 'M3', ['App Store and Google Play listing copy, screenshots plan, privacy labels / data safety forms, age rating'], deps='GL-9', prio='P1')
+t('App icons, splash and production release builds', 'H', 'M3', ['Final icon and splash from the design tokens', 'Production EAS builds and store submission profiles; production web hosting'], deps='GL-9, GL-12', prio='P1', id=78)
 t('Neighborhood-by-neighborhood launch plan', 'LA', 'M3', ['Pick the first neighborhood and a target of seeded real listings before opening', 'Invite flow, local outreach and success metrics (items per km², loans per week) per area', 'Criteria for opening the next neighborhood'], deps='GL-58, GL-70', prio='P0', id=76)
 t('Seed the first neighborhood with real listings', 'LA', 'M3', ['Target number of real listings in place before invitations go out', 'Admin tooling or script to onboard seed lenders'], deps='GL-76, GL-30', prio='P0', id=77)
 
@@ -139,7 +140,7 @@ n = sum(len(e['tickets']) for e in epics)
 # listings, search within the distance cap, the loan flow with points, chat and settings,
 # plus what those need to work and to launch. Everything else is post-launch.
 MVP = {*range(1, 23), 24, 25, 26, 27, 30, 31, 32, 33, 34, 35, *range(36, 44), 44, 45, 46, 47, 48,
-       50, 51, 53, 54, 55, 58, 68, 69, 70, 71, *range(72, 78)}
+       50, 51, 53, 54, 55, 58, 68, 69, 70, 71, *range(72, 79)}
 for e in epics:
     for x in e['tickets']:
         num = int(x['id'][3:])
