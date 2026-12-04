@@ -317,8 +317,8 @@ Acceptance criteria: AC-PTS-15
 
 Fullstack · MVP · M1 · P1
 
-- [ ] Paid once per listing slot, not again after deleting and re-creating
-- [ ] Values match packages/shared/src/economy.ts
+- [ ] Paid when the listing completes its first loan, not at creation
+- [ ] At most 3 listings per user and once per listing; values match packages/shared/src/economy.ts
 
 Acceptance criteria: AC-PTS-16
 

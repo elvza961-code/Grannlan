@@ -7,7 +7,10 @@
 export const TOPUP_FLOOR = 6;
 export const TOPUP_AMOUNT = 3;
 
-/** Listing bonus: +3 points for each of a user's first 3 listings (paid once per listing slot). */
+/**
+ * Listing bonus: +3 points for each of a user's first 3 listings, paid when that listing
+ * completes its first loan (not at creation), at most once per listing.
+ */
 export const LISTING_BONUS_POINTS = 3;
 export const LISTING_BONUS_COUNT = 3;
 
@@ -20,7 +23,7 @@ export function monthlyTopUp(balance: number): number {
   return Math.min(TOPUP_AMOUNT, TOPUP_FLOOR - balance);
 }
 
-/** Bonus for creating the user's nth listing ever (1-based), counting deleted ones too. */
+/** Bonus when a listing completes its first loan, given that `nthListing` (1-based) listing bonuses would then have been earned by the user. */
 export function listingBonus(nthListing: number): number {
   return nthListing >= 1 && nthListing <= LISTING_BONUS_COUNT ? LISTING_BONUS_POINTS : 0;
 }
