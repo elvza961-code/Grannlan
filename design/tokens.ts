@@ -30,7 +30,7 @@ export const palette = {
   red100: '#FBE7E5',
 } as const;
 
-export const colors = {
+export const lightColors = {
   bg: palette.sand100,
   surface: palette.white,
   surfaceSunken: palette.sand200,
@@ -61,6 +61,66 @@ export const colors = {
     overdue: { bg: palette.red100, fg: palette.red900, label: { sv: 'Försenad', en: 'Overdue' } },
   },
 } as const;
+
+export const darkPalette = {
+  bg: '#0F1512',
+  surface: '#18201C',
+  surfaceSunken: '#222B26',
+  placeholder: '#2A332E',
+  border: '#2C3631',
+  borderStrong: '#3A4540',
+  text: '#ECEFEA',
+  textMuted: '#A3ADA7',
+  primary: '#4FB283',
+  primaryPressed: '#7FCFA6',
+  primarySoft: '#1C3A2B',
+  onPrimarySoft: '#9ED9B9',
+  pointsSoft: '#3A2F14',
+  onPointsSoft: '#F7CF7A',
+  infoSoft: '#1D2A4A',
+  onInfoSoft: '#A9C0F5',
+  dangerSoft: '#3D1C1A',
+  onDangerSoft: '#F2A39D',
+} as const;
+
+export const darkColors = {
+  bg: darkPalette.bg,
+  surface: darkPalette.surface,
+  surfaceSunken: darkPalette.surfaceSunken,
+  placeholder: darkPalette.placeholder,
+  border: darkPalette.border,
+  borderStrong: darkPalette.borderStrong,
+  text: darkPalette.text,
+  textMuted: darkPalette.textMuted,
+  textOnPrimary: darkPalette.bg,
+  primary: darkPalette.primary,
+  primaryPressed: darkPalette.primaryPressed,
+  primarySoft: darkPalette.primarySoft,
+  onPrimarySoft: darkPalette.onPrimarySoft,
+  points: palette.amber500,
+  pointsSoft: darkPalette.pointsSoft,
+  onPointsSoft: darkPalette.onPointsSoft,
+  info: '#7FA2F0',
+  danger: '#F2A39D',
+  overlay: 'rgba(0,0,0,0.6)',
+  status: {
+    available: { bg: darkPalette.primarySoft, fg: darkPalette.onPrimarySoft, label: lightColors.status.available.label },
+    requested: { bg: darkPalette.pointsSoft, fg: darkPalette.onPointsSoft, label: lightColors.status.requested.label },
+    accepted: { bg: darkPalette.primarySoft, fg: darkPalette.onPrimarySoft, label: lightColors.status.accepted.label },
+    active: { bg: darkPalette.infoSoft, fg: darkPalette.onInfoSoft, label: lightColors.status.active.label },
+    completed: { bg: darkPalette.surfaceSunken, fg: darkPalette.text, label: lightColors.status.completed.label },
+    declined: { bg: darkPalette.dangerSoft, fg: darkPalette.onDangerSoft, label: lightColors.status.declined.label },
+    cancelled: { bg: darkPalette.surfaceSunken, fg: darkPalette.textMuted, label: lightColors.status.cancelled.label },
+    overdue: { bg: darkPalette.dangerSoft, fg: darkPalette.onDangerSoft, label: lightColors.status.overdue.label },
+  },
+} as const;
+
+export type ColorScheme = 'light' | 'dark';
+export type ColorSchemePreference = 'system' | ColorScheme;
+export type Colors = typeof lightColors | typeof darkColors;
+
+/** Light colors; kept as the default export name for convenience. */
+export const colors = lightColors;
 
 export const fonts = {
   display: 'SpaceGrotesk_700Bold',
@@ -93,6 +153,7 @@ export const shadow = {
   sheet: { shadowColor: '#17211C', shadowOpacity: 0.14, shadowRadius: 24, shadowOffset: { width: 0, height: -6 }, elevation: 12 },
 } as const;
 
+/** Read the distance limit from MAX_DISTANCE_KM in app config; this is the design default. */
 export const layout = {
   screenPaddingX: space[5],
   minTouch: 44,
@@ -112,6 +173,17 @@ export const motion = {
   easing: 'cubic-bezier(0.2, 0, 0, 1)',
 } as const;
 
-export const theme = { palette, colors, fonts, typography, space, radius, shadow, layout, motion } as const;
-export type Theme = typeof theme;
+const base = { palette, fonts, typography, space, radius, shadow, layout, motion } as const;
+
+export function getTheme(scheme: ColorScheme) {
+  return { ...base, scheme, colors: scheme === 'dark' ? darkColors : lightColors };
+}
+
+/** Resolve the user's setting ("System", "Ljust", "Mörkt") against the OS scheme. */
+export function resolveScheme(pref: ColorSchemePreference, system: ColorScheme | null | undefined): ColorScheme {
+  return pref === 'system' ? (system ?? 'light') : pref;
+}
+
+export const theme = getTheme('light');
+export type Theme = ReturnType<typeof getTheme>;
 export default theme;
