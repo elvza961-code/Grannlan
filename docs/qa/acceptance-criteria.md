@@ -1,0 +1,135 @@
+# Acceptance criteria
+
+Format: each criterion has an ID, is written so a test can pass or fail it, and is tagged with the lowest test layer that should cover it: **U** unit, **I** integration (API + real DB), **E** end-to-end (web or mobile UI), **M** manual/UAT only.
+
+"Must" = release blocker. "Should" = fix before public launch.
+
+---
+
+## 1. Accounts and authentication (AUTH)
+
+| ID | Criterion | Layer |
+|---|---|---|
+| AC-AUTH-1 | Must: a visitor who is not signed in can see only the landing, sign-up and sign-in screens. Every listing, profile, loan and points endpoint returns 401 without a valid session. | I, E |
+| AC-AUTH-2 | Must: sign-up with email requires a valid email, a password of at least 10 characters, name, and home address. Missing or invalid fields show an inline error and create no account. | I, E |
+| AC-AUTH-3 | Must: an email already registered (case-insensitive, trimmed) cannot register again. The error does not reveal whether the email exists to an unauthenticated caller beyond the sign-up form's standard message. | I |
+| AC-AUTH-4 | Must: an account cannot list, request or lend until its email is verified (and BankID completed, if BankID is enabled). | I, E |
+| AC-AUTH-5 | Must: the 10-point `SIGNUP_GRANT` is created exactly once, at verification, never at unverified sign-up. Re-verifying, re-logging in or re-sending the email does not grant again. | I |
+| AC-AUTH-6 | Must (BankID): one personal identity number can be linked to only one account. A second account attempting the same BankID is refused. This blocks farming the 10-point grant. | I |
+| AC-AUTH-7 | Must: passwords are stored hashed (bcrypt/argon2/scrypt), never in plain text or reversible form, and never logged. | U, code review |
+| AC-AUTH-8 | Must: sign-in with wrong credentials gives one generic error. After 5 failures in 15 minutes the account or IP is rate-limited. | I |
+| AC-AUTH-9 | Must: password reset sends a single-use link that expires within 1 hour. Using it signs out all other sessions. | I |
+| AC-AUTH-10 | Must: sign-out invalidates the session/refresh token server side; reusing it returns 401. | I |
+| AC-AUTH-11 | Must: a user can only read and change their own profile, listings, loans and ledger. Changing an id in the URL or payload to another user's returns 403/404. | I |
+| AC-AUTH-12 | Must: the user's exact home address and coordinates are never returned by any API to another user. | I |
+| AC-AUTH-13 | Should: sessions persist across app restarts on iOS/Android and survive a browser refresh on web. | E |
+
+## 2. Listings and points catalog (LIST)
+
+| ID | Criterion | Layer |
+|---|---|---|
+| AC-LIST-1 | Must: the catalog contains item types with fixed integer points ≥ 1 (e.g. screwdriver 3, drill 6, ladder 8, folding chair 2, trailer 20). | U |
+| AC-LIST-2 | Must: creating a listing requires a title, a catalog item type, at least one photo, condition and an availability range. The point cost is set from the chosen item type (see Q1). | I, E |
+| AC-LIST-3 | Must: the API rejects a listing whose cost is missing, zero, negative, non-integer, or differs from the catalog value (while Q1 default holds), even if the client sends it. | I |
+| AC-LIST-4 | Must: availability "from" must be today or later and "to" must be on or after "from". | U, I |
+| AC-LIST-5 | Must: an owner can edit, pause and remove their listing. Paused and removed listings disappear from search within one refresh. | I, E |
+| AC-LIST-6 | Must: a listing with an accepted or on-loan loan cannot be removed; it can only be paused. Editing it does not change the cost of loans already requested. | I |
+| AC-LIST-7 | Should: photos are resized/compressed on upload, and EXIF location data is stripped. | I |
+| AC-LIST-8 | Must: a user cannot edit, pause or remove another user's listing. | I |
+
+## 3. Search, filter and proximity (SRCH)
+
+Distance is the great-circle (haversine) distance between the searcher's verified home location and the listing owner's verified home location, computed **on the server**.
+
+| ID | Criterion | Layer |
+|---|---|---|
+| AC-SRCH-1 | Must: results never include a listing more than 5.000 km from the searcher, whatever radius the client sends (e.g. `radius=50` is clamped to 5 or rejected). | I |
+| AC-SRCH-2 | Must: boundary. A listing at 4.99 km is included, at exactly 5.00 km is included, at 5.01 km is excluded. | U, I |
+| AC-SRCH-3 | Must: the radius control offers values up to 5 km (e.g. 0.5, 1, 2, 5) and the results match the chosen radius. | E |
+| AC-SRCH-4 | Must: the distance shown on each result is rounded (e.g. to 100 m) and is within 10% or 200 m of the true distance, whichever is larger. | U |
+| AC-SRCH-5 | Must: the map shows an approximate location only. The shown point is offset from the real address by 150–400 m, and the offset is stable per listing (the same on every request) so it cannot be averaged out. No API response contains exact coordinates of another user. | I |
+| AC-SRCH-6 | Must: free-text search on item matches title and category, case-insensitive, including Swedish characters å, ä, ö ("såg" finds "Såg" and "Bågsåg"). | I |
+| AC-SRCH-7 | Must: category filter returns only listings in that category. | I |
+| AC-SRCH-8 | Must: date filter "borrow from X to Y" returns only listings whose availability range fully contains [X, Y] and that have no accepted or on-loan loan overlapping [X, Y]. | I |
+| AC-SRCH-9 | Must: the searcher's own listings, paused/removed listings, and listings by users they have blocked or who blocked them are excluded. | I |
+| AC-SRCH-10 | Must: filters combine with AND. Clearing a filter restores the wider result set. | I, E |
+| AC-SRCH-11 | Should: an empty result shows a helpful empty state (e.g. "Inga saker inom 2 km. Prova 5 km."). | E |
+| AC-SRCH-12 | Should: search responds in under 1 s at p95 with 10,000 listings in the 5 km area. | performance |
+
+## 4. Date availability and booking (DATE)
+
+Dates are calendar days in **Europe/Stockholm**, inclusive at both ends.
+
+| ID | Criterion | Layer |
+|---|---|---|
+| AC-DATE-1 | Must: a request's [from, to] must lie inside the listing's availability range. | U, I |
+| AC-DATE-2 | Must: a request cannot start in the past, and "to" must be ≥ "from". | U, I |
+| AC-DATE-3 | Must: two loans on the same listing that are ACCEPTED or ON_LOAN can never overlap. A loan 1–3 Jan and another 3–5 Jan overlap (inclusive) and the second is refused at accept. 1–3 and 4–5 do not overlap. | U, I |
+| AC-DATE-4 | Must: if two overlapping requests are accepted at the same moment (concurrent requests), exactly one succeeds and the other returns a conflict. Enforced in the database (constraint or lock), not only in app code. | I |
+| AC-DATE-5 | Must: when a request is accepted, other pending requests that overlap it are automatically declined, and those borrowers are notified. | I |
+| AC-DATE-6 | Must: the date picker disables dates outside availability and dates already booked. | E |
+| AC-DATE-7 | Must: dates are correct across the DST changes (last Sunday of March and October) and for a user whose device is set to another time zone. | U |
+
+## 5. Point ledger (PTS)
+
+See [loan-state-machine.md](loan-state-machine.md) for the transaction types.
+
+| ID | Criterion | Layer |
+|---|---|---|
+| AC-PTS-1 | Must: a new verified user has available = 10, held = 0, and exactly one ledger row (`SIGNUP_GRANT`, +10). | I |
+| AC-PTS-2 | Must: **no negative balance.** No sequence of API calls can make available or held < 0. Enforced with a database CHECK constraint or equivalent, in addition to app logic. | U, I |
+| AC-PTS-3 | Must: a request is refused if the borrower's available balance < listing cost, with a clear message ("Du har 4 poäng, lånet kostar 6"). | I, E |
+| AC-PTS-4 | Must: **correct hold.** On accept, borrower available decreases by cost and held increases by cost, in the same transaction as the state change. Lender balance is unchanged. | I |
+| AC-PTS-5 | Must: **correct release.** Cancelling an ACCEPTED loan (by either party or by timeout) returns exactly cost from held to available for the borrower. | I |
+| AC-PTS-6 | Must: **correct payout.** When the second party confirms return, borrower held decreases by cost and lender available increases by cost. Total points in the system are unchanged by the loan. | I |
+| AC-PTS-7 | Must: **no double spend.** A borrower with 6 points and two pending 6-point requests: if both lenders accept concurrently, exactly one accept succeeds; the other fails with "insufficient points" and the request stays REQUESTED (or is declined), and the borrower ends with available 0, held 6. | I |
+| AC-PTS-8 | Must: **idempotency.** Submitting accept, cancel, confirm handover or confirm return twice (double tap, network retry) applies its ledger effect once. | I |
+| AC-PTS-9 | Must: declining, cancelling or expiring a REQUESTED loan creates no ledger rows. | I |
+| AC-PTS-10 | Must: a user cannot request their own listing. | I |
+| AC-PTS-11 | Must: the balance shown in the app equals the sum of the user's ledger rows. A reconciliation job/query finds zero mismatches across all users. | I |
+| AC-PTS-12 | Must: conservation. Sum of all users' (available + held) = sum of `SIGNUP_GRANT` + sum of `ADMIN_ADJUST`. Checked by a test after every integration test run. | I |
+| AC-PTS-13 | Must: ledger rows cannot be updated or deleted by the API. Corrections are new `ADMIN_ADJUST` rows with a reason and actor. | I |
+| AC-PTS-14 | Must: no client-supplied field can set a balance or a transaction amount. | I |
+| AC-PTS-15 | Should: the user can see their transaction history with date, item, counterparty and amount. | E |
+
+## 6. Loan flow (LOAN)
+
+| ID | Criterion | Layer |
+|---|---|---|
+| AC-LOAN-1 | Must: every transition in the [state machine](loan-state-machine.md) works and produces the listed ledger effect. | I |
+| AC-LOAN-2 | Must: every transition not in the table is refused (409) and changes nothing, e.g. confirm return on REQUESTED, accept on CANCELLED, borrower accepting their own request. | I |
+| AC-LOAN-3 | Must: only the lender can accept/decline; only the borrower can cancel a REQUESTED loan; only the two participants can confirm handover/return or open a dispute. | I |
+| AC-LOAN-4 | Must: handover and return each need confirmation from both parties. One confirmation alone does not change state. | I, E |
+| AC-LOAN-5 | Must: unanswered requests expire after 48 h (Q4) and accepted loans with no handover by start date + 48 h are cancelled with `RELEASE`. | I |
+| AC-LOAN-6 | Must: a chat thread opens when a request is created, visible only to the two participants. | I, E |
+| AC-LOAN-7 | Must: after RETURNED, each party can rate the other once (1–5 stars, optional comment). Ratings are visible on profiles after both rate or after 14 days. | I, E |
+| AC-LOAN-8 | Must: an open dispute keeps points held until an admin resolves it. | I |
+
+## 7. Trust, safety and privacy (SAFE)
+
+| ID | Criterion | Layer |
+|---|---|---|
+| AC-SAFE-1 | Must: users can report a listing or user with a reason; reports reach an admin queue. | I |
+| AC-SAFE-2 | Must: blocking hides each user's listings from the other, prevents new requests and chat between them, and does not cancel loans already in progress. | I |
+| AC-SAFE-3 | Must (GDPR): a user can export their data (profile, listings, loans, ledger, messages) as a machine-readable file. | I |
+| AC-SAFE-4 | Must (GDPR): a user with no active loans can delete their account. Personal data is removed or anonymised; ledger rows are kept with the user anonymised so totals still reconcile. | I |
+| AC-SAFE-5 | Must: user-supplied text (titles, descriptions, chat) is escaped on display; no script injection on web. | I, E |
+
+## 8. Notifications (NOTIF)
+
+| ID | Criterion | Layer |
+|---|---|---|
+| AC-NOTIF-1 | Must: the lender gets a push (and email if push is off) on a new request; the borrower gets one on accept/decline/expire. | I, M |
+| AC-NOTIF-2 | Must: both parties get a reminder the day before the loan's end date. | I |
+| AC-NOTIF-3 | Should: tapping a notification opens the right loan or chat. | E, M |
+| AC-NOTIF-4 | Should: users can turn off each notification type except security emails. | E |
+
+## 9. Design, accessibility and language (UX)
+
+| ID | Criterion | Layer |
+|---|---|---|
+| AC-UX-1 | Must: Swedish is the default; English is selectable; no untranslated keys appear in either language. | U, E |
+| AC-UX-2 | Must: a first-time user can find an item and send a request in under 2 minutes without help (UAT task). | M |
+| AC-UX-3 | Must: text contrast meets WCAG 2.1 AA; all interactive elements have accessible labels; tap targets ≥ 44×44 pt. | E, M |
+| AC-UX-4 | Must: the app works on iOS 16+, Android 10+, and the latest two versions of Chrome, Safari, Firefox and Edge, at 360 px width up to desktop. | M |
+| AC-UX-5 | Should: every network action shows loading, success and error states; offline shows a clear message instead of a blank screen. | E |
