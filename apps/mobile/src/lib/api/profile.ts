@@ -1,0 +1,52 @@
+import type { Tables, TablesUpdate } from '@/types/database';
+import { supabase } from '@/lib/supabase';
+import { ApiError, unwrap } from './errors';
+import { currentUserId } from './auth';
+
+export type Profile = Tables<'profiles'>;
+
+async function requireUserId(): Promise<string> {
+  const id = await currentUserId();
+  if (!id) throw new ApiError('not_authenticated');
+  return id;
+}
+
+export async function getMyProfile(): Promise<Profile> {
+  const id = await requireUserId();
+  return unwrap(await supabase.from('profiles').select('*').eq('id', id).single());
+}
+
+export async function getProfile(id: string): Promise<Profile> {
+  return unwrap(await supabase.from('profiles').select('*').eq('id', id).single());
+}
+
+/** Name, bio, avatar and language. Points and verification flags are server-controlled. */
+export async function updateMyProfile(
+  patch: Pick<TablesUpdate<'profiles'>, 'display_name' | 'bio' | 'avatar_url' | 'locale'>,
+): Promise<Profile> {
+  const id = await requireUserId();
+  return unwrap(await supabase.from('profiles').update(patch).eq('id', id).select('*').single());
+}
+
+/** Exact home position (from a geocoded address). Only ever readable by the user. */
+export async function setHomeLocation(lat: number, lng: number): Promise<void> {
+  unwrap(await supabase.rpc('set_home_location', { p_lat: lat, p_lng: lng }));
+}
+
+export async function hasHomeLocation(): Promise<boolean> {
+  const id = await requireUserId();
+  const data = unwrap(await supabase.from('user_locations').select('user_id').eq('user_id', id).maybeSingle());
+  return data !== null;
+}
+
+export async function blockUser(userId: string): Promise<void> {
+  const me = await requireUserId();
+  unwrap(await supabase.from('blocks').upsert({ blocker_id: me, blocked_id: userId }));
+}
+
+export async function unblockUser(userId: string): Promise<void> {
+  const me = await requireUserId();
+  unwrap(await supabase.from('blocks').delete().eq('blocker_id', me).eq('blocked_id', userId));
+}
+
+export { requireUserId };
