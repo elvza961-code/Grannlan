@@ -51,14 +51,46 @@ export const lightColors = {
   danger: palette.red700,
   overlay: 'rgba(23,33,28,0.45)',
   status: {
-    available: { bg: palette.forest100, fg: palette.forest700, label: { sv: 'Tillgänglig', en: 'Available' } },
-    requested: { bg: palette.amber100, fg: palette.amber800, label: { sv: 'Väntar', en: 'Requested' } },
-    accepted: { bg: palette.forest100, fg: palette.forest700, label: { sv: 'Godkänd', en: 'Accepted' } },
-    active: { bg: palette.blue100, fg: palette.blue800, label: { sv: 'Utlånad', en: 'On loan' } },
-    completed: { bg: palette.sand200, fg: palette.ink900, label: { sv: 'Klar', en: 'Completed' } },
-    declined: { bg: palette.red100, fg: palette.red900, label: { sv: 'Nekad', en: 'Declined' } },
-    cancelled: { bg: palette.sand200, fg: palette.ink600, label: { sv: 'Avbruten', en: 'Cancelled' } },
-    overdue: { bg: palette.red100, fg: palette.red900, label: { sv: 'Försenad', en: 'Overdue' } },
+    available: {
+      bg: palette.forest100,
+      fg: palette.forest700,
+      label: { sv: 'Tillgänglig', en: 'Available' },
+    },
+    requested: {
+      bg: palette.amber100,
+      fg: palette.amber800,
+      label: { sv: 'Väntar', en: 'Requested' },
+    },
+    accepted: {
+      bg: palette.forest100,
+      fg: palette.forest700,
+      label: { sv: 'Godkänd', en: 'Accepted' },
+    },
+    active: {
+      bg: palette.blue100,
+      fg: palette.blue800,
+      label: { sv: 'Utlånad', en: 'On loan' },
+    },
+    completed: {
+      bg: palette.sand200,
+      fg: palette.ink900,
+      label: { sv: 'Klar', en: 'Completed' },
+    },
+    declined: {
+      bg: palette.red100,
+      fg: palette.red900,
+      label: { sv: 'Nekad', en: 'Declined' },
+    },
+    cancelled: {
+      bg: palette.sand200,
+      fg: palette.ink600,
+      label: { sv: 'Avbruten', en: 'Cancelled' },
+    },
+    overdue: {
+      bg: palette.red100,
+      fg: palette.red900,
+      label: { sv: 'Försenad', en: 'Overdue' },
+    },
   },
 } as const;
 
@@ -104,14 +136,46 @@ export const darkColors = {
   danger: '#F2A39D',
   overlay: 'rgba(0,0,0,0.6)',
   status: {
-    available: { bg: darkPalette.primarySoft, fg: darkPalette.onPrimarySoft, label: lightColors.status.available.label },
-    requested: { bg: darkPalette.pointsSoft, fg: darkPalette.onPointsSoft, label: lightColors.status.requested.label },
-    accepted: { bg: darkPalette.primarySoft, fg: darkPalette.onPrimarySoft, label: lightColors.status.accepted.label },
-    active: { bg: darkPalette.infoSoft, fg: darkPalette.onInfoSoft, label: lightColors.status.active.label },
-    completed: { bg: darkPalette.surfaceSunken, fg: darkPalette.text, label: lightColors.status.completed.label },
-    declined: { bg: darkPalette.dangerSoft, fg: darkPalette.onDangerSoft, label: lightColors.status.declined.label },
-    cancelled: { bg: darkPalette.surfaceSunken, fg: darkPalette.textMuted, label: lightColors.status.cancelled.label },
-    overdue: { bg: darkPalette.dangerSoft, fg: darkPalette.onDangerSoft, label: lightColors.status.overdue.label },
+    available: {
+      bg: darkPalette.primarySoft,
+      fg: darkPalette.onPrimarySoft,
+      label: lightColors.status.available.label,
+    },
+    requested: {
+      bg: darkPalette.pointsSoft,
+      fg: darkPalette.onPointsSoft,
+      label: lightColors.status.requested.label,
+    },
+    accepted: {
+      bg: darkPalette.primarySoft,
+      fg: darkPalette.onPrimarySoft,
+      label: lightColors.status.accepted.label,
+    },
+    active: {
+      bg: darkPalette.infoSoft,
+      fg: darkPalette.onInfoSoft,
+      label: lightColors.status.active.label,
+    },
+    completed: {
+      bg: darkPalette.surfaceSunken,
+      fg: darkPalette.text,
+      label: lightColors.status.completed.label,
+    },
+    declined: {
+      bg: darkPalette.dangerSoft,
+      fg: darkPalette.onDangerSoft,
+      label: lightColors.status.declined.label,
+    },
+    cancelled: {
+      bg: darkPalette.surfaceSunken,
+      fg: darkPalette.textMuted,
+      label: lightColors.status.cancelled.label,
+    },
+    overdue: {
+      bg: darkPalette.dangerSoft,
+      fg: darkPalette.onDangerSoft,
+      label: lightColors.status.overdue.label,
+    },
   },
 } as const;
 
@@ -132,25 +196,65 @@ export const fonts = {
 } as const;
 
 export const typography = {
-  display: { fontFamily: fonts.display, fontSize: 34, lineHeight: 38, letterSpacing: -0.5 },
+  display: {
+    fontFamily: fonts.display,
+    fontSize: 34,
+    lineHeight: 38,
+    letterSpacing: -0.5,
+  },
   title: { fontFamily: fonts.heading, fontSize: 24, lineHeight: 30 },
   heading: { fontFamily: fonts.bodySemibold, fontSize: 18, lineHeight: 24 },
   body: { fontFamily: fonts.body, fontSize: 16, lineHeight: 24 },
   bodyStrong: { fontFamily: fonts.bodySemibold, fontSize: 16, lineHeight: 24 },
   callout: { fontFamily: fonts.body, fontSize: 14, lineHeight: 20 },
   caption: { fontFamily: fonts.body, fontSize: 13, lineHeight: 18 },
-  label: { fontFamily: fonts.bodyBold, fontSize: 12, lineHeight: 16, letterSpacing: 0.6, textTransform: 'uppercase' as const },
-  points: { fontFamily: fonts.bodyBold, fontSize: 15, lineHeight: 20, fontVariant: ['tabular-nums'] as const },
+  label: {
+    fontFamily: fonts.bodyBold,
+    fontSize: 12,
+    lineHeight: 16,
+    letterSpacing: 0.6,
+    textTransform: 'uppercase' as const,
+  },
+  points: {
+    fontFamily: fonts.bodyBold,
+    fontSize: 15,
+    lineHeight: 20,
+    fontVariant: ['tabular-nums'] as const,
+  },
 } as const;
 
 /** 4 pt scale. */
-export const space = { 0: 0, 1: 4, 2: 8, 3: 12, 4: 16, 5: 20, 6: 24, 8: 32, 10: 40, 12: 48, 16: 64 } as const;
+export const space = {
+  0: 0,
+  1: 4,
+  2: 8,
+  3: 12,
+  4: 16,
+  5: 20,
+  6: 24,
+  8: 32,
+  10: 40,
+  12: 48,
+  16: 64,
+} as const;
 
 export const radius = { sm: 8, md: 12, lg: 16, xl: 24, pill: 999 } as const;
 
 export const shadow = {
-  card: { shadowColor: '#17211C', shadowOpacity: 0.06, shadowRadius: 12, shadowOffset: { width: 0, height: 4 }, elevation: 2 },
-  sheet: { shadowColor: '#17211C', shadowOpacity: 0.14, shadowRadius: 24, shadowOffset: { width: 0, height: -6 }, elevation: 12 },
+  card: {
+    shadowColor: '#17211C',
+    shadowOpacity: 0.06,
+    shadowRadius: 12,
+    shadowOffset: { width: 0, height: 4 },
+    elevation: 2,
+  },
+  sheet: {
+    shadowColor: '#17211C',
+    shadowOpacity: 0.14,
+    shadowRadius: 24,
+    shadowOffset: { width: 0, height: -6 },
+    elevation: 12,
+  },
 } as const;
 
 /** Read the distance limit from MAX_DISTANCE_KM in app config; this is the design default. */
@@ -173,14 +277,30 @@ export const motion = {
   easing: 'cubic-bezier(0.2, 0, 0, 1)',
 } as const;
 
-const base = { palette, fonts, typography, space, radius, shadow, layout, motion } as const;
+const base = {
+  palette,
+  fonts,
+  typography,
+  space,
+  radius,
+  shadow,
+  layout,
+  motion,
+} as const;
 
 export function getTheme(scheme: ColorScheme) {
-  return { ...base, scheme, colors: scheme === 'dark' ? darkColors : lightColors };
+  return {
+    ...base,
+    scheme,
+    colors: scheme === 'dark' ? darkColors : lightColors,
+  };
 }
 
 /** Resolve the user's setting ("System", "Ljust", "Mörkt") against the OS scheme. */
-export function resolveScheme(pref: ColorSchemePreference, system: ColorScheme | null | undefined): ColorScheme {
+export function resolveScheme(
+  pref: ColorSchemePreference,
+  system: ColorScheme | null | undefined,
+): ColorScheme {
   return pref === 'system' ? (system ?? 'light') : pref;
 }
 

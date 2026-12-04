@@ -8,14 +8,14 @@ Source of truth for code: `design/tokens.ts` (tokens, light and dark) and `desig
 Warm, calm and clear. Sand background, forest green for actions, amber only for points.
 Headings in Space Grotesk, everything else in Inter. Swedish first, English second; all strings go through `apps/mobile/src/i18n`.
 
-| Role | Light | Dark |
-|---|---|---|
-| Background | `#F6F5F0` | `#0F1512` |
-| Surface (cards, sheets) | `#FFFFFF` | `#18201C` |
-| Text | `#17211C` | `#ECEFEA` |
-| Muted text | `#5B6660` | `#A3ADA7` |
-| Primary (buttons, links, active tab) | `#1E6B47`, white text | `#4FB283`, dark text |
-| Points | `#F4B740` coin, `#FDF1D6` pill with `#5A3D00` text | same coin, `#3A2F14` pill with `#F7CF7A` text |
+| Role                                 | Light                                              | Dark                                          |
+| ------------------------------------ | -------------------------------------------------- | --------------------------------------------- |
+| Background                           | `#F6F5F0`                                          | `#0F1512`                                     |
+| Surface (cards, sheets)              | `#FFFFFF`                                          | `#18201C`                                     |
+| Text                                 | `#17211C`                                          | `#ECEFEA`                                     |
+| Muted text                           | `#5B6660`                                          | `#A3ADA7`                                     |
+| Primary (buttons, links, active tab) | `#1E6B47`, white text                              | `#4FB283`, dark text                          |
+| Points                               | `#F4B740` coin, `#FDF1D6` pill with `#5A3D00` text | same coin, `#3A2F14` pill with `#F7CF7A` text |
 
 Every text/background pair in `tokens.ts` was checked for WCAG AA (4.5:1); the lowest is muted text on sunken surface at 4.83:1.
 
@@ -36,23 +36,23 @@ const t = getTheme(scheme);
 
 ## Components
 
-| Component | Spec |
-|---|---|
-| Button, primary | Height 52 (56 for the main action at the bottom of a screen), radius 14, `primary` fill, Inter 600 16. Pressed: `primaryPressed`. Disabled: 40% opacity. Loading: spinner replaces label, width kept. |
-| Button, secondary | Same size, 1.5 px `text` border, transparent fill. Destructive variant: `danger` border and text. |
-| Button, tonal | Height 44, `primarySoft` fill, `onPrimarySoft` text. |
-| Icon button | 44×44, round, surface fill with `border`; always has an accessibility label. |
-| Text input | Height 48, radius 12, `borderStrong` border, label above in 13/600. Error: `danger` border and message below. |
-| Search field | Input with a search icon, radius 14. Filter button beside it: 48×48, `text` fill. |
-| Chip | Pill, 8/12 padding, 13–14 px. Selected: `text` fill with white text. Unselected: surface with `borderStrong`. |
-| Segmented control | `surfaceSunken` track, radius 12, 4 px inset; selected segment is surface with 600 weight. Used for Lista/Karta, distance, condition, theme. |
-| Points pill | Amber coin with "P" plus the number; `pointsSoft` background, `onPointsSoft` text, tabular numbers. Always shown next to a price or balance. |
-| Status tag | Radius 8, 11–12 px bold uppercase label from `colors.status`. |
-| Listing card | Photo on top (4:3 in the 2-column grid), title, points pill, then "distance · name · ★ rating" in caption. Whole card is one link. |
-| Bottom sheet | Radius 24 top corners, grab handle 40×5, `overlay` behind. Used for Filter. |
-| Tab bar | Height 84 incl. safe area. Utforska, Mina lån, centre "+" (48×48 primary, radius 16), Chatt, Profil. Active tab is `primary` with 600 weight. |
-| Timeline | Vertical steps: done = primary dot with check, current = amber dot and bold label, upcoming = outlined dot and muted label. |
-| Toggle | 50×30 track, `primary` when on. |
+| Component         | Spec                                                                                                                                                                                                  |
+| ----------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Button, primary   | Height 52 (56 for the main action at the bottom of a screen), radius 14, `primary` fill, Inter 600 16. Pressed: `primaryPressed`. Disabled: 40% opacity. Loading: spinner replaces label, width kept. |
+| Button, secondary | Same size, 1.5 px `text` border, transparent fill. Destructive variant: `danger` border and text.                                                                                                     |
+| Button, tonal     | Height 44, `primarySoft` fill, `onPrimarySoft` text.                                                                                                                                                  |
+| Icon button       | 44×44, round, surface fill with `border`; always has an accessibility label.                                                                                                                          |
+| Text input        | Height 48, radius 12, `borderStrong` border, label above in 13/600. Error: `danger` border and message below.                                                                                         |
+| Search field      | Input with a search icon, radius 14. Filter button beside it: 48×48, `text` fill.                                                                                                                     |
+| Chip              | Pill, 8/12 padding, 13–14 px. Selected: `text` fill with white text. Unselected: surface with `borderStrong`.                                                                                         |
+| Segmented control | `surfaceSunken` track, radius 12, 4 px inset; selected segment is surface with 600 weight. Used for Lista/Karta, distance, condition, theme.                                                          |
+| Points pill       | Amber coin with "P" plus the number; `pointsSoft` background, `onPointsSoft` text, tabular numbers. Always shown next to a price or balance.                                                          |
+| Status tag        | Radius 8, 11–12 px bold uppercase label from `colors.status`.                                                                                                                                         |
+| Listing card      | Photo on top (4:3 in the 2-column grid), title, points pill, then "distance · name · ★ rating" in caption. Whole card is one link.                                                                    |
+| Bottom sheet      | Radius 24 top corners, grab handle 40×5, `overlay` behind. Used for Filter.                                                                                                                           |
+| Tab bar           | Height 84 incl. safe area. Utforska, Mina lån, centre "+" (48×48 primary, radius 16), Chatt, Profil. Active tab is `primary` with 600 weight.                                                         |
+| Timeline          | Vertical steps: done = primary dot with check, current = amber dot and bold label, upcoming = outlined dot and muted label.                                                                           |
+| Toggle            | 50×30 track, `primary` when on.                                                                                                                                                                       |
 
 ## Screens
 
