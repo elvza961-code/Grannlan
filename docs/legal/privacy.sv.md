@@ -30,7 +30,7 @@ EZ Solutions, org.nr [ORG.NR], [ADRESS], är personuppgiftsansvarig för behandl
 | Godkänd version av villkor och tidpunkt | Visa att du har godkänt villkoren | Avtal (art. 6.1 b) |
 | Push-token och notisinställningar | Skicka notiser om förfrågningar, meddelanden och påminnelser | Avtal (art. 6.1 b). Du kan stänga av notiser |
 | Teknisk data: IP-adress, enhetstyp, app-version, felrapporter, inloggningsloggar | Drift, säkerhet, felsökning och att förhindra missbruk (t.ex. flera konton) | Berättigat intresse (art. 6.1 f) |
-| BankID-verifiering (när den införs): namn och personnummer | Säkerställa att varje person bara har ett konto | Avtal (art. 6.1 b) och berättigat intresse (art. 6.1 f). Personnumret lagras krypterat eller som en hash och visas aldrig för andra |
+| BankID-verifiering (en gång, när den införs): namn och personnummer | Bekräfta att du är en verklig person ("Verifierad granne") och att varje person bara har ett konto. BankID används inte för daglig inloggning | Avtal (art. 6.1 b) och berättigat intresse (art. 6.1 f). Personnumret lagras krypterat eller som en hash och visas aldrig för andra |
 
 Vi behandlar inga känsliga personuppgifter (art. 9) med avsikt. Skriv inte sådana uppgifter i annonser eller chatt.
 
@@ -50,6 +50,7 @@ Vi behandlar inga känsliga personuppgifter (art. 9) med avsikt. Skriv inte såd
 - **Andra användare** ser ditt förnamn [och efternamnets initial], profilbild, betyg, märken, dina annonser och ungefärligt avstånd. Den du lånar av eller till ser också chatten och bilderna från överlämning och återlämning.
 - **GrannLåns administratörer** kan se anmält innehåll, chatt och bilder när de hanterar en anmälan eller tvist.
 - **Personuppgiftsbiträden** som driver tjänsten åt oss, enligt tabellen nedan. De får bara använda uppgifterna för vår räkning.
+- **Utlånaren, om en sak har kommit bort:** om du inte lämnar tillbaka eller ersätter en förlorad sak kan vi på utlånarens begäran lämna ut ditt namn och dina kontaktuppgifter, så att utlånaren kan kräva ersättning (berättigat intresse, art. 6.1 f, för att fastställa rättsliga anspråk).
 - **Myndigheter** om lag kräver det, till exempel polisen vid utredning av brott.
 
 Vi säljer aldrig personuppgifter.
@@ -65,7 +66,7 @@ Vi säljer aldrig personuppgifter.
 | Expo (650 Industries) samt Apple och Google | Leverans av push-notiser | USA; EU–US Data Privacy Framework och/eller standardavtalsklausuler |
 | [KARTLEVERANTÖR] | Kartvisning, omvandling av adress till koordinater och ungefärlig position från IP-adress | [plats] |
 | [FELRAPPORTERING] (om sådan används) | Kraschrapporter | [plats] |
-| Criipto (när BankID införs) | BankID-inloggning | EU |
+| Idura (tidigare Criipto) eller TIC Identity (när BankID införs) | Engångsverifiering med BankID | EU |
 
 När uppgifter överförs utanför EU/EES använder vi EU-kommissionens standardavtalsklausuler eller att mottagaren är certifierad enligt EU–US Data Privacy Framework.
 

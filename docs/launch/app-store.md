@@ -52,7 +52,7 @@ Suggested answers:
 | User-generated content | **Yes** (listings, photos, ratings) |
 | Messaging and chat | **Yes** (between two users in a loan) |
 | Advertising | No |
-| Age assurance / parental controls | Age is self-declared at sign-up (18+); BankID later |
+| Age assurance / parental controls | Age is self-declared at sign-up (18+); one-time BankID verification later confirms it |
 
 **Recommendation:** set the rating to **18+** (choose a higher rating than calculated if the calculator gives less), to match the 18+ rule in the terms. This also keeps the app out of the Kids category rules.
 
@@ -64,7 +64,7 @@ Suggested answers:
 | **5.1.1 Data collection** | Privacy policy link in the app and in App Store Connect. Only ask for permissions you use, with clear purpose strings. | AC-TERMS-1 |
 | **1.2 User-generated content** | A way to filter objectionable content, **report** content, **block** users, and published contact info. Act on reports quickly (Apple expects within 24 h for objectionable content). | AC-SAFE-1, AC-SAFE-2, AC-MOD-1, AC-MOD-2 |
 | **3.1.1 In-app purchase** | Points cannot be bought. If that ever changes, it must use In-App Purchase. Do not mention buying points anywhere. | Spec §7 |
-| **4.8 Login services** | Not required while only email/phone OTP are used. If Google or Facebook sign-in is added, Sign in with Apple (or an equivalent private option) must be added too. BankID is exempt as an identity verification service. | Spec: Verification |
+| **4.8 Login services** | Not required while only email/phone OTP are used. BankID is used once to verify identity, not as a login service. If Google or Facebook sign-in is added, Sign in with Apple (or an equivalent private option) must be added too. BankID is exempt as an identity verification service. | Spec: Verification |
 | **2.1 App completeness** | Reviewers must be able to sign in. Provide a **demo account** that works without receiving a real OTP (see §6). | |
 | **4.2 Minimum functionality** | Make sure the reviewer sees listings: seed demo listings near the demo account's address. | |
 
@@ -84,7 +84,7 @@ Set `ITSAppUsesNonExemptEncryption` to `false` (the app only uses standard HTTPS
 - [ ] Demo account: a test email or phone number where Supabase Auth accepts a fixed OTP (Supabase supports test phone numbers with fixed OTPs). Keep it limited to a seeded demo area.
 - [ ] Review notes (paste):
 
-> GrannLån lets neighbours in Sweden lend items to each other for points. Points have no cash value and cannot be bought. Sign in with the demo account below; the OTP code is fixed. The demo account has 10 points and is placed in a seeded area with sample listings. Account deletion: Settings → Delete account. Reporting and blocking: the ⋯ menu on any profile, listing or chat.
+> GrannLån lets neighbours in Sweden lend items to each other for points. Points have no cash value and cannot be bought. Sign in with the demo account below; the OTP code is fixed. The demo account has 10 points and is placed in a seeded area with sample listings (the app launches one neighbourhood at a time, so other areas may show few items). Account deletion: Settings → Delete account. Reporting and blocking: the ⋯ menu on any profile, listing or chat.
 
 - [ ] Contact name, phone and email for the reviewer.
 

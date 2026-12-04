@@ -14,12 +14,18 @@ No. GrannLån is free and there are no in-app purchases.
 Anyone aged 18 or over who lives in Sweden. You need an account to borrow and lend, but you can read these questions without signing in.
 
 **How far away can I see things?**
-You choose a distance between 0 and 5 km from your position. You can type your address or tap "Locate me".
+By default the app picks the smallest distance where you see at least 20 items, so you get what is closest. You can also choose a distance yourself, up to 10 km. You set your position by typing your address or tapping "Locate me".
 
 ## Points
 
 **How do points work?**
 You get 10 points when you create an account. You earn points when someone borrows your things and spend points when you borrow.
+
+**What if I run out of points?**
+If you have fewer than 6 points when a new month starts, you get 3 points, up to 6. You also get 3 extra points for each of your first three listings once they have been lent out for the first time.
+
+**Is there a cap?**
+Yes, you can hold at most 100 points. Points over the cap are not paid out, so borrow something when you get close.
 
 **Who sets the price?**
 Each item type has a fixed price per loan, for example drill 6 points and ladder 8 points. The price is the same however long you borrow. The lender picks the item type but cannot change the price.
@@ -57,14 +63,14 @@ The borrower is responsible for damage beyond normal wear and tear and for items
 **How do I open a dispute?**
 Open the loan and tap "Report a problem". Describe what happened and add photos. We review photos and chat from both of you and decide what happens to the points. We can also warn or suspend users.
 
-**The item hasn't been returned.**
-Message in the chat first. If that doesn't help, open a dispute. If you suspect theft, report it to the police.
+**The item hasn't been returned or was lost.**
+Message in the chat first. If the item isn't back 7 days after the end date, you can report it as lost. You then get the points, and the borrower must compensate you for the item. If they don't, we can give you their name and contact details so you can claim compensation. If you suspect theft, report it to the police.
 
 **Someone is behaving badly.**
 Tap "Report" on the profile, the listing or in the chat. You can also block the person. Then you can't see each other's listings or message each other.
 
 **What can't be lent?**
-Among other things weapons, medicines, alcohol, tobacco, motor vehicles, animals and hazardous substances. The full list is in the terms of use.
+Among other things weapons, medicines, alcohol, tobacco, motor vehicles, animals and hazardous substances. Items worth more than SEK 5,000 can't be lent either. The full list is in the terms of use.
 
 ## Privacy
 
@@ -86,7 +92,7 @@ Settings → Delete account. Ongoing loans must be finished first. You can also 
 So everyone knows their neighbour is who they say they are, and so each person can only have one account.
 
 **Do I have to use BankID?**
-Not in the first version, where you sign in with email or phone number. When BankID is introduced it may be required to borrow and lend.
+Not in the first version. When BankID is introduced you verify once when you create your account and get the "Verified neighbour" badge. After that you sign in with email or phone number as usual.
 
 **Can others see my personal identity number?**
 No. It is never shown to others and is stored securely.

@@ -14,12 +14,18 @@ Nej. GrannLån är gratis och det finns inga köp i appen.
 Alla som är minst 18 år och bor i Sverige. Du behöver ett konto för att låna och låna ut, men du kan läsa de här frågorna utan att logga in.
 
 **Hur långt bort syns saker?**
-Du väljer själv ett avstånd mellan 0 och 5 km från din position. Du kan skriva in din adress eller trycka på "Hitta min plats".
+Som standard väljer appen automatiskt det minsta avstånd där du ser minst 20 saker, så du får det som finns närmast. Du kan också själv välja ett avstånd upp till 10 km. Din position anger du med adress eller med "Hitta min plats".
 
 ## Poäng
 
 **Hur fungerar poängen?**
 Du får 10 poäng när du skapar ett konto. Du tjänar poäng när någon lånar dina saker och betalar poäng när du lånar.
+
+**Vad händer om poängen tar slut?**
+Har du färre än 6 poäng när en ny månad börjar får du 3 poäng, upp till 6. Du får också 3 extra poäng för var och en av dina tre första annonser när de har lånats ut första gången.
+
+**Finns det något tak?**
+Ja, du kan ha högst 100 poäng. Poäng över taket betalas inte ut, så låna gärna något när du närmar dig.
 
 **Vem bestämmer priset?**
 Varje typ av sak har ett fast pris per lån, till exempel skruvdragare 6 poäng och stege 8 poäng. Priset är detsamma oavsett hur länge du lånar. Den som lånar ut väljer vilken typ saken är men kan inte ändra priset.
@@ -57,14 +63,14 @@ Den som lånar ansvarar för skador utöver normalt slitage och för saker som f
 **Hur öppnar jag en tvist?**
 Öppna lånet och tryck på "Rapportera problem". Beskriv vad som hänt och bifoga bilder. Vi går igenom bilder och chatt från båda och bestämmer vad som händer med poängen. Vi kan också varna eller stänga av användare.
 
-**Saken har inte lämnats tillbaka.**
-Skriv först i chatten. Hjälper det inte, öppna en tvist. Misstänker du stöld, polisanmäl.
+**Saken har inte lämnats tillbaka eller har kommit bort.**
+Skriv först i chatten. Har saken inte kommit tillbaka 7 dagar efter slutdatumet kan du anmäla den som förlorad. Du får då poängen, och den som lånat ska ersätta saken. Gör hen inte det kan vi lämna ut hens namn och kontaktuppgifter till dig så att du kan kräva ersättning. Misstänker du stöld, polisanmäl.
 
 **Någon beter sig illa.**
 Tryck på "Anmäl" på profilen, annonsen eller i chatten. Du kan också blockera personen. Då kan ni inte se varandras annonser eller skriva till varandra.
 
 **Vad får man inte låna ut?**
-Bland annat vapen, läkemedel, alkohol, tobak, motorfordon, djur och farliga ämnen. Hela listan finns i användarvillkoren.
+Bland annat vapen, läkemedel, alkohol, tobak, motorfordon, djur och farliga ämnen. Saker värda mer än 5 000 kr får inte heller lånas ut. Hela listan finns i användarvillkoren.
 
 ## Integritet
 
@@ -86,7 +92,7 @@ Inställningar → Radera konto. Pågående lån måste vara avslutade först. D
 För att alla ska veta att grannen är den hen säger sig vara, och för att varje person bara ska kunna ha ett konto.
 
 **Måste jag använda BankID?**
-Inte i första versionen. Där loggar du in med e-post eller telefonnummer. När BankID införs kan det krävas för att låna och låna ut.
+Inte i första versionen. När BankID införs verifierar du dig en gång när du skapar kontot och får märket "Verifierad granne". Sedan loggar du in med e-post eller telefonnummer som vanligt.
 
 **Ser andra mitt personnummer?**
 Nej. Det visas aldrig för andra och lagras skyddat.

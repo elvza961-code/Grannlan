@@ -32,7 +32,7 @@ EZ Solutions, company reg. no. [ORG.NR], [ADRESS], is the controller for process
 | Accepted terms version and time | Show that you accepted the terms | Contract (Art. 6(1)(b)) |
 | Push token and notification settings | Send notifications about requests, messages and reminders | Contract (Art. 6(1)(b)). You can turn notifications off |
 | Technical data: IP address, device type, app version, crash reports, sign-in logs | Operations, security, debugging and preventing abuse (e.g. multiple accounts) | Legitimate interest (Art. 6(1)(f)) |
-| BankID verification (when introduced): name and personal identity number | Ensure each person has only one account | Contract (Art. 6(1)(b)) and legitimate interest (Art. 6(1)(f)). The identity number is stored encrypted or as a hash and never shown to others |
+| BankID verification (once, when introduced): name and personal identity number | Confirm you are a real person ("Verified neighbour") and that each person has only one account. BankID is not used for everyday sign-in | Contract (Art. 6(1)(b)) and legitimate interest (Art. 6(1)(f)). The identity number is stored encrypted or as a hash and never shown to others |
 
 We do not intentionally process special categories of data (Art. 9). Please do not write such information in listings or chat.
 
@@ -52,6 +52,7 @@ We do not intentionally process special categories of data (Art. 9). Please do n
 - **Other users** see your first name [and last-name initial], profile photo, rating, badges, your listings and approximate distance. The person you lend to or borrow from also sees the chat and the handover and return photos.
 - **GrannLån administrators** can see reported content, chat and photos when handling a report or dispute.
 - **Processors** that run the service for us, listed below. They may only use the data on our behalf.
+- **The lender, if an item is lost:** if you do not return or compensate for a lost item, we may at the lender's request disclose your name and contact details so the lender can claim compensation (legitimate interest, Art. 6(1)(f), to establish legal claims).
 - **Authorities** where the law requires it, for example the police investigating a crime.
 
 We never sell personal data.
@@ -67,7 +68,7 @@ We never sell personal data.
 | Expo (650 Industries) and Apple and Google | Delivering push notifications | USA; EU–US Data Privacy Framework and/or Standard Contractual Clauses |
 | [KARTLEVERANTÖR] | Map display, converting addresses to coordinates and approximate position from IP address | [location] |
 | [FELRAPPORTERING] (if used) | Crash reports | [location] |
-| Criipto (when BankID is introduced) | BankID sign-in | EU |
+| Idura (formerly Criipto) or TIC Identity (when BankID is introduced) | One-time BankID verification | EU |
 
 When data is transferred outside the EU/EEA we rely on the European Commission's Standard Contractual Clauses or on the recipient's certification under the EU–US Data Privacy Framework.
 

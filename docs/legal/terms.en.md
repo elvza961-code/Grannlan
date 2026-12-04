@@ -20,16 +20,20 @@ By creating an account you accept these terms and confirm that you have read our
 2. You may only have one account. It is personal and may not be transferred.
 3. You must give accurate information, in particular your name, phone number and address. Your address is used to calculate distances to other users and is never shown to anyone else.
 4. You are responsible for keeping your sign-in safe. Contact us straight away if you suspect someone else is using your account.
-5. We may require BankID verification before you can borrow or lend.
+5. When BankID verification is introduced, you verify **once** with BankID when you create your account (or before you first borrow or lend). After that you sign in with email or phone number as usual. A personal identity number can only be linked to one account.
 
 ## 3. Points
 
 1. New accounts get **10 starting points**. You earn points by lending and spend points by borrowing.
-2. Each item has a fixed point price per loan set by GrannLån's points catalogue. The lender picks the closest item type but cannot change the price.
-3. **Points have no cash value.** They cannot be bought, sold, exchanged for money, transferred to anyone else or redeemed, including when an account is closed.
-4. When the lender accepts a request, the points are reserved from the borrower. They are paid to the lender when both have confirmed the return, or 48 hours after the lender confirms the return if the borrower has not objected. If the loan is cancelled before handover, the reservation is released.
-5. We may adjust point balances to correct errors, settle disputes or prevent abuse, and may change the points catalogue and bonus rules going forward. Every balance change is shown in your points history.
-6. Points earned through cheating, fake loans or multiple accounts may be withdrawn.
+2. **Monthly top-up:** if you have fewer than 6 points when a new month starts, you get 3 points, up to a maximum of 6 points.
+3. **Listing bonus:** you get 3 points for each of your first three listings, once that listing has completed its first loan.
+4. **Cap:** a balance can hold at most **100 points**. Points that would take you over the cap are not paid out. We tell you when you are close to the cap so you can borrow something or pause listings.
+5. Starting points, top-ups and bonuses are only paid to verified accounts (phone number now, BankID when introduced).
+6. Each item has a fixed point price per loan set by GrannLån's points catalogue. The lender picks the closest item type but cannot change the price.
+7. **Points have no cash value.** They cannot be bought, sold, exchanged for money, transferred to anyone else or redeemed, including when an account is closed.
+8. When the lender accepts a request, the points are reserved from the borrower. They are paid to the lender when both have confirmed the return, or 48 hours after the lender confirms the return if the borrower has not objected. If the loan is cancelled before handover, the reservation is released.
+9. We may adjust point balances to correct errors, settle disputes or prevent abuse, and may change the points catalogue and bonus rules going forward. Every balance change is shown in your points history.
+10. Points earned through cheating, fake loans or multiple accounts may be withdrawn.
 
 ## 4. Listings and banned items
 
@@ -45,7 +49,8 @@ By creating an account you accept these terms and confirm that you have read our
    - items that require a special qualification or licence to use;
    - content or items that are illegal or offensive.
 3. Children's items such as car seats may only be lent if undamaged, never involved in an accident and within the manufacturer's recommended lifetime. The lender must state this in the listing.
-4. We may hide or remove listings that break these terms.
+4. **Value limit:** you may not lend items worth more than **SEK 5,000** (proposal) new or to replace. You confirm this when creating the listing. Where the catalogue sets no value limit for an item type, this limit applies.
+5. We may hide or remove listings that break these terms.
 
 ## 5. The loan
 
@@ -63,7 +68,15 @@ By creating an account you accept these terms and confirm that you have read our
 4. Many home insurance policies do not cover borrowed items. Check with your insurer before lending or borrowing something valuable.
 5. GrannLån is not liable for the items, how they are used, or damage arising in connection with a loan, except where mandatory law says otherwise. We are not liable for indirect loss or loss of profit. Nothing in these terms limits liability that cannot be limited by law, for example for intent or gross negligence.
 
-## 7. Disputes
+## 7. Lost or unreturned items
+
+1. If the borrower reports that the item is lost, or the item has not been returned **7 days** after the loan's end date despite reminders, the lender can report the item as lost in the app.
+2. The loan is then marked as lost. The reserved points are paid to the lender, and the borrower cannot make new requests until the case is resolved.
+3. The borrower must compensate the lender for the item, with money or an equivalent item, as the parties agree. Compensation should reflect the item's value less age and wear. GrannLån is not a party to that settlement.
+4. If the parties cannot agree, or the borrower does not respond, we may at the lender's request disclose the borrower's name and contact details to the lender so they can claim compensation through the Swedish Enforcement Authority (Kronofogden) or a court, or to the police if a crime is suspected.
+5. Anyone who does not return or compensate for an item may be permanently suspended.
+
+## 8. Disputes
 
 1. If an item is damaged, lost or not returned, the parties should first try to resolve it in the chat.
 2. The borrower can object within 48 hours after the lender confirms the return. Either party can open a dispute in the app after handover. No points are paid out during a dispute.
@@ -71,34 +84,34 @@ By creating an account you accept these terms and confirm that you have read our
 4. Our decision only concerns points and accounts in GrannLån. It does not stop the parties from claiming compensation from each other under the law, for example through the Swedish Enforcement Authority (Kronofogden) or a court. If you suspect a crime such as theft, contact the police.
 5. If you are unhappy with how we handled a report or dispute, you can ask for a review via elvza961@gmail.com within six months. As a consumer you can also bring a complaint about GrannLån as a service to the National Board for Consumer Disputes (ARN).
 
-## 8. Conduct, reporting and blocking
+## 9. Conduct, reporting and blocking
 
 1. You may not harass, threaten, discriminate against, deceive or mislead others, send spam, or use the service for commercial rental or sales.
 2. You can report listings, messages and users, and block other users. Blocking prevents new requests and chat but does not cancel loans in progress.
 3. We review reports and may hide content, warn, restrict, suspend or close accounts. When we remove content or restrict an account we tell you the reason and how to ask for a review, unless the law prevents it.
 
-## 9. Your content
+## 10. Your content
 
 You own what you upload (photos, text, ratings). You give GrannLån a non-exclusive, royalty-free right to store, display and process the content (e.g. compress images and remove location data) as needed to run the service. The right ends when the content is deleted, except for what must be kept under the privacy policy.
 
-## 10. Closing your account
+## 11. Closing your account
 
 1. You can delete your account at any time in the app under Settings, or by contacting us. Ongoing loans must be finished first. Unused points are lost.
 2. We may suspend or close your account if you seriously or repeatedly break these terms, have given false information, are suspected of fraud, or if the law requires it. For minor breaches we warn you first. We tell you the decision and the reason.
 3. We may shut down the service. If so, we will give at least 30 days' notice.
 
-## 11. Availability
+## 12. Availability
 
 The service is provided free of charge and as is. We aim to keep it working but cannot guarantee that it is always available or error-free.
 
-## 12. Changes to these terms
+## 13. Changes to these terms
 
 We may change these terms. We announce material changes in the app and by email at least 14 days before they take effect, and you need to accept them to keep using the service. If you do not accept, you can delete your account.
 
-## 13. Governing law
+## 14. Governing law
 
 Swedish law applies. Disputes are settled by Swedish general courts. As a consumer you keep the protection given by the mandatory laws of your home country.
 
-## 14. Language
+## 15. Language
 
 These terms are available in Swedish and English. If they differ, the Swedish version applies.
