@@ -58,7 +58,7 @@ begin
      and not exists (select 1 from public.point_transactions
                       where user_id = p_owner and bonus_key = 'first_listing:' || p_listing) then
     perform public.apply_points(p_owner, 'bonus', public.first_listing_bonus(), 0, null,
-                                'Bonus för första lånet av en annons', 'first_listing:' || p_listing);
+                                'Bonus för annons ' || (v_paid + 1), 'first_listing:' || p_listing);
   end if;
 end $$;
 revoke all on function public.maybe_first_listing_bonus(uuid, uuid) from public, anon, authenticated;
