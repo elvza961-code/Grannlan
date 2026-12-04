@@ -14,6 +14,7 @@ This folder holds the quality plan for GrannLån, the neighbour item-lending app
 - Points are charged **per loan**, not per day.
 - Every new account starts with **10 points**.
 - **No deposit** is taken.
+- Owners **cannot change** an item's point cost; it is always the catalog value for the item type.
 - Neighbours should be verified with **BankID** if a free or affordable integration exists; otherwise email verification plus address check is the fallback. The criteria below cover both and mark BankID-only ones.
 - Proximity is capped at **5 km**.
 - The lender is paid when both confirm the return, or **automatically 48 hours after the lender confirms** if the borrower hasn't objected. An objection opens a dispute.
@@ -25,7 +26,6 @@ These change expected results. Until they are answered, tests assume the **defau
 
 | # | Question | Default assumed |
 |---|---|---|
-| Q1 | Can an owner change the point cost from the catalog value? | No. Cost is the catalog value for the chosen item type. |
 | Q2 | When is the borrower's balance checked: at request, at accept, or both? | Both. Request is blocked if available balance < cost; accept re-checks atomically. |
 | Q3 | Can a borrower have several pending requests whose total exceeds their balance? | Yes, pending requests do not hold points. Only accept holds. |
 | Q4 | How long before an unanswered request expires? | 48 hours. |

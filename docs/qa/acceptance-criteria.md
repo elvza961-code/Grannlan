@@ -29,8 +29,8 @@ Format: each criterion has an ID, is written so a test can pass or fail it, and 
 | ID | Criterion | Layer |
 |---|---|---|
 | AC-LIST-1 | Must: the catalog contains item types with fixed integer points ≥ 1 (e.g. screwdriver 3, drill 6, ladder 8, folding chair 2, trailer 20). | U |
-| AC-LIST-2 | Must: creating a listing requires a title, a catalog item type, at least one photo, condition and an availability range. The point cost is set from the chosen item type (see Q1). | I, E |
-| AC-LIST-3 | Must: the API rejects a listing whose cost is missing, zero, negative, non-integer, or differs from the catalog value (while Q1 default holds), even if the client sends it. | I |
+| AC-LIST-2 | Must: creating a listing requires a title, a catalog item type, at least one photo, condition and an availability range. The point cost is set from the chosen item type (owners cannot change it). | I, E |
+| AC-LIST-3 | Must: the API rejects a listing whose cost is missing, zero, negative, non-integer, or differs from the catalog value, even if the client sends it. | I |
 | AC-LIST-4 | Must: availability "from" must be today or later and "to" must be on or after "from". | U, I |
 | AC-LIST-5 | Must: an owner can edit, pause and remove their listing. Paused and removed listings disappear from search within one refresh. | I, E |
 | AC-LIST-6 | Must: a listing with an accepted or on-loan loan cannot be removed; it can only be paused. Editing it does not change the cost of loans already requested. | I |
