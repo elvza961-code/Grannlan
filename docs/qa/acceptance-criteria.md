@@ -46,7 +46,7 @@ Distance is the great-circle (haversine) distance between the searcher's verifie
 | AC-SRCH-1 | Must: results never include a listing more than 5.000 km from the searcher, whatever radius the client sends (e.g. `radius=50` is clamped to 5 or rejected). | I |
 | AC-SRCH-2 | Must: boundary. A listing at 4.99 km is included, at exactly 5.00 km is included, at 5.01 km is excluded. | U, I |
 | AC-SRCH-3 | Must: the radius control offers values up to 5 km (e.g. 0.5, 1, 2, 5) and the results match the chosen radius. | E |
-| AC-SRCH-4 | Must: the distance shown on each result is rounded (e.g. to 100 m) and is within 10% or 200 m of the true distance, whichever is larger. | U |
+| AC-SRCH-4 | Must: the distance shown on each result is rounded (e.g. to 100 m) and is within 250 m of the true distance (shown as ~100 m steps under 1 km, ~0.5 km steps above). | U |
 | AC-SRCH-5 | Must: the map shows an approximate location only. The shown point is offset from the real address by 150–400 m, and the offset is stable per listing (the same on every request) so it cannot be averaged out. No API response contains exact coordinates of another user. | I |
 | AC-SRCH-6 | Must: free-text search on item matches title and category, case-insensitive, including Swedish characters å, ä, ö ("såg" finds "Såg" and "Bågsåg"). | I |
 | AC-SRCH-7 | Must: category filter returns only listings in that category. | I |
