@@ -7,6 +7,7 @@
 | [`listing-copy.md`](listing-copy.md) | Store name, subtitle, descriptions, keywords and screenshot plan (Swedish and English) |
 | [`app-store.md`](app-store.md) | iOS: App Privacy labels, age rating, review guidelines, permission strings, review notes |
 | [`google-play.md`](google-play.md) | Android: Data safety form, account deletion page, IARC rating, target audience |
+| [`neighbourhood-launch.md`](neighbourhood-launch.md) | GL-76/GL-77: launch one neighbourhood at a time, opening threshold, seeding with real listings, metrics |
 | [`check-lengths.py`](check-lengths.py) | Checks the listing copy against store character limits |
 | [`../legal/`](../legal/) | Terms of use, privacy policy and FAQ |
 
