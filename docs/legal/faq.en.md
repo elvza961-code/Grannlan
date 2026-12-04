@@ -14,7 +14,7 @@ No. GrannLån is free and there are no in-app purchases.
 Anyone aged 18 or over who lives in Sweden. You need an account to borrow and lend, but you can read these questions without signing in.
 
 **How far away can I see things?**
-You see items within 5 km of your address. You can lower the distance in search.
+You choose a distance between 0 and 5 km from your position. You can type your address or tap "Locate me".
 
 ## Points
 
@@ -78,7 +78,7 @@ What's needed to borrow and lend: name, contact details, address, listings, loan
 Settings → My data → Download.
 
 **How do I delete my account?**
-Settings → Delete account. Ongoing loans must be finished first. You can also email [KONTAKT-E-POST].
+Settings → Delete account. Ongoing loans must be finished first. You can also email elvza961@gmail.com.
 
 ## BankID
 
@@ -93,4 +93,4 @@ No. It is never shown to others and is stored securely.
 
 ## Contact
 
-Can't find the answer? Email [KONTAKT-E-POST].
+Can't find the answer? Email elvza961@gmail.com.

@@ -8,7 +8,7 @@ This is a translation. If the Swedish and English versions differ, the Swedish v
 
 ## 1. About GrannLån
 
-GrannLån is a service where neighbours lend and borrow things from each other and pay with points instead of money. The service is run by [BOLAGSNAMN], company reg. no. [ORG.NR], [ADRESS] ("GrannLån", "we"). Contact: [KONTAKT-E-POST].
+GrannLån is a service where neighbours lend and borrow things from each other and pay with points instead of money. The service is run by EZ Solutions, company reg. no. [ORG.NR], [ADRESS] ("GrannLån", "we"). Contact: elvza961@gmail.com.
 
 By creating an account you accept these terms and confirm that you have read our [privacy policy](privacy.en.md).
 
@@ -69,7 +69,7 @@ By creating an account you accept these terms and confirm that you have read our
 2. The borrower can object within 48 hours after the lender confirms the return. Either party can open a dispute in the app after handover. No points are paid out during a dispute.
 3. We review the dispute using photos, chat and information from both parties and decide on the **points**: payout to the lender, refund to the borrower, or a split. The loan may be marked as lost. We may also warn, suspend or remove accounts.
 4. Our decision only concerns points and accounts in GrannLån. It does not stop the parties from claiming compensation from each other under the law, for example through the Swedish Enforcement Authority (Kronofogden) or a court. If you suspect a crime such as theft, contact the police.
-5. If you are unhappy with how we handled a report or dispute, you can ask for a review via [KONTAKT-E-POST] within six months. As a consumer you can also bring a complaint about GrannLån as a service to the National Board for Consumer Disputes (ARN).
+5. If you are unhappy with how we handled a report or dispute, you can ask for a review via elvza961@gmail.com within six months. As a consumer you can also bring a complaint about GrannLån as a service to the National Board for Consumer Disputes (ARN).
 
 ## 8. Conduct, reporting and blocking
 

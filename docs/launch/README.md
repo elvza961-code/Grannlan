@@ -41,8 +41,7 @@ These are already in the QA acceptance criteria and must ship in the first versi
 
 ## Open questions for Elvis
 
-1. Who is the legal entity, and which contact email should be published?
-2. Is 18+ the right minimum age? (The drafts assume yes.)
-3. Should the app read device GPS to suggest an address? It adds a permission and changes the privacy labels; typing an address avoids both.
-4. Retention periods marked "(förslag)" in the privacy policy.
-5. iPad support: keep `supportsTablet: true` (needs iPad screenshots) or turn it off for v1?
+1. EZ Solutions: organisation number and postal address for `[ORG.NR]` and `[ADRESS]`. Is EZ Solutions registered (enskild firma or AB)? Store accounts and DSA trader status need the registered details.
+2. Consider a domain email (e.g. `hej@grannlan.se`) instead of a personal Gmail address before launch; the published address appears on store pages.
+3. Retention periods marked "(förslag)" in the privacy policy.
+4. iPad support: keep `supportsTablet: true` (needs iPad screenshots) or turn it off for v1?

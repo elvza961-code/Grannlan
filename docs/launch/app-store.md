@@ -21,8 +21,8 @@ Answer **"Yes, we collect data"**. Nothing is used for tracking. All items below
 | Contact Info → Email Address | Yes | Sign-in, notifications |
 | Contact Info → Phone Number | Yes | Sign-in (OTP) |
 | Contact Info → Physical Address | Yes | Distance calculation. Never shown to others |
-| Location → Precise Location | **Only if** the app reads device GPS (e.g. a "use my location" button). Otherwise No | The address-derived coordinates are covered by Physical Address |
-| Location → Coarse Location | No (unless GPS is read; then declare whichever applies) | |
+| Location → Precise Location | **Yes** | "Locate me" reads device GPS when the user taps it. Linked to the user, App Functionality. Not used in the background |
+| Location → Coarse Location | **Yes** | Approximate position from the IP address when GPS permission is not given |
 | User Content → Photos or Videos | Yes | Listing, profile, handover and return photos |
 | User Content → Emails or Text Messages | Yes | In-app chat |
 | User Content → Other User Content | Yes | Listings, ratings, reports, disputes |
@@ -74,7 +74,7 @@ Suggested answers:
 | --- | --- | --- | --- |
 | Camera | `NSCameraUsageDescription` | GrannLån använder kameran när du fotograferar saker du lånar ut och sakens skick vid överlämning. | GrannLån uses the camera to photograph items you lend and their condition at handover. |
 | Photos | `NSPhotoLibraryUsageDescription` | GrannLån behöver tillgång till dina bilder så att du kan lägga till bilder i annonser. | GrannLån needs access to your photos so you can add pictures to listings. |
-| Location (only if GPS is used) | `NSLocationWhenInUseUsageDescription` | Används bara för att föreslå din adress. Din plats visas aldrig för andra. | Only used to suggest your address. Your location is never shown to others. |
+| Location (when in use only) | `NSLocationWhenInUseUsageDescription` | GrannLån använder din plats när du trycker på "Hitta min plats", för att visa saker nära dig. Din exakta plats visas aldrig för andra. | GrannLån uses your location when you tap "Locate me", to show items near you. Your exact location is never shown to others. |
 | Push | (system prompt) | Ask in context, e.g. after the first request is sent | |
 
 Set `ITSAppUsesNonExemptEncryption` to `false` (the app only uses standard HTTPS), so export compliance does not block each build.

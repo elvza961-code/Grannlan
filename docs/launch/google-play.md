@@ -26,8 +26,8 @@ Data types (all **collected**, **not shared**, **not optional** unless noted, pu
 
 | Category → type | Collected | Purpose / notes |
 | --- | --- | --- |
-| Location → Approximate location | Yes | Derived from the user's address to calculate distance. Google counts coarse location derived from an address here |
-| Location → Precise location | Only if device GPS is read | |
+| Location → Approximate location | Yes | Derived from the user's address or IP address to calculate distance |
+| Location → Precise location | Yes, **optional** | "Locate me" reads device GPS only when tapped. Not collected in the background |
 | Personal info → Name | Yes | |
 | Personal info → Email address | Yes | Also Account management |
 | Personal info → User IDs | Yes | Account management |
@@ -52,7 +52,7 @@ Google requires both:
 
 > **Radera ditt GrannLån-konto**
 > 1. Öppna GrannLån och gå till Inställningar → Radera konto, eller
-> 2. mejla [KONTAKT-E-POST] från den e-postadress du registrerade dig med och skriv "Radera mitt konto".
+> 2. mejla elvza961@gmail.com från den e-postadress du registrerade dig med och skriv "Radera mitt konto".
 >
 > Pågående lån måste avslutas först. Vi raderar profil, adress, telefonnummer, e-post, annonser och bilder inom 30 dagar. Dina chattmeddelanden ersätts med "Meddelandet har tagits bort". Poängtransaktioner sparas utan koppling till dig så att poängboken går ihop. Uppgifter i en öppen tvist sparas tills tvisten är avslutad. Läs mer i vår integritetspolicy.
 
@@ -86,7 +86,7 @@ Google requires apps with UGC to have terms that prohibit objectionable content,
 - [ ] Target the API level Google currently requires for new apps (check Play Console; the current Expo SDK targets it by default).
 - [ ] Android 13+ notification permission (`POST_NOTIFICATIONS`) asked in context.
 - [ ] Use the Android photo picker so no broad media permission (`READ_MEDIA_IMAGES`) is needed; Google restricts that permission.
-- [ ] No `ACCESS_FINE_LOCATION` unless the GPS address helper is built.
+- [ ] Request `ACCESS_COARSE_LOCATION` and `ACCESS_FINE_LOCATION` at runtime only when the user taps "Locate me". **Never** `ACCESS_BACKGROUND_LOCATION`: it triggers Google's separate location review.
 
 ## 8. Store listing
 

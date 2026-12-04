@@ -14,7 +14,7 @@ Nej. GrannLån är gratis och det finns inga köp i appen.
 Alla som är minst 18 år och bor i Sverige. Du behöver ett konto för att låna och låna ut, men du kan läsa de här frågorna utan att logga in.
 
 **Hur långt bort syns saker?**
-Du ser saker inom 5 km från din adress. Du kan själv minska avståndet i sökningen.
+Du väljer själv ett avstånd mellan 0 och 5 km från din position. Du kan skriva in din adress eller trycka på "Hitta min plats".
 
 ## Poäng
 
@@ -78,7 +78,7 @@ Det som behövs för att låna och låna ut: namn, kontaktuppgifter, adress, ann
 Inställningar → Mina uppgifter → Ladda ner.
 
 **Hur raderar jag mitt konto?**
-Inställningar → Radera konto. Pågående lån måste vara avslutade först. Du kan också mejla [KONTAKT-E-POST].
+Inställningar → Radera konto. Pågående lån måste vara avslutade först. Du kan också mejla elvza961@gmail.com.
 
 ## BankID
 
@@ -93,4 +93,4 @@ Nej. Det visas aldrig för andra och lagras skyddat.
 
 ## Kontakt
 
-Hittar du inte svaret? Mejla [KONTAKT-E-POST].
+Hittar du inte svaret? Mejla elvza961@gmail.com.

@@ -6,7 +6,7 @@ Version: [DATUM] · Gäller från: [DATUM]
 
 ## 1. Om GrannLån
 
-GrannLån är en tjänst där grannar lånar ut och lånar saker av varandra och betalar med poäng i stället för pengar. Tjänsten drivs av [BOLAGSNAMN], org.nr [ORG.NR], [ADRESS] ("GrannLån", "vi"). Kontakt: [KONTAKT-E-POST].
+GrannLån är en tjänst där grannar lånar ut och lånar saker av varandra och betalar med poäng i stället för pengar. Tjänsten drivs av EZ Solutions, org.nr [ORG.NR], [ADRESS] ("GrannLån", "vi"). Kontakt: elvza961@gmail.com.
 
 Genom att skapa ett konto godkänner du dessa villkor och bekräftar att du har läst vår [integritetspolicy](privacy.sv.md).
 
@@ -67,7 +67,7 @@ Genom att skapa ett konto godkänner du dessa villkor och bekräftar att du har 
 2. Låntagaren kan invända inom 48 timmar efter att utlånaren bekräftat återlämningen. Båda parter kan öppna en tvist i appen efter överlämningen. Under en tvist betalas inga poäng ut.
 3. Vi går igenom tvisten utifrån bilder, chatt och uppgifter från båda parter och fattar beslut om **poängen**: utbetalning till utlånaren, återbetalning till låntagaren eller en delning. Lånet kan markeras som förlorat. Vi kan också varna, stänga av eller ta bort konton.
 4. Vårt beslut gäller bara poängen och kontona i GrannLån. Det hindrar inte parterna från att kräva ersättning av varandra enligt lag, till exempel genom att vända sig till Kronofogden eller domstol. Vid misstanke om brott, till exempel stöld, kontakta polisen.
-5. Om du är missnöjd med hur vi har hanterat en anmälan eller tvist kan du begära omprövning via [KONTAKT-E-POST] inom sex månader. Som konsument kan du också vända dig till Allmänna reklamationsnämnden (ARN) med klagomål på GrannLån som tjänst.
+5. Om du är missnöjd med hur vi har hanterat en anmälan eller tvist kan du begära omprövning via elvza961@gmail.com inom sex månader. Som konsument kan du också vända dig till Allmänna reklamationsnämnden (ARN) med klagomål på GrannLån som tjänst.
 
 ## 8. Uppförande, anmälan och blockering
 

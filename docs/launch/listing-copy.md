@@ -29,7 +29,7 @@
 > Behöver du en borrmaskin för ett hål? En stege en eftermiddag? En släpvagn till tippen? Med GrannLån lånar du av grannarna i stället för att köpa nytt.
 >
 > **Så funkar det**
-> • Se vad grannarna inom 5 km lånar ut, i en lista eller på kartan.
+> • Se vad grannarna upp till 5 km bort lånar ut, i en lista eller på kartan.
 > • Skicka en förfrågan och bestäm upphämtning i chatten.
 > • Betala med poäng i stället för pengar. Du får 10 poäng när du börjar och tjänar fler när du lånar ut dina egna saker.
 > • Fasta priser per lån: skruvdragare 6 poäng, stege 8, släpvagn 20. Ingen prutning, inga överraskningar.
@@ -65,7 +65,7 @@
 > Need a drill for one hole? A ladder for an afternoon? A trailer for a trip to the tip? With GrannLån you borrow from your neighbours instead of buying new.
 >
 > **How it works**
-> • See what neighbours within 5 km are lending, in a list or on the map.
+> • See what neighbours up to 5 km away are lending, in a list or on the map.
 > • Send a request and arrange pickup in the chat.
 > • Pay with points instead of money. You start with 10 points and earn more by lending your own things.
 > • Fixed prices per loan: drill 6 points, ladder 8, trailer 20. No haggling, no surprises.

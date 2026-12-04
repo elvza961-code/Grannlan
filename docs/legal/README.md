@@ -14,21 +14,22 @@ The Swedish text is the binding version; the English text is a translation. Both
 
 | Placeholder | Meaning |
 | --- | --- |
-| `[BOLAGSNAMN]` | The legal entity that runs GrannLån (company name, or Elvis's name if run as a sole trader/enskild firma) |
+| ~~`[BOLAGSNAMN]`~~ | Filled in: **EZ Solutions** |
 | `[ORG.NR]` | Organisationsnummer |
 | `[ADRESS]` | Postal address of the controller |
-| `[KONTAKT-E-POST]` | Support and privacy email, e.g. `hej@grannlan.se` / `integritet@grannlan.se` |
+| ~~`[KONTAKT-E-POST]`~~ | Filled in: **elvza961@gmail.com**. Consider a domain address before launch |
 | `[DATUM]` | Date the version takes effect |
 | `[E-POSTLEVERANTÖR]`, `[SMS-LEVERANTÖR]`, `[KARTLEVERANTÖR]`, `[FELRAPPORTERING]` | Processors not yet chosen (see the privacy policy's processor table) |
 
 ## Decisions these drafts assume (confirm or change)
 
-1. **Minimum age 18.** Loans create real obligations (care, return, liability), BankID is planned, and an 18+ rule keeps the app out of Google Play's Families policy and Apple's Kids rules. Changing this needs guardian consent wording and a different store setup.
+1. **Minimum age 18** (confirmed by Elvis 2026-12-04). Loans create real obligations (care, return, liability), BankID is planned, and an 18+ rule keeps the app out of Google Play's Families policy and Apple's Kids rules. Changing this needs guardian consent wording and a different store setup.
 2. **GrannLån is a platform, not a party to the loan.** The borrower is responsible for damage beyond normal wear and for loss; the lender is responsible for the item being safe and as described. GrannLån resolves disputes about points, not money.
 3. **Points have no cash value**, cannot be bought, sold, transferred or cashed out. This keeps the points out of e-money and payment services rules. If points ever become purchasable, get legal advice first (Finansinspektionen, the limited-network exemption, consumer law, and Apple/Google in-app purchase rules).
 4. **Supabase project in an EU region** (preferably `eu-north-1`, Stockholm). The privacy policy says data is stored in the EU.
 5. **No tracking, no ads, no selling data.** This is what makes the App Store "Tracking: No" and the Play "Data shared: No" answers true. Any analytics SDK added later must be checked against `docs/launch/`.
-6. **Retention:** see the table in the privacy policy. Periods marked "(förslag)" are proposals.
+6. **Location:** users type an address or tap "Locate me", which uses phone or browser GPS (with permission, only on tap) or an IP-based estimate. Search radius 0–5 km (preliminary, see `docs/SPEC.md`).
+7. **Retention:** see the table in the privacy policy. Periods marked "(förslag)" are proposals.
 
 ## Versioning
 

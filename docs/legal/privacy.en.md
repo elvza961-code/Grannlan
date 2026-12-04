@@ -8,7 +8,7 @@ This is a translation. If the Swedish and English versions differ, the Swedish v
 
 ## 1. Who is responsible for your data?
 
-[BOLAGSNAMN], company reg. no. [ORG.NR], [ADRESS], is the controller for processing in GrannLån. Privacy questions: [KONTAKT-E-POST].
+EZ Solutions, company reg. no. [ORG.NR], [ADRESS], is the controller for processing in GrannLån. Privacy questions: elvza961@gmail.com.
 
 ## 2. In short
 
@@ -23,7 +23,7 @@ This is a translation. If the Swedish and English versions differ, the Swedish v
 | Data | Why | Legal basis |
 | --- | --- | --- |
 | Name, email, phone number, profile photo | Create and sign in to your account, show your profile to other users, send one-time codes | Contract (Art. 6(1)(b)) |
-| Address and the coordinates we derive from it | Calculate distance to listings and show an approximate location. The address is never shown to others | Contract (Art. 6(1)(b)) |
+| Address and the coordinates we derive from it, or the position you get with "Locate me" (GPS or IP address) | Calculate distance to listings and show an approximate location. The address and position are never shown to others | Contract (Art. 6(1)(b)). GPS is only used with your permission |
 | Listings: photos, title, description, condition, availability | Show your items to neighbours | Contract (Art. 6(1)(b)) |
 | Loans, requests, point transactions | Run loans and keep the points ledger | Contract (Art. 6(1)(b)) |
 | Chat messages | Let the parties arrange the loan | Contract (Art. 6(1)(b)) |
@@ -38,12 +38,14 @@ We do not intentionally process special categories of data (Art. 9). Please do n
 
 ## 4. How we handle your location
 
-- You enter an address when you sign up. We convert it to coordinates on the server.
+- You enter an address when you sign up, or use "Locate me" (see below). An address is converted to coordinates on the server.
 - Distances are calculated **on the server**. Other users only get a rounded distance (e.g. "about 600 m" or "about 2.5 km").
 - The map shows a point moved 150–400 metres from your address. The offset is fixed per listing so it cannot be averaged out by repeated searches.
 - No response from our server contains another user's exact coordinates.
 - We remove location data (EXIF) from every photo you upload.
-- The app does [not] read your phone's GPS. [If a "use my location" button is added: only used to suggest an address when you tap it.]
+- **"Locate me":** instead of typing an address you can let the app get your position from your phone's GPS or your browser's location service. This only happens when you tap the button and have given permission. We store the position you confirm, not a running location history, and we never read your location in the background.
+- If you do not give permission, we may estimate an approximate position from your IP address as a suggestion. It is coarse (often city level) and you always confirm or change the position yourself.
+- You can change your position or withdraw location permission at any time in your phone's or browser's settings.
 
 ## 5. Who sees your data?
 
@@ -63,7 +65,7 @@ We never sell personal data.
 | [E-POSTLEVERANTÖR] | Sending email and one-time codes | [location] |
 | [SMS-LEVERANTÖR] | SMS one-time codes | [location] |
 | Expo (650 Industries) and Apple and Google | Delivering push notifications | USA; EU–US Data Privacy Framework and/or Standard Contractual Clauses |
-| [KARTLEVERANTÖR] | Map display and converting addresses to coordinates | [location] |
+| [KARTLEVERANTÖR] | Map display, converting addresses to coordinates and approximate position from IP address | [location] |
 | [FELRAPPORTERING] (if used) | Crash reports | [location] |
 | Criipto (when BankID is introduced) | BankID sign-in | EU |
 
@@ -92,7 +94,7 @@ You have the right to:
 - **restrict** processing or **object** to processing based on legitimate interest;
 - **data portability**.
 
-You can also make these requests via [KONTAKT-E-POST]. We reply within one month.
+You can also make these requests via elvza961@gmail.com. We reply within one month.
 
 You can complain to the Swedish Authority for Privacy Protection (**IMY**), www.imy.se, if you think we handle your data incorrectly.
 
