@@ -60,17 +60,20 @@ Yes, before the item has been handed over. The reserved points are then released
 **The item broke. Who is responsible?**
 The borrower is responsible for damage beyond normal wear and tear and for items that go missing. The lender is responsible for the item being intact and safe when handed over. GrannLån takes no deposit and pays no money in compensation, so you settle compensation between yourselves. Check whether your home insurance covers borrowed items. It often doesn't.
 
+**Why does the listing show a value?**
+The lender enters roughly what the item is worth. That way you know what you are responsible for, and it is the starting point if something breaks or gets lost.
+
 **How do I open a dispute?**
 Open the loan and tap "Report a problem". Describe what happened and add photos. We review photos and chat from both of you and decide what happens to the points. We can also warn or suspend users.
 
 **The item hasn't been returned or was lost.**
-Message in the chat first. If the item isn't back 7 days after the end date, you can report it as lost. You then get the points, and the borrower must compensate you for the item. If they don't, we can give you their name and contact details so you can claim compensation. If you suspect theft, report it to the police.
+Message in the chat first. If that doesn't help, open a dispute and choose "Item not returned" or "Item lost". If we find the item is lost, you get the points and the borrower must compensate you for the item. The estimated value on the listing is the starting point. If they don't, we can give you their name and contact details so you can claim compensation. If you suspect theft, report it to the police.
 
 **Someone is behaving badly.**
 Tap "Report" on the profile, the listing or in the chat. You can also block the person. Then you can't see each other's listings or message each other.
 
 **What can't be lent?**
-Among other things weapons, medicines, alcohol, tobacco, motor vehicles, animals and hazardous substances. Items worth more than SEK 5,000 can't be lent either. The full list is in the terms of use.
+Among other things weapons, medicines, alcohol, tobacco, motor vehicles, animals and hazardous substances. The full list is in the terms of use.
 
 ## Privacy
 

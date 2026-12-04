@@ -29,7 +29,7 @@ The Swedish text is the binding version; the English text is a translation. Both
 4. **Supabase project in an EU region** (preferably `eu-north-1`, Stockholm). The privacy policy says data is stored in the EU.
 5. **No tracking, no ads, no selling data.** This is what makes the App Store "Tracking: No" and the Play "Data shared: No" answers true. Any analytics SDK added later must be checked against `docs/launch/`.
 6. **Location:** users type an address or tap "Locate me", which uses phone or browser GPS (with permission, only on tap) or an IP-based estimate. Search radius is automatic by default, manual up to 10 km.
-7. **Research changes (approved by Elvis 2026-12-04):** monthly points top-up, listing bonus, 100-point cap, item value limit (SEK 5,000, proposal) with a lost-item process, one-time BankID verification, auto radius up to 10 km.
+7. **Research changes (approved by Elvis 2026-12-04):** monthly points top-up, listing bonus, 100-point cap, estimated item value on listings (no value limit, decided by Elvis) with lost items handled through disputes, one-time BankID verification, auto radius up to 10 km.
 8. **Retention:** see the table in the privacy policy. Periods marked "(förslag)" are proposals.
 
 ## Versioning

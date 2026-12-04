@@ -60,17 +60,20 @@ Ja, innan saken har lämnats över. Då släpps de reserverade poängen.
 **Saken gick sönder. Vem ansvarar?**
 Den som lånar ansvarar för skador utöver normalt slitage och för saker som försvinner. Den som lånar ut ansvarar för att saken är hel och säker när den lämnas över. GrannLån tar ingen deposition och betalar inte ut ersättning i pengar, så ni gör upp om ersättning sinsemellan. Kolla med ditt försäkringsbolag om din hemförsäkring täcker lånade saker. Det gör den ofta inte.
 
+**Varför står det ett värde i annonsen?**
+Den som lånar ut anger ungefär vad saken är värd. Då vet du vad du ansvarar för, och det blir utgångspunkten om något går sönder eller kommer bort.
+
 **Hur öppnar jag en tvist?**
 Öppna lånet och tryck på "Rapportera problem". Beskriv vad som hänt och bifoga bilder. Vi går igenom bilder och chatt från båda och bestämmer vad som händer med poängen. Vi kan också varna eller stänga av användare.
 
 **Saken har inte lämnats tillbaka eller har kommit bort.**
-Skriv först i chatten. Har saken inte kommit tillbaka 7 dagar efter slutdatumet kan du anmäla den som förlorad. Du får då poängen, och den som lånat ska ersätta saken. Gör hen inte det kan vi lämna ut hens namn och kontaktuppgifter till dig så att du kan kräva ersättning. Misstänker du stöld, polisanmäl.
+Skriv först i chatten. Hjälper det inte, öppna en tvist och välj "Saken har inte lämnats tillbaka" eller "Saken har kommit bort". Bedömer vi att saken är förlorad får du poängen, och den som lånat ska ersätta saken. Det uppskattade värdet i annonsen är utgångspunkten. Gör hen inte det kan vi lämna ut hens namn och kontaktuppgifter till dig så att du kan kräva ersättning. Misstänker du stöld, polisanmäl.
 
 **Någon beter sig illa.**
 Tryck på "Anmäl" på profilen, annonsen eller i chatten. Du kan också blockera personen. Då kan ni inte se varandras annonser eller skriva till varandra.
 
 **Vad får man inte låna ut?**
-Bland annat vapen, läkemedel, alkohol, tobak, motorfordon, djur och farliga ämnen. Saker värda mer än 5 000 kr får inte heller lånas ut. Hela listan finns i användarvillkoren.
+Bland annat vapen, läkemedel, alkohol, tobak, motorfordon, djur och farliga ämnen. Hela listan finns i användarvillkoren.
 
 ## Integritet
 

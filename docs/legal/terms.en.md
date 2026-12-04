@@ -49,7 +49,7 @@ By creating an account you accept these terms and confirm that you have read our
    - items that require a special qualification or licence to use;
    - content or items that are illegal or offensive.
 3. Children's items such as car seats may only be lent if undamaged, never involved in an accident and within the manufacturer's recommended lifetime. The lender must state this in the listing.
-4. **Value limit:** you may not lend items worth more than **SEK 5,000** (proposal) new or to replace. You confirm this when creating the listing. Where the catalogue sets no value limit for an item type, this limit applies.
+4. **Estimated value:** the lender enters the item's approximate value in SEK, which is shown on the listing. Give an honest value: it helps the borrower judge the risk and is the starting point if the item is damaged or lost. There is no upper value limit, but remember that GrannLån takes no deposit.
 5. We may hide or remove listings that break these terms.
 
 ## 5. The loan
@@ -70,9 +70,9 @@ By creating an account you accept these terms and confirm that you have read our
 
 ## 7. Lost or unreturned items
 
-1. If the borrower reports that the item is lost, or the item has not been returned **7 days** after the loan's end date despite reminders, the lender can report the item as lost in the app.
-2. The loan is then marked as lost. The reserved points are paid to the lender, and the borrower cannot make new requests until the case is resolved.
-3. The borrower must compensate the lender for the item, with money or an equivalent item, as the parties agree. Compensation should reflect the item's value less age and wear. GrannLån is not a party to that settlement.
+1. If the item is lost or not returned, the lender (or the borrower) opens a dispute in the app and chooses "Item not returned" or "Item lost". The points stay reserved during the dispute.
+2. We review the case as described in section 8. If we find the item is lost, the loan is marked as lost and the points are normally paid to the lender. The borrower cannot make new requests until the case is resolved.
+3. The borrower must compensate the lender for the item, with money or an equivalent item, as the parties agree. The estimated value on the listing is a starting point, less age and wear. GrannLån is not a party to that settlement and pays no compensation.
 4. If the parties cannot agree, or the borrower does not respond, we may at the lender's request disclose the borrower's name and contact details to the lender so they can claim compensation through the Swedish Enforcement Authority (Kronofogden) or a court, or to the police if a crime is suspected.
 5. Anyone who does not return or compensate for an item may be permanently suspended.
 

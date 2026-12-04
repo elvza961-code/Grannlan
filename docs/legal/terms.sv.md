@@ -47,7 +47,7 @@ Genom att skapa ett konto godkänner du dessa villkor och bekräftar att du har 
    - saker som kräver särskild behörighet eller licens för att använda;
    - innehåll eller saker som är olagliga eller kränkande.
 3. Barnartiklar som bilbarnstolar får lånas ut endast om de är oskadade, inte har varit med i en olycka och är inom tillverkarens rekommenderade livslängd. Utlånaren ska ange detta i annonsen.
-4. **Värdegräns:** du får inte låna ut saker som är värda mer än **5 000 kr** (förslag) i nyskick eller ersättningsvärde. Du bekräftar detta när du skapar annonsen. Saknar en sak värdegräns i katalogen gäller denna gräns.
+4. **Uppskattat värde:** utlånaren anger sakens ungefärliga värde i kronor, vilket visas i annonsen. Ange ett ärligt värde: det hjälper låntagaren att bedöma risken och är utgångspunkten om saken skadas eller kommer bort. Det finns ingen övre värdegräns, men tänk på att GrannLån inte tar någon deposition.
 5. Vi får dölja eller ta bort annonser som bryter mot villkoren.
 
 ## 5. Lånet
@@ -68,9 +68,9 @@ Genom att skapa ett konto godkänner du dessa villkor och bekräftar att du har 
 
 ## 7. Förlorad eller ej återlämnad sak
 
-1. Om låntagaren meddelar att saken har kommit bort, eller om saken inte har lämnats tillbaka **7 dagar** efter lånets slutdatum trots påminnelser, kan utlånaren anmäla saken som förlorad i appen.
-2. Lånet markeras då som förlorat. De reserverade poängen betalas ut till utlånaren och låntagaren kan inte göra nya förfrågningar förrän ärendet är löst.
-3. Låntagaren ska ersätta utlånaren för saken, med pengar eller en likvärdig sak, enligt vad parterna kommer överens om. Ersättningen bör motsvara sakens värde med avdrag för ålder och slitage. GrannLån är inte part i den uppgörelsen.
+1. Om saken har kommit bort eller inte lämnas tillbaka öppnar utlånaren (eller låntagaren) en tvist i appen och väljer "Saken har inte lämnats tillbaka" eller "Saken har kommit bort". Poängen ligger kvar reserverade under tvisten.
+2. Vi går igenom ärendet enligt avsnitt 8. Om vi bedömer att saken är förlorad markeras lånet som förlorat och poängen betalas som regel ut till utlånaren. Låntagaren kan inte göra nya förfrågningar förrän ärendet är löst.
+3. Låntagaren ska ersätta utlånaren för saken, med pengar eller en likvärdig sak, enligt vad parterna kommer överens om. Det uppskattade värdet i annonsen är en utgångspunkt, med avdrag för ålder och slitage. GrannLån är inte part i den uppgörelsen och betalar ingen ersättning.
 4. Om parterna inte kommer överens, eller om låntagaren inte svarar, kan vi på utlånarens begäran lämna ut låntagarens namn och kontaktuppgifter till utlånaren, så att utlånaren kan kräva ersättning genom Kronofogden eller domstol, eller till polisen vid misstanke om brott.
 5. Den som inte lämnar tillbaka eller ersätter en sak kan stängas av permanent.
 

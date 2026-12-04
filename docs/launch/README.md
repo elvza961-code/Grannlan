@@ -39,7 +39,7 @@ These are already in the QA acceptance criteria and must ship in the first versi
 - Approximate location only, EXIF stripped (AC-SRCH-5, AC-LIST-7, AC-PHOTO-2).
 - Age 18+ confirmation at sign-up (a checkbox "Jag är minst 18 år" is enough until BankID).
 - Points rules shown in the terms: monthly top-up to 6, +3 listing bonus (first 3 listings, paid on first loan), 100-point cap with a warning near it, free points only for verified accounts.
-- Item value limit (SEK 5,000, proposal) confirmed when creating a listing, and the lost-item flow (report as lost 7 days after the end date).
+- Estimated value in SEK on every listing, shown to borrowers (no upper limit), and lost items handled as disputes ("Item not returned" / "Item lost" reasons) resolved by support as `lost`.
 - Distance: auto radius by default, manual up to 10 km.
 
 ## Go-to-market (from the research)
@@ -50,7 +50,6 @@ Launch one neighbourhood at a time and seed it with real listings before opening
 
 1. EZ Solutions: organisation number and postal address for `[ORG.NR]` and `[ADRESS]`. Is EZ Solutions registered (enskild firma or AB)? Store accounts and DSA trader status need the registered details.
 2. Consider a domain email (e.g. `hej@grannlan.se`) instead of a personal Gmail address before launch; the published address appears on store pages.
-3. Item value limit: is SEK 5,000 right? It is a proposal in the terms.
-4. BankID: required for every new account, or optional for a "Verified neighbour" badge? The terms allow either.
-5. Retention periods marked "(förslag)" in the privacy policy.
-6. iPad support: keep `supportsTablet: true` (needs iPad screenshots) or turn it off for v1?
+3. BankID: required for every new account, or optional for a "Verified neighbour" badge? The terms allow either.
+4. Retention periods marked "(förslag)" in the privacy policy.
+5. iPad support: keep `supportsTablet: true` (needs iPad screenshots) or turn it off for v1?
