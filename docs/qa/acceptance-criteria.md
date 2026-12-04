@@ -195,7 +195,7 @@ See [loan-state-machine.md](loan-state-machine.md) for the transaction types.
 | AC-GRP-1 | Must: a user can create a group (e.g. a BRF) and invite members via link or code. | I, E |
 | AC-GRP-2 | Must: a listing can be shown to everyone within the distance limit (`MAX_DISTANCE_KM`) or only to selected groups. | I |
 | AC-GRP-3 | Must: group-only listings never appear to non-members, including through search, direct link or API. | I |
-| AC-GRP-4 | Must: group membership does not bypass the distance limit for public listings (decide with Elvis whether group listings ignore distance; default: they still require 5 km). | I |
+| AC-GRP-4 | Must: group membership does not bypass the distance limit for public listings (decide with Elvis whether group listings ignore distance; default: they still require the distance limit). | I |
 | AC-GRP-5 | Must: group admins can remove members; removed members lose access to group-only listings immediately, without affecting loans in progress. | I |
 
 ## 15. Settings: language and dark mode (SET)
