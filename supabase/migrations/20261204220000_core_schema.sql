@@ -46,7 +46,7 @@ create type public.point_tx_kind as enum (
   'hold',         -- borrower: available -> held, on accept
   'release',      -- borrower: held -> available, on cancel or dispute refund
   'payout',       -- borrower held -cost and lender available +cost (two rows)
-  'bonus',        -- reward, e.g. first listing, 5-star return, invite (later PR)
+  'bonus',        -- monthly top-up, first listings (later: 5-star return, invites)
   'admin_adjust'  -- manual correction by support, with reason and actor
 );
 
@@ -122,6 +122,9 @@ create table public.listings (
   photo_paths     text[] not null check (cardinality(photo_paths) between 1 and 8),
   -- Always the catalog value (set by listings_guard; a different value is rejected).
   points_cost     integer not null,
+  -- Owner's estimate, shown to borrowers. No upper limit (product decision);
+  -- lost items go through the dispute process.
+  estimated_value_sek integer not null check (estimated_value_sek between 0 and 10000000),
   status          public.listing_status not null default 'active',
   available_from  date not null,
   available_to    date not null,
@@ -182,10 +185,15 @@ create table public.point_transactions (
   delta_held       integer not null,
   available_after  integer not null check (available_after >= 0),
   held_after       integer not null check (held_after >= 0),
+  -- Points not credited because the balance cap (100) was reached.
+  forfeited        integer not null default 0 check (forfeited >= 0),
+  -- Idempotency key for bonuses, e.g. 'topup:2026-12' or 'first_listing:2'.
+  bonus_key        text,
   actor_id         uuid,            -- who caused it (null = system job)
   note             text,
   created_at       timestamptz not null default now(),
-  check (delta_available <> 0 or delta_held <> 0),
+  check (delta_available <> 0 or delta_held <> 0 or forfeited <> 0),
+  check ((kind = 'bonus') = (bonus_key is not null)),
   check (kind <> 'admin_adjust' or note is not null)
 );
 create index point_transactions_user_idx on public.point_transactions (user_id, created_at desc);
@@ -195,6 +203,8 @@ create unique index point_transactions_once_per_loan
   where loan_id is not null and kind in ('hold', 'release', 'payout');
 create unique index point_transactions_one_signup_grant
   on public.point_transactions (user_id) where kind = 'signup_grant';
+create unique index point_transactions_one_bonus_per_key
+  on public.point_transactions (user_id, bonus_key) where bonus_key is not null;
 
 -- Append-only, also for the service role.
 create or replace function public.point_transactions_immutable()
@@ -203,10 +213,10 @@ begin
   -- Allow only the GDPR anonymisation (user_id -> null).
   if tg_op = 'UPDATE' and new.user_id is null
      and (new.id, new.loan_id, new.kind, new.delta_available, new.delta_held,
-          new.available_after, new.held_after, new.created_at)
+          new.available_after, new.held_after, new.forfeited, new.bonus_key, new.created_at)
          is not distinct from
          (old.id, old.loan_id, old.kind, old.delta_available, old.delta_held,
-          old.available_after, old.held_after, old.created_at) then
+          old.available_after, old.held_after, old.forfeited, old.bonus_key, old.created_at) then
     return new;
   end if;
   raise exception 'ledger_is_append_only';
@@ -231,19 +241,34 @@ create trigger listings_touch before update on public.listings
 create trigger loans_touch before update on public.loans
   for each row execute function public.touch_updated_at();
 
+-- Highest available balance a user can earn up to. Earnings (signup grant,
+-- payouts, bonuses) above it are forfeited and recorded on the ledger row,
+-- so the economy can't pile up with a few lenders. Released holds and
+-- support adjustments are not capped.
+create or replace function public.max_points_balance()
+returns integer language sql immutable as $$ select 100 $$;
+
 -- The single place that changes a user's points. Updates the cached
 -- available/held on the profile and appends the ledger row in the same
 -- transaction. The CHECK constraints make any overdraft fail.
 create or replace function public.apply_points(
   p_user uuid, p_kind public.point_tx_kind,
   p_delta_available integer, p_delta_held integer,
-  p_loan uuid default null, p_note text default null
+  p_loan uuid default null, p_note text default null,
+  p_bonus_key text default null
 ) returns void
 language plpgsql security definer set search_path = public as $$
 declare
   v_available integer;
   v_held      integer;
+  v_forfeited integer := 0;
 begin
+  if p_kind in ('signup_grant', 'payout', 'bonus') and p_delta_available > 0 then
+    select points_available into v_available from public.profiles where id = p_user for update;
+    v_forfeited := greatest(0, least(p_delta_available, v_available + p_delta_available - public.max_points_balance()));
+    p_delta_available := p_delta_available - v_forfeited;
+  end if;
+
   update public.profiles
      set points_available = points_available + p_delta_available,
          points_held      = points_held + p_delta_held
@@ -255,13 +280,15 @@ begin
   end if;
 
   insert into public.point_transactions
-    (user_id, loan_id, kind, delta_available, delta_held, available_after, held_after, actor_id, note)
+    (user_id, loan_id, kind, delta_available, delta_held, available_after, held_after,
+     forfeited, bonus_key, actor_id, note)
   values
-    (p_user, p_loan, p_kind, p_delta_available, p_delta_held, v_available, v_held, auth.uid(), p_note);
+    (p_user, p_loan, p_kind, p_delta_available, p_delta_held, v_available, v_held,
+     v_forfeited, p_bonus_key, auth.uid(), p_note);
 exception when check_violation then
   raise exception 'insufficient_points';
 end $$;
-revoke all on function public.apply_points(uuid, public.point_tx_kind, integer, integer, uuid, text)
+revoke all on function public.apply_points(uuid, public.point_tx_kind, integer, integer, uuid, text, text)
   from public, anon, authenticated;
 
 -- Points that can be granted or adjusted by support (service role) only.

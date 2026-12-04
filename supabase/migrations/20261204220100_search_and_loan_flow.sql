@@ -22,8 +22,16 @@
 --   return_pending --borrower disputes within 48 h--> disputed
 --   disputed --support--> returned | lost             PAYOUT, or RELEASE if refunded
 
+-- Distance rules. Keep in sync with MAX_DISTANCE_KM and pickAutoRadius in packages/shared/src.
 create or replace function public.max_distance_km()
-returns numeric language sql immutable as $$ select 5.0::numeric $$;
+returns numeric language sql immutable as $$ select 10.0::numeric $$;
+
+-- Auto radius: the smallest of these that shows at least auto_radius_min_items().
+create or replace function public.auto_radius_steps_km()
+returns numeric[] language sql immutable as $$ select array[0.5, 1, 2, 5, 10]::numeric[] $$;
+
+create or replace function public.auto_radius_min_items()
+returns integer language sql immutable as $$ select 20 $$;
 
 create or replace function public.return_objection_window()
 returns interval language sql immutable as $$ select interval '48 hours' $$;
@@ -59,45 +67,53 @@ end $$;
 -- ---------------------------------------------------------------------------
 -- Search
 -- ---------------------------------------------------------------------------
--- Active listings from other users within p_max_km (clamped to 0.1-5 km,
--- inclusive) of the caller's home. With p_from/p_to, only listings whose
--- availability fully contains the range and that aren't lent out in it.
--- Distance is rounded to 0.1 km; the map point is fuzzed (fuzz_point).
+-- Active listings from other users near the caller's home. With p_max_km
+-- the radius is that value clamped to 0.1 km..max_distance_km() (inclusive).
+-- Without it ("auto"), the radius is the smallest auto_radius_steps_km()
+-- step that has at least auto_radius_min_items() matches, else the max.
+-- The chosen radius is returned in radius_km on every row.
+-- With p_from/p_to, only listings whose availability fully contains the
+-- range and that aren't lent out in it. Distance is rounded to 0.1 km; the
+-- map point is fuzzed (fuzz_point).
 create or replace function public.search_listings(
   p_query      text    default null,
   p_item_type  text    default null,
   p_category   text    default null,
   p_from       date    default null,
   p_to         date    default null,
-  p_max_km     numeric default 5,
+  p_max_km     numeric default null,
   p_limit      integer default 50,
   p_offset     integer default 0
 )
 returns table (
-  id              uuid,
-  title           text,
-  description     text,
-  item_type       text,
-  category        text,
-  condition       public.item_condition,
-  photo_paths     text[],
-  points_cost     integer,
-  available_from  date,
-  available_to    date,
-  owner_id        uuid,
-  owner_name      text,
-  owner_avatar    text,
-  distance_km     numeric,
-  approx_lat      double precision,
-  approx_lng      double precision,
-  created_at      timestamptz
+  id                   uuid,
+  title                text,
+  description          text,
+  item_type            text,
+  category             text,
+  condition            public.item_condition,
+  photo_paths          text[],
+  points_cost          integer,
+  estimated_value_sek  integer,
+  available_from       date,
+  available_to         date,
+  owner_id             uuid,
+  owner_name           text,
+  owner_avatar         text,
+  distance_km          numeric,
+  approx_lat           double precision,
+  approx_lng           double precision,
+  created_at           timestamptz,
+  radius_km            numeric
 )
 language plpgsql stable security definer set search_path = public as $$
 declare
   v_uid   uuid := auth.uid();
   v_lat   double precision;
   v_lng   double precision;
-  v_km    double precision := least(greatest(coalesce(p_max_km, 5), 0.1), public.max_distance_km());
+  v_max   double precision := public.max_distance_km();
+  v_km    double precision := case when p_max_km is null then v_max
+                                   else least(greatest(p_max_km, 0.1), v_max) end;
   v_dlat  double precision;
   v_dlng  double precision;
   v_from  date := coalesce(p_from, p_to);
@@ -124,39 +140,55 @@ begin
        and l.owner_id <> v_uid
        and ul.lat between v_lat - v_dlat and v_lat + v_dlat
        and ul.lng between v_lng - v_dlng and v_lng + v_dlng
+  ),
+  matches as (
+    select n.*, it.category as cat
+      from nearby n
+      join public.item_types it on it.slug = n.item_type
+      join public.item_categories c on c.slug = it.category
+     where n.dist <= v_km + 0.001  -- 1 m tolerance for float rounding; the limit is inclusive
+       and (p_item_type is null or n.item_type = p_item_type)
+       and (p_category is null or it.category = p_category)
+       and (v_q is null
+            or n.title ilike '%' || v_q || '%'
+            or n.description ilike '%' || v_q || '%'
+            or it.name_sv ilike '%' || v_q || '%'
+            or it.name_en ilike '%' || v_q || '%'
+            or c.name_sv ilike '%' || v_q || '%'
+            or c.name_en ilike '%' || v_q || '%')
+       and not exists (select 1 from public.blocks b
+                        where (b.blocker_id = v_uid and b.blocked_id = n.owner_id)
+                           or (b.blocker_id = n.owner_id and b.blocked_id = v_uid))
+       and (v_from is null or (
+              n.available_from <= v_from
+          and n.available_to   >= v_to
+          and not exists (select 1 from public.loans lo
+                           where lo.listing_id = n.id
+                             and lo.status in ('accepted', 'on_loan', 'disputed')
+                             and daterange(lo.start_date, lo.end_date, '[]') && daterange(v_from, v_to, '[]'))))
+  ),
+  radius as (
+    select case when p_max_km is not null then v_km::numeric
+                else coalesce((select min(r) from unnest(public.auto_radius_steps_km()) r
+                                where r <= v_max
+                                  and (select count(*) from matches m where m.dist <= r + 0.001)
+                                      >= public.auto_radius_min_items()),
+                              v_max::numeric)
+           end as km
   )
-  select n.id, n.title, n.description, n.item_type, it.category, n.condition, n.photo_paths,
-         n.points_cost, n.available_from, n.available_to,
-         n.owner_id, p.display_name, p.avatar_url,
-         round(n.dist::numeric, 1),
+  select m.id, m.title, m.description, m.item_type, m.cat, m.condition, m.photo_paths,
+         m.points_cost, m.estimated_value_sek, m.available_from, m.available_to,
+         m.owner_id, p.display_name, p.avatar_url,
+         round(m.dist::numeric, 1),
          f.lat, f.lng,
-         n.created_at
-    from nearby n
-    join public.item_types it on it.slug = n.item_type
-    join public.item_categories c on c.slug = it.category
-    join public.profiles p on p.id = n.owner_id
-    cross join lateral public.fuzz_point(n.id, n.o_lat, n.o_lng) f
-   where n.dist <= v_km + 0.001  -- 1 m tolerance for float rounding; 5.00 km is inclusive
-     and (p_item_type is null or n.item_type = p_item_type)
-     and (p_category is null or it.category = p_category)
-     and (v_q is null
-          or n.title ilike '%' || v_q || '%'
-          or n.description ilike '%' || v_q || '%'
-          or it.name_sv ilike '%' || v_q || '%'
-          or it.name_en ilike '%' || v_q || '%'
-          or c.name_sv ilike '%' || v_q || '%'
-          or c.name_en ilike '%' || v_q || '%')
-     and not exists (select 1 from public.blocks b
-                      where (b.blocker_id = v_uid and b.blocked_id = n.owner_id)
-                         or (b.blocker_id = n.owner_id and b.blocked_id = v_uid))
-     and (v_from is null or (
-            n.available_from <= v_from
-        and n.available_to   >= v_to
-        and not exists (select 1 from public.loans lo
-                         where lo.listing_id = n.id
-                           and lo.status in ('accepted', 'on_loan', 'disputed')
-                           and daterange(lo.start_date, lo.end_date, '[]') && daterange(v_from, v_to, '[]'))))
-   order by n.dist, n.created_at desc
+         m.created_at,
+         r.km
+    from matches m
+    cross join radius r
+    join public.profiles p on p.id = m.owner_id
+    cross join lateral public.fuzz_point(m.id, m.o_lat, m.o_lng) f
+   where m.dist <= r.km + 0.001
+   order by m.dist, m.created_at desc
    limit least(greatest(coalesce(p_limit, 50), 1), 100) offset greatest(coalesce(p_offset, 0), 0);
 end $$;
 
@@ -184,6 +216,7 @@ returns table (
   condition       public.item_condition,
   photo_paths     text[],
   points_cost     integer,
+  estimated_value_sek integer,
   status          public.listing_status,
   available_from  date,
   available_to    date,
@@ -205,7 +238,7 @@ begin
 
   return query
   select l.id, l.title, l.description, l.item_type, it.category, l.condition, l.photo_paths,
-         l.points_cost, l.status, l.available_from, l.available_to,
+         l.points_cost, l.estimated_value_sek, l.status, l.available_from, l.available_to,
          l.owner_id, p.display_name, p.avatar_url,
          round(public.distance_km(v_me.lat, v_me.lng, o.lat, o.lng)::numeric, 1),
          f.lat, f.lng, l.created_at

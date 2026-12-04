@@ -26,8 +26,8 @@ create function tests.create_listing(p_owner uuid, p_type text default 'drill',
 returns uuid language plpgsql as $$
 declare v_id uuid := gen_random_uuid();
 begin
-  insert into public.listings (id, owner_id, item_type, title, photo_paths, available_from, available_to)
-  values (v_id, p_owner, p_type, p_title, array[p_owner || '/' || v_id || '/1.jpg'], p_from, p_to);
+  insert into public.listings (id, owner_id, item_type, title, photo_paths, available_from, available_to, estimated_value_sek)
+  values (v_id, p_owner, p_type, p_title, array[p_owner || '/' || v_id || '/1.jpg'], p_from, p_to, 500);
   return v_id;
 end $$;
 

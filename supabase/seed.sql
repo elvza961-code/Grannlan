@@ -32,21 +32,21 @@ select id, 59.3050 + km / 111.19508, 18.0950
   ) as t(id, km);
 
 insert into public.listings (id, owner_id, item_type, title, description, condition, photo_paths,
-                             available_from, available_to)
+                             available_from, available_to, estimated_value_sek)
 select l.id, l.owner, l.item_type, l.title, l.descr, l.cond::public.item_condition,
        array[l.owner::text || '/' || l.id::text || '/1.jpg'],
-       public.today(), public.today() + 90
+       public.today(), public.today() + 90, l.value
   from (values
     ('10000000-0000-4000-a000-000000000001'::uuid, '00000000-0000-4000-a000-000000000002'::uuid,
-     'drill', 'Borrmaskin Bosch 18V', 'Två batterier och bitsats ingår.', 'good'),
+     'drill', 'Borrmaskin Bosch 18V', 'Två batterier och bitsats ingår.', 'good', 1800),
     ('10000000-0000-4000-a000-000000000002'::uuid, '00000000-0000-4000-a000-000000000002'::uuid,
-     'step_ladder', 'Trappstege 5 steg', 'Lätt aluminiumstege.', 'used'),
+     'step_ladder', 'Trappstege 5 steg', 'Lätt aluminiumstege.', 'used', 900),
     ('10000000-0000-4000-a000-000000000003'::uuid, '00000000-0000-4000-a000-000000000003'::uuid,
-     'saw', 'Bågsåg', 'Nytt blad.', 'good'),
+     'saw', 'Bågsåg', 'Nytt blad.', 'good', 250),
     ('10000000-0000-4000-a000-000000000004'::uuid, '00000000-0000-4000-a000-000000000004'::uuid,
-     'folding_chair', 'Fällstolar (6 st)', 'Perfekt till kalaset.', 'used'),
+     'folding_chair', 'Fällstolar (6 st)', 'Perfekt till kalaset.', 'used', 600),
     ('10000000-0000-4000-a000-000000000005'::uuid, '00000000-0000-4000-a000-000000000005'::uuid,
-     'trailer', 'Släpvagn 750 kg', 'Kräver dragkrok.', 'good'),
+     'trailer', 'Släpvagn 750 kg', 'Kräver dragkrok.', 'good', 12000),
     ('10000000-0000-4000-a000-000000000006'::uuid, '00000000-0000-4000-a000-000000000001'::uuid,
-     'waffle_iron', 'Våffeljärn', 'Hjärtformade våfflor.', 'new')
-  ) as l(id, owner, item_type, title, descr, cond);
+     'waffle_iron', 'Våffeljärn', 'Hjärtformade våfflor.', 'new', 400)
+  ) as l(id, owner, item_type, title, descr, cond, value);

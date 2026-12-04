@@ -26,8 +26,8 @@ create function tests.create_listing(p_owner uuid, p_type text default 'drill',
 returns uuid language plpgsql as $$
 declare v_id uuid := gen_random_uuid();
 begin
-  insert into public.listings (id, owner_id, item_type, title, photo_paths, available_from, available_to)
-  values (v_id, p_owner, p_type, p_title, array[p_owner || '/' || v_id || '/1.jpg'], p_from, p_to);
+  insert into public.listings (id, owner_id, item_type, title, photo_paths, available_from, available_to, estimated_value_sek)
+  values (v_id, p_owner, p_type, p_title, array[p_owner || '/' || v_id || '/1.jpg'], p_from, p_to, 500);
   return v_id;
 end $$;
 
@@ -63,25 +63,25 @@ select tests.create_user('Unverified', p_verified => false) as unv \gset
 select gen_random_uuid() as lid \gset
 
 select tests.as_user(:'owner');
-select lives_ok(format($$insert into listings (id, owner_id, item_type, title, photo_paths, available_from, available_to)
-                        values (%L, %L, 'drill', 'Borrmaskin', array[%L], public.today(), public.today() + 7)$$,
+select lives_ok(format($$insert into listings (id, owner_id, item_type, title, photo_paths, available_from, available_to, estimated_value_sek)
+                        values (%L, %L, 'drill', 'Borrmaskin', array[%L], public.today(), public.today() + 7, 1500)$$,
                         :'lid', :'owner', :'owner' || '/' || :'lid' || '/1.jpg'),
                 'AC-LIST-2: owner creates a listing');
 select is((select points_cost from listings where id = :'lid'), 6, 'AC-LIST-3: cost set from catalog');
-select throws_ok(format($$insert into listings (owner_id, item_type, title, photo_paths, available_from, available_to, points_cost)
-                          values (%L, 'drill', 'Billig borr', array[%L], public.today(), public.today() + 7, 1)$$,
+select throws_ok(format($$insert into listings (owner_id, item_type, title, photo_paths, available_from, available_to, points_cost, estimated_value_sek)
+                          values (%L, 'drill', 'Billig borr', array[%L], public.today(), public.today() + 7, 1, 1500)$$,
                         :'owner', :'owner' || '/x/1.jpg'),
                  'P0001', 'points_cost_mismatch', 'AC-LIST-3: client-sent cost different from catalog is rejected');
 select throws_ok(format($$update listings set points_cost = 99 where id = %L$$, :'lid'),
                  'P0001', 'points_cost_mismatch', 'AC-LIST-3: cost cannot be changed on update');
-select throws_ok(format($$insert into listings (owner_id, item_type, title, photo_paths, available_from, available_to)
-                          values (%L, 'drill', 'Borr', '{}', public.today(), public.today() + 7)$$, :'owner'),
+select throws_ok(format($$insert into listings (owner_id, item_type, title, photo_paths, available_from, available_to, estimated_value_sek)
+                          values (%L, 'drill', 'Borr', '{}', public.today(), public.today() + 7, 1500)$$, :'owner'),
                  '23514', null, 'AC-LIST-2: at least one photo required');
-select throws_ok(format($$insert into listings (owner_id, item_type, title, photo_paths, available_from, available_to)
-                          values (%L, 'drill', 'Borr', array['x/1.jpg'], public.today() - 1, public.today() + 7)$$, :'owner'),
+select throws_ok(format($$insert into listings (owner_id, item_type, title, photo_paths, available_from, available_to, estimated_value_sek)
+                          values (%L, 'drill', 'Borr', array['x/1.jpg'], public.today() - 1, public.today() + 7, 1500)$$, :'owner'),
                  'P0001', 'start_in_past', 'AC-LIST-4: availability cannot start in the past');
-select throws_ok(format($$insert into listings (owner_id, item_type, title, photo_paths, available_from, available_to)
-                          values (%L, 'drill', 'Borr', array[%L], public.today(), public.today() + 7)$$, :'other', :'other' || '/1.jpg'),
+select throws_ok(format($$insert into listings (owner_id, item_type, title, photo_paths, available_from, available_to, estimated_value_sek)
+                          values (%L, 'drill', 'Borr', array[%L], public.today(), public.today() + 7, 1500)$$, :'other', :'other' || '/1.jpg'),
                  '42501', null, 'AC-AUTH-11: cannot create a listing for another user');
 select lives_ok(format($$update listings set status = 'paused' where id = %L$$, :'lid'), 'AC-LIST-5: owner pauses listing');
 
@@ -92,8 +92,8 @@ reset role;
 select is((select title from listings where id = :'lid'), 'Borrmaskin', 'AC-LIST-8: cannot edit another user''s listing');
 
 select tests.as_user(:'unv');
-select throws_ok(format($$insert into listings (owner_id, item_type, title, photo_paths, available_from, available_to)
-                          values (%L, 'drill', 'Borr', array[%L], public.today(), public.today() + 7)$$, :'unv', :'unv' || '/1.jpg'),
+select throws_ok(format($$insert into listings (owner_id, item_type, title, photo_paths, available_from, available_to, estimated_value_sek)
+                          values (%L, 'drill', 'Borr', array[%L], public.today(), public.today() + 7, 1500)$$, :'unv', :'unv' || '/1.jpg'),
                  'P0001', 'verification_required', 'AC-AUTH-4: unverified user cannot list');
 
 select tests.as_anon();

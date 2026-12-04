@@ -26,8 +26,8 @@ create function tests.create_listing(p_owner uuid, p_type text default 'drill',
 returns uuid language plpgsql as $$
 declare v_id uuid := gen_random_uuid();
 begin
-  insert into public.listings (id, owner_id, item_type, title, photo_paths, available_from, available_to)
-  values (v_id, p_owner, p_type, p_title, array[p_owner || '/' || v_id || '/1.jpg'], p_from, p_to);
+  insert into public.listings (id, owner_id, item_type, title, photo_paths, available_from, available_to, estimated_value_sek)
+  values (v_id, p_owner, p_type, p_title, array[p_owner || '/' || v_id || '/1.jpg'], p_from, p_to, 500);
   return v_id;
 end $$;
 
@@ -62,12 +62,15 @@ create function tests.total_points() returns bigint language sql security define
 create function tests.minted() returns bigint language sql security definer as $$
   select sum(delta_available + delta_held) from public.point_transactions
    where kind in ('signup_grant', 'admin_adjust', 'bonus') $$;
+-- Points removed from circulation by the balance cap.
+create function tests.forfeited() returns bigint language sql security definer as $$
+  select coalesce(sum(forfeited), 0) from public.point_transactions where kind = 'payout' $$;
 grant execute on all functions in schema tests to authenticated;
 
 select tests.create_user('Lender', tests.north(0.5)) as lender \gset
 select tests.create_user('Borrower') as borrower \gset
 select tests.create_user('Other', tests.north(1)) as other \gset
-select tests.create_user('Far', tests.north(6)) as far \gset
+select tests.create_user('Far', tests.north(11)) as far \gset
 select tests.create_user('Unverified', p_verified => false) as unv \gset
 -- Costs: drill 6, ladder 8, trailer 20, screwdriver 3.
 select tests.create_listing(:'lender', 'drill') as drill \gset
@@ -81,7 +84,7 @@ select throws_ok(format('select request_loan(%L, public.today(), public.today() 
                  'P0001', 'cannot_borrow_own_item', 'AC-PTS-10: cannot request own listing');
 select tests.as_user(:'far');
 select throws_ok(format('select request_loan(%L, public.today(), public.today() + 1)', :'drill'),
-                 'P0001', 'too_far_away', 'cannot request beyond 5 km');
+                 'P0001', 'too_far_away', 'cannot request beyond the max distance');
 select tests.as_user(:'unv');
 select throws_ok(format('select request_loan(%L, public.today(), public.today() + 1)', :'drill'),
                  'P0001', 'verification_required', 'AC-AUTH-4: unverified user cannot request');
@@ -122,7 +125,8 @@ select is((respond_to_loan(:'loan1', true)).status, 'accepted', 'AC-PTS-8: accep
 reset role;
 select is(tests.avail(:'borrower'), 34, 'AC-PTS-4: available -6 on accept');
 select is(tests.held(:'borrower'), 6, 'AC-PTS-4: held +6 on accept');
-select is(tests.avail(:'lender'), 10, 'AC-PTS-4: lender unchanged on accept');
+-- Lender has 10 + 3 x 3 first-listing bonuses = 19.
+select is(tests.avail(:'lender'), 19, 'AC-PTS-4: lender unchanged on accept');
 
 select tests.as_user(:'borrower');
 select is((confirm_handover(:'loan1')).status, 'accepted', 'AC-LOAN-4: one handover confirmation does not change state');
@@ -138,7 +142,7 @@ select is((confirm_return(:'loan1')).status, 'returned', 'both confirmed return 
 select is((confirm_return(:'loan1')).status, 'returned', 'AC-PTS-8: return confirm is idempotent');
 reset role;
 select is(tests.held(:'borrower'), 0, 'AC-PTS-6: borrower held -6 on payout');
-select is(tests.avail(:'lender'), 16, 'AC-PTS-6: lender available +6 on payout');
+select is(tests.avail(:'lender'), 25, 'AC-PTS-6: lender available +6 on payout');
 select is((select count(*) from point_transactions where loan_id = :'loan1' and kind = 'payout'), 2::bigint,
           'payout written once per party');
 
@@ -158,7 +162,7 @@ update loans set lender_return_at = now() - interval '48 hours 1 second' where i
 select is((settle_loans() ->> 'paid_out')::int, 1, 'AC-LOAN-4b: payout after 48 h without objection');
 select is((settle_loans() ->> 'paid_out')::int, 0, 'AC-LOAN-4c: job running again pays nothing');
 select is(tests.status(:'loan2'), 'returned', 'auto-paid loan is returned');
-select is(tests.avail(:'lender'), 19, 'lender paid exactly once');
+select is(tests.avail(:'lender'), 28, 'lender paid exactly once');
 
 -- ---- Borrower objects within 48 h -> disputed, points stay held --------
 select tests.as_user(:'borrower');
@@ -220,7 +224,7 @@ select throws_ok(format($$update listings set status = 'removed' where id = %L$$
 reset role;
 
 -- AC-PTS-12: conservation of points.
-select is(tests.total_points(), tests.minted(), 'AC-PTS-12: total points equal minted points');
+select is(tests.total_points(), tests.minted() - tests.forfeited(), 'AC-PTS-12: total points equal minted minus forfeited points');
 
 select * from finish();
 rollback;
