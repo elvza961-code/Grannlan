@@ -24,6 +24,11 @@ export function clampRadiusKm(km: number): number {
   return Math.min(km, MAX_DISTANCE_KM);
 }
 
+/** True when `point` is within `radiusKm` of `center` (inclusive), never beyond 5 km. */
+export function isWithinRadius(center: LatLng, point: LatLng, radiusKm = MAX_DISTANCE_KM): boolean {
+  return distanceKm(center, point) <= clampRadiusKm(radiusKm);
+}
+
 /**
  * Format a distance for display without revealing an exact address:
  * under 1 km is rounded to the nearest 100 m, otherwise to 0.5 km.

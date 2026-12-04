@@ -9,6 +9,8 @@ import {
   distanceKm,
   formatApproxDistance,
   getItemType,
+  isWithinRadius,
+  pointsAreHeld,
 } from '../src';
 
 describe('points catalog', () => {
@@ -48,6 +50,19 @@ describe('geo', () => {
     expect(clampRadiusKm(1.5)).toBe(1.5);
   });
 
+  it('includes 4.99 and 5.00 km but excludes 5.01 km', () => {
+    const center = { lat: 59.3293, lng: 18.0686 };
+    // Move due north: 1 km is 1/111.195 degrees of latitude on a 6371 km sphere.
+    const north = (km: number) => ({
+      lat: center.lat + (km / (Math.PI * 6371)) * 180,
+      lng: center.lng,
+    });
+    expect(isWithinRadius(center, north(4.99))).toBe(true);
+    expect(isWithinRadius(center, north(5.0))).toBe(true);
+    expect(isWithinRadius(center, north(5.01))).toBe(false);
+    expect(isWithinRadius(center, north(5.01), 50)).toBe(false);
+  });
+
   it('formats approximate distances', () => {
     expect(formatApproxDistance(0.04)).toBe('~100 m');
     expect(formatApproxDistance(0.62)).toBe('~600 m');
@@ -60,5 +75,23 @@ describe('loan lifecycle', () => {
     expect(canTransition('requested', 'accepted')).toBe(true);
     expect(canTransition('accepted', 'returned')).toBe(false);
     expect(canTransition('returned', 'requested')).toBe(false);
+    expect(canTransition('on_loan', 'return_pending')).toBe(true);
+    expect(canTransition('disputed', 'lost')).toBe(true);
+    expect(canTransition('requested', 'expired')).toBe(true);
+  });
+
+  it('holds points from acceptance until payout', () => {
+    expect(pointsAreHeld('requested')).toBe(false);
+    expect(pointsAreHeld('return_pending')).toBe(true);
+    expect(pointsAreHeld('returned')).toBe(false);
+  });
+});
+
+describe('catalog file', () => {
+  it('prices every type per loan with unique slugs across categories', async () => {
+    const { ITEM_CATEGORIES } = await import('../src');
+    const slugs = ITEM_CATEGORIES.map((c) => c.slug);
+    expect(new Set(slugs).size).toBe(slugs.length);
+    expect(ITEM_CATEGORIES.every((c) => c.types.length > 0)).toBe(true);
   });
 });

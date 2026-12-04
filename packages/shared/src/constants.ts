@@ -1,5 +1,7 @@
+import catalog from '../../../design/points-catalog.json';
+
 /** Points every new account starts with, so people can borrow before they have lent anything. */
-export const STARTING_POINTS = 10;
+export const STARTING_POINTS = catalog.startingPoints;
 
 /** Neighbors only: listings further away than this are never shown. */
 export const MAX_DISTANCE_KM = 5;
