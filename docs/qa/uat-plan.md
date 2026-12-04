@@ -19,7 +19,7 @@ User acceptance testing checks that GrannLån works for real neighbours, end to 
 
 ## Test area and personas
 
-All addresses are in a fictional cluster around one centre point on staging. Distances are measured from **Anna**.
+All addresses are in a fictional cluster around one centre point on staging. Distances are measured from **Anna**. Cecilia, David and Eva test a user-chosen 5 km radius; Hugo, Ingrid and Jonas test the 10 km cap.
 
 | Persona | Distance from Anna | Starting points | Role in tests |
 |---|---|---|---|
@@ -29,6 +29,10 @@ All addresses are in a fictional cluster around one centre point on staging. Dis
 | David | 5.0 km exactly | 10 | Lender with screwdriver (3), boundary |
 | Eva | 5.2 km | 10 | Lender with chairs (2), just outside radius |
 | Fredrik | 1.5 km | 3 | Low-balance borrower |
+| Hugo | 9.9 km | 10 | Lender, just inside the cap |
+| Ingrid | 10.0 km exactly | 10 | Lender, cap boundary |
+| Jonas | 10.2 km | 10 | Lender, outside the cap |
+| Karin | 1 km | 98 | Lender near the balance cap |
 | Greta | new | — | Unregistered, used for sign-up tests |
 
 ## Scenarios
@@ -42,7 +46,9 @@ Each scenario lists steps and the expected result. Record pass/fail, device, bui
 4. Sign out and in again. **Expected:** still 10, still one row.
 
 ### UAT-02 Find nearby items (AC-SRCH-1, 2, 3, 5, 9)
-1. As Anna, open the app with the radius at 5 km. **Expected:** Bertil's, Cecilia's and David's items appear; Eva's do not; Anna's own listings do not.
+1. As Anna, set the radius to 5 km. **Expected:** Bertil's, Cecilia's and David's items appear; Eva's do not; Anna's own listings do not.
+1b. Set the radius to 10 km. **Expected:** Hugo's and Ingrid's items also appear; Jonas's never do.
+1c. Set the radius back to Auto. **Expected:** the app shows which radius it picked, and it matches the smallest option with at least 20 items in the seed data.
 2. Set radius to 1 km. **Expected:** only Bertil's items.
 3. Open the map. **Expected:** pins are approximate (not on the exact house) and stay in the same place after refresh.
 4. Search "borr". **Expected:** the drill appears.
@@ -133,6 +139,12 @@ Each scenario lists steps and the expected result. Record pass/fail, device, bui
 1. After completed loans, check Anna's stats. **Expected:** only returned loans counted.
 2. Seed a user with 10 good loans. **Expected:** "Trusted neighbour" badge.
 3. Set OS text size to maximum and run UAT-03 with a screen reader. **Expected:** completes, nothing clipped.
+
+### UAT-21 Economy rules (AC-PTS-16, 18, 19, 20)
+1. As Greta (new, 10 points), create 4 listings. **Expected:** +3, +3, +3, then nothing; balance 19.
+2. On staging, set Fredrik to 4 points and run the monthly top-up twice. **Expected:** +2 once; balance 6.
+3. Karin (98) lends a drill (6) and the return completes. **Expected:** Karin ends at 100, the borrower is charged 6, and history shows that 4 points were not credited because of the cap. Repeat with Karin at exactly 100. **Expected:** the return still completes with 0 credited.
+4. Try to list an item above the value limit. **Expected:** refused with an explanation.
 
 ## Bug severity
 

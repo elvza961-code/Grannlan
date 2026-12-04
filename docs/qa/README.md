@@ -16,7 +16,8 @@ This folder holds the quality plan for GrannLån, the neighbour item-lending app
 - **No deposit** is taken.
 - Owners **cannot change** an item's point cost; it is always the catalog value for the item type.
 - Neighbours should be verified with **BankID** if a free or affordable integration exists; otherwise email verification plus address check is the fallback. The criteria below cover both and mark BankID-only ones.
-- Proximity is capped at **5 km**.
+- Proximity is capped at **10 km** (`MAX_DISTANCE_KM`), default radius **Auto** (smallest of 0.5/1/2/5/10 km with at least 20 items).
+- Economy: monthly top-up toward **6** (max +3), **+3** for each of the first **3** listings, balance cap **100** (available + held; excess not credited), and an item value limit with a lost-item process.
 - The lender is paid when both confirm the return, or **automatically 48 hours after the lender confirms** if the borrower hasn't objected. An objection opens a dispute.
 - Scope added: "looking for" posts, reservation calendar with waitlist, point bonuses, banned items and admin moderation, terms of use, FAQ, neighbourhood groups, and a settings panel with Swedish/English and dark mode. Later also: QR handover, before/after photos, invite bonuses, bundles, impact stats, badges, favourites and accessibility from the start.
 
@@ -30,9 +31,9 @@ These change expected results. Until they are answered, tests assume the **defau
 | Q3 | Can a borrower have several pending requests whose total exceeds their balance? | Yes, pending requests do not hold points. Only accept holds. |
 | Q4 | How long before an unanswered request expires? | 48 hours. |
 | Q5 | Who resolves a dispute, and what happens to held points? | Held points stay frozen until an admin resolves it. |
-| Q6 | Is the 5 km limit measured from the user's verified home address or their live GPS position? | Verified home address. |
-| Q8 | Do group-only listings still require the 5 km radius? | Yes. |
-| Q9 | Bonus amounts? | First listing +2, 5-star return +1 to the lender. |
+| Q6 | Is the distance limit measured from the user's verified home address or their live GPS position? | Verified home address. |
+| Q8 | Do group-only listings still require the distance limit? | Yes. |
+| Q9 | Is the 5-star-return bonus still planned alongside the listing bonus? | Post-launch, +1 to the lender, subject to the cap. |
 | Q10 | Does a QR-confirmed return pay out immediately? | Yes, it counts as both parties confirming. |
 | Q11 | Invite bonus amount and monthly cap? | 3 points, max 10 invites paid per month. |
 | Q7 | Can a user with active loans delete their account? | No, deletion is blocked until all loans are closed. |

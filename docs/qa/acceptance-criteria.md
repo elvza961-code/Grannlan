@@ -1,6 +1,6 @@
 # Acceptance criteria
 
-**Release scope:** sections 1–9, 12 (moderation), 13 (terms/FAQ), 15 (settings) and 21 (accessibility) are **MVP**. Sections 10, 11, 14, 16–20, bonus rules (AC-PTS-16/17) and BankID-only criteria are **post-launch** per the backlog (docs/backlog/BACKLOG.md). MVP sign-in is email or phone one-time code; BankID comes later.
+**Release scope:** sections 1–9, 12 (moderation), 13 (terms/FAQ), 15 (settings) and 21 (accessibility) are **MVP**. Sections 10, 11, 14, 16–20, the 5-star and invite bonus rules and BankID-only criteria are **post-launch** per the backlog (docs/backlog/BACKLOG.md). MVP sign-in is email or phone one-time code; BankID comes later.
 
 Format: each criterion has an ID, is written so a test can pass or fail it, and is tagged with the lowest test layer that should cover it: **U** unit, **I** integration (API + real DB), **E** end-to-end (web or mobile UI), **M** manual/UAT only.
 
@@ -37,6 +37,7 @@ Format: each criterion has an ID, is written so a test can pass or fail it, and 
 | AC-LIST-5 | Must: an owner can edit, pause and remove their listing. Paused and removed listings disappear from search within one refresh. | I, E |
 | AC-LIST-6 | Must: a listing with an accepted or on-loan loan cannot be removed; it can only be paused. Editing it does not change the cost of loans already requested. | I |
 | AC-LIST-7 | Should: photos are resized/compressed on upload, and EXIF location data is stripped. | I |
+| AC-LIST-9 | Must: listing an item whose declared value exceeds the configured item value limit is refused, with a message explaining why (no deposit exists). The limit is server config. | I, E |
 | AC-LIST-8 | Must: a user cannot edit, pause or remove another user's listing. | I |
 
 ## 3. Search, filter and proximity (SRCH)
@@ -45,9 +46,10 @@ Distance is the great-circle (haversine) distance between the searcher's verifie
 
 | ID | Criterion | Layer |
 |---|---|---|
-| AC-SRCH-1 | Must: results never include a listing more than 5.000 km from the searcher, whatever radius the client sends (e.g. `radius=50` is clamped to 5 or rejected). | I |
-| AC-SRCH-2 | Must: boundary. A listing at 4.99 km is included, at exactly 5.00 km is included, at 5.01 km is excluded. | U, I |
-| AC-SRCH-3 | Must: the radius control offers values up to 5 km (e.g. 0.5, 1, 2, 5) and the results match the chosen radius. | E |
+| AC-SRCH-1 | Must: results never include a listing farther than `MAX_DISTANCE_KM` (10 km) from the searcher, whatever radius the client sends (e.g. `radius=50` is clamped). Tests import `MAX_DISTANCE_KM` instead of hard-coding 10. | I |
+| AC-SRCH-2 | Must: boundary at the cap. A listing at 9.99 km is included, at exactly 10.00 km is included, at 10.01 km is excluded. The same inclusive rule holds for each chosen radius (e.g. 4.99/5.00/5.01 with radius 5). | U, I |
+| AC-SRCH-3 | Must: the radius control offers 0.5, 1, 2, 5 and 10 km plus "Auto", and results match the chosen radius. | E |
+| AC-SRCH-13 | Must: Auto (the default) picks the smallest of 0.5, 1, 2, 5, 10 km with at least 20 matching items, or 10 km if none has 20. The chosen value is shown and the user can override it. Counts use the same visibility rules as search (own, blocked and paused listings excluded). | U, I, E |
 | AC-SRCH-4 | Must: the distance shown on each result is rounded (e.g. to 100 m) and is within 250 m of the true distance (shown as ~100 m steps under 1 km, ~0.5 km steps above). | U |
 | AC-SRCH-5 | Must: the map shows an approximate location only. The shown point is offset from the real address by 150–400 m, and the offset is stable per listing (the same on every request) so it cannot be averaged out. No API response contains exact coordinates of another user. | I |
 | AC-SRCH-6 | Must: free-text search on item matches title and category, case-insensitive, including Swedish characters å, ä, ö ("såg" finds "Såg" and "Bågsåg"). | I |
@@ -56,7 +58,7 @@ Distance is the great-circle (haversine) distance between the searcher's verifie
 | AC-SRCH-9 | Must: the searcher's own listings, paused/removed listings, and listings by users they have blocked or who blocked them are excluded. | I |
 | AC-SRCH-10 | Must: filters combine with AND. Clearing a filter restores the wider result set. | I, E |
 | AC-SRCH-11 | Should: an empty result shows a helpful empty state (e.g. "Inga saker inom 2 km. Prova 5 km."). | E |
-| AC-SRCH-12 | Should: search responds in under 1 s at p95 with 10,000 listings in the 5 km area. | performance |
+| AC-SRCH-12 | Should: search responds in under 1 s at p95 with 10,000 listings in the 10 km area. | performance |
 
 ## 4. Date availability and booking (DATE)
 
@@ -89,10 +91,14 @@ See [loan-state-machine.md](loan-state-machine.md) for the transaction types.
 | AC-PTS-9 | Must: declining, cancelling or expiring a REQUESTED loan creates no ledger rows. | I |
 | AC-PTS-10 | Must: a user cannot request their own listing. | I |
 | AC-PTS-11 | Must: the balance shown in the app equals the sum of the user's ledger rows. A reconciliation job/query finds zero mismatches across all users. | I |
-| AC-PTS-12 | Must: conservation. Sum of all users' (available + held) = sum of `SIGNUP_GRANT` + `BONUS` + `ADMIN_ADJUST`. Checked by a test after every integration test run. | I |
+| AC-PTS-12 | Must: conservation. Sum of all users' (available + held) = sum of `SIGNUP_GRANT` + `BONUS` (incl. top-ups and listing bonuses) + `ADMIN_ADJUST` − points not credited because of the balance cap. Every uncredited amount is recorded on the ledger, so the equation is computable from ledger rows alone. Checked by a test after every integration test run. | I |
 | AC-PTS-13 | Must: ledger rows cannot be updated or deleted by the API. Corrections are new `ADMIN_ADJUST` rows with a reason and actor. | I |
 | AC-PTS-14 | Must: no client-supplied field can set a balance or a transaction amount. | I |
-| AC-PTS-16 | Must: bonuses. First-listing bonus is paid once per user (not again after deleting and re-creating a listing); 5-star-return bonus is paid once per loan. Amounts come from server config, not the client. | I |
+| AC-PTS-16 | Must: listing bonus. +3 points for each of the user's first 3 listings ever (deleted and removed listings count), so at most +9 per user. Re-creating a deleted listing pays nothing. Amounts come from server config, not the client. | U, I |
+| AC-PTS-18 | Must: monthly top-up. Once per calendar month, a user whose available + held is below 6 gets min(3, 6 − balance). Balance 0 → +3, 4 → +2, 5 → +1, 6 or more → 0. One ledger row per user per month; re-running the job the same month pays nothing. | U, I |
+| AC-PTS-19 | Must: balance cap. available + held never exceeds 100. A payout or bonus that would exceed it credits only up to 100 (`creditableAmount`); the borrower is still charged the full cost. | U, I |
+| AC-PTS-20 | Must: a lender exactly at 100 who receives a payout gets 0 credited, and the return still completes (state RETURNED, borrower charged, a ledger row recording the uncredited amount). It must not fail on a zero-delta constraint. | I |
+| AC-PTS-21 | Should: lenders at or above a warning threshold (e.g. 80) see a nudge to borrow instead, and the accept screen shows how many points will actually be credited when they're near the cap. | E |
 | AC-PTS-17 | Should: an admin dashboard shows total points in circulation, points created via bonuses per week, and the share of users with 0 points, so the economy can be tuned. | I |
 | AC-PTS-15 | Should: the user can see their transaction history with date, item, counterparty and amount. | E |
 
@@ -111,6 +117,7 @@ See [loan-state-machine.md](loan-state-machine.md) for the transaction types.
 | AC-LOAN-5 | Must: unanswered requests expire after 48 h (Q4) and accepted loans with no handover by start date + 48 h are cancelled with `RELEASE`. | I |
 | AC-LOAN-6 | Must: a chat thread opens when a request is created, visible only to the two participants. | I, E |
 | AC-LOAN-7 | Must: after RETURNED, each party can rate the other once (1–5 stars, optional comment). Ratings are visible on profiles after both rate or after 14 days. | I, E |
+| AC-LOAN-9 | Must: lost-item process. Resolving a dispute as LOST pays the lender, pauses the listing, flags the borrower for admin review, and is explained in the terms and FAQ. | I, M |
 | AC-LOAN-8 | Must: an open dispute keeps points held until an admin resolves it. | I |
 
 ## 7. Trust, safety and privacy (SAFE)
@@ -147,7 +154,7 @@ See [loan-state-machine.md](loan-state-machine.md) for the transaction types.
 | ID | Criterion | Layer |
 |---|---|---|
 | AC-WANT-1 | Must: a verified user can post a request for an item (title, category, optional dates, optional max points). | I, E |
-| AC-WANT-2 | Must: posts are visible only to users within 5 km (same rules as AC-SRCH-1, 2, 5, 9). | I |
+| AC-WANT-2 | Must: posts are visible only to users within the distance limit (`MAX_DISTANCE_KM`) (same rules as AC-SRCH-1, 2, 5, 9). | I |
 | AC-WANT-3 | Must: a neighbour can answer by linking an existing or new listing; the poster is notified and can request it through the normal loan flow. | I, E |
 | AC-WANT-4 | Must: posts expire after 14 days and can be closed by the author; closed posts disappear from feeds. | I |
 | AC-WANT-5 | Must: banned-item rules (AC-MOD-1) apply to posts too. | I |
@@ -186,9 +193,9 @@ See [loan-state-machine.md](loan-state-machine.md) for the transaction types.
 | ID | Criterion | Layer |
 |---|---|---|
 | AC-GRP-1 | Must: a user can create a group (e.g. a BRF) and invite members via link or code. | I, E |
-| AC-GRP-2 | Must: a listing can be shown to everyone within 5 km or only to selected groups. | I |
+| AC-GRP-2 | Must: a listing can be shown to everyone within the distance limit (`MAX_DISTANCE_KM`) or only to selected groups. | I |
 | AC-GRP-3 | Must: group-only listings never appear to non-members, including through search, direct link or API. | I |
-| AC-GRP-4 | Must: group membership does not bypass the 5 km rule for public listings (decide with Elvis whether group listings ignore distance; default: they still require 5 km). | I |
+| AC-GRP-4 | Must: group membership does not bypass the distance limit for public listings (decide with Elvis whether group listings ignore distance; default: they still require 5 km). | I |
 | AC-GRP-5 | Must: group admins can remove members; removed members lose access to group-only listings immediately, without affecting loans in progress. | I |
 
 ## 15. Settings: language and dark mode (SET)
@@ -220,7 +227,7 @@ See [loan-state-machine.md](loan-state-machine.md) for the transaction types.
 | ID | Criterion | Layer |
 |---|---|---|
 | AC-INV-1 | Must: each user has a personal invite link/code. | E |
-| AC-INV-2 | Must: the inviter gets the invite bonus (`BONUS`, server-configured amount) only when the invitee is verified (BankID if enabled) and lives within 5 km, and only once per invitee. | I |
+| AC-INV-2 | Must: the inviter gets the invite bonus (`BONUS`, server-configured amount) only when the invitee is verified (BankID if enabled) and lives within the distance limit (`MAX_DISTANCE_KM`), and only once per invitee. | I |
 | AC-INV-3 | Must: anti-farming. Self-invites, a second account on the same BankID, or an invitee who is later found to be a duplicate pay nothing; a cap of bonuses per inviter per month (default 10) is enforced. | I |
 | AC-INV-4 | Should: the invitee sees who invited them, and the inviter is notified when the bonus is paid. | E |
 
@@ -251,7 +258,7 @@ See [loan-state-machine.md](loan-state-machine.md) for the transaction types.
 |---|---|---|
 | AC-FAV-1 | Must: a user can save and unsave listings and neighbours; favourites persist across devices. | I, E |
 | AC-FAV-2 | Must: when a favourited listing becomes available again (loan returned, paused listing resumed, booked dates freed), the user is notified once per change. | I |
-| AC-FAV-3 | Must: a user can opt in to "notify me when someone nearby lists X" (item type); a new matching listing within 5 km sends one notification. | I |
+| AC-FAV-3 | Must: a user can opt in to "notify me when someone nearby lists X" (item type); a new matching listing within the distance limit (`MAX_DISTANCE_KM`) sends one notification. | I |
 | AC-FAV-4 | Must: favourites of blocked users or removed listings disappear and trigger no notifications. | I |
 
 ## 21. Accessibility (A11Y)
