@@ -1,11 +1,12 @@
 # Generates docs/backlog/BACKLOG.md. Edit the data, re-run, commit.
 import sys
-OWN = {'H': 'Harness', 'FS': 'Fullstack', 'DS': 'Design', 'QA': 'QA'}
+OWN = {'H': 'Harness', 'FS': 'Fullstack', 'DS': 'Design', 'QA': 'QA', 'LA': 'Legal & launch'}
 epics = []
 def epic(key, name, goal):
     epics.append({'key': key, 'name': name, 'goal': goal, 'tickets': []})
-def t(title, owner, ms, ac, refs='', deps='', status='To do', prio='P1'):
-    epics[-1]['tickets'].append(dict(title=title, owner=owner, ms=ms, ac=ac, refs=refs, deps=deps, status=status, prio=prio))
+def t(title, owner, ms, ac, refs='', deps='', status='To do', prio='P1', id=None):
+    # Tickets added after the first numbering pass carry an explicit id so existing IDs never shift.
+    epics[-1]['tickets'].append(dict(title=title, owner=owner, ms=ms, ac=ac, refs=refs, deps=deps, status=status, prio=prio, fixed_id=id))
 
 epic('FND', 'Foundation and tooling', 'A repo where every role can build, test and ship safely.')
 t('Monorepo scaffold: Expo app, shared package, pnpm workspaces', 'H', 'M0', [
@@ -40,13 +41,15 @@ t('Sign up and sign in with email or phone (OTP)', 'FS', 'M1', ['Registration is
 t('Email and phone verification gate', 'FS', 'M1', ['Unverified accounts cannot list, request or lend'], refs='AC-AUTH-4', deps='GL-19', prio='P0')
 t('Profile with name, photo and hidden verified address', 'FS', 'M1', ['Address is geocoded server side and never returned to other users'], refs='AC-AUTH-11, AC-AUTH-12', deps='GL-19', prio='P0')
 t('Row-level security for every table', 'FS', 'M1', ['Users can only read and change their own data; pgTAP tests prove it'], refs='AC-AUTH-11', deps='GL-7', prio='P0')
-t('BankID sign-in through an OIDC broker (later)', 'FS', 'M3', ['One personal identity number per account', 'Broker chosen and costed with Elvis first'], refs='AC-AUTH-6', prio='P3')
+t('BankID one-time verification of new accounts (later)', 'FS', 'M3', ['BankID is used once at sign-up to verify identity; daily sign-in stays email/phone', 'One personal identity number per account', 'Broker: TIC Identity (about 145 SEK/month) to start, or Criipto/Idura (about €67/month); confirm with Elvis before signing up'], refs='AC-AUTH-6', prio='P3')
 
 epic('PTS', 'Points economy and ledger', 'A fair, auditable points system where you earn by lending and spend by borrowing.')
 t('Append-only ledger with available and held balances', 'FS', 'M1', ['Kinds: signup_grant, hold, release, payout, bonus, admin_adjust', 'No negative balance, enforced in the database', 'Ledger rows cannot be updated or deleted'], refs='AC-PTS-2, 11 to 14', deps='GL-7', prio='P0')
 t('Signup grant of 10 points at verification', 'FS', 'M1', ['Exactly one +10 row per account, never before verification'], refs='AC-AUTH-5, AC-PTS-1', deps='GL-20, GL-24', prio='P0')
 t('Points balance and transaction history screen', 'FS', 'M1', ['Shows available, held and every transaction with item and counterparty'], refs='AC-PTS-15', deps='GL-24')
-t('Bonus rules: first listing and 5-star return', 'FS', 'M2', ['Each rule pays at most once per trigger; amounts are server config'], refs='AC-PTS-16', deps='GL-24')
+t('Listing bonus: +3 points for each of the first 3 listings', 'FS', 'M1', ['Paid when the listing completes its first loan, not at creation', 'At most 3 listings per user and once per listing; values match packages/shared/src/economy.ts'], refs='AC-PTS-16', deps='GL-24, GL-30')
+t('Monthly top-up: up to 3 points for anyone below 6', 'FS', 'M1', ['Monthly job tops balances (available + held) up toward 6, at most +3, never above 6', 'One bonus ledger row per user per month, idempotent on re-run'], deps='GL-24', prio='P0', id=72)
+t('Balance cap of 100 points', 'FS', 'M1', ['Payouts and bonuses above 100 are not credited; the ledger records what was credited', 'Lenders near the cap see a warning nudging them to borrow'], deps='GL-24, GL-39', prio='P0', id=73)
 t('Economy dashboard for admins', 'FS', 'M2', ['Points in circulation, bonuses per week, share of users at zero'], refs='AC-PTS-17', prio='P2')
 t('Ledger reconciliation job', 'FS', 'M2', ['Nightly check that balances equal ledger sums and points are conserved'], refs='AC-PTS-11, AC-PTS-12', deps='GL-24')
 
@@ -56,8 +59,9 @@ t('Photo upload with compression and EXIF stripping', 'FS', 'M1', ['Images resiz
 t('My items screen', 'FS', 'M1', ['Owner sees all their listings with status and active loans'], deps='GL-30')
 
 epic('SRCH', 'Browse, search and filter', 'Find what neighbors within 5 km have, for the dates you need.')
-t('Proximity search capped at the distance limit (PostGIS)', 'FS', 'M1', ['Server never returns anything beyond MAX_DISTANCE_KM (5.00 km today, may change)', 'Distances are rounded; exact locations never leave the server'], refs='AC-SRCH-1, 2, 4, 9, 12', deps='GL-21, GL-30', prio='P0')
-t('Filters: item text, category, dates and radius', 'FS', 'M1', ['Filters combine with AND; Swedish characters match', 'Radius options 0.5, 1, 2, 5 km'], refs='AC-SRCH-3, 6, 7, 8, 10, 11', deps='GL-33', prio='P0')
+t('Proximity search capped at the distance limit (PostGIS)', 'FS', 'M1', ['Server never returns anything beyond MAX_DISTANCE_KM (10 km)', 'Distances are rounded; exact locations never leave the server'], refs='AC-SRCH-1, 2, 4, 9, 12', deps='GL-21, GL-30', prio='P0')
+t('Filters: item text, category, dates and radius', 'FS', 'M1', ['Filters combine with AND; Swedish characters match', 'Radius options auto, 0.5, 1, 2, 5, 10 km (RADIUS_OPTIONS_KM)'], refs='AC-SRCH-3, 6, 7, 8, 10, 11', deps='GL-33', prio='P0')
+t('Auto radius as the default', 'FS', 'M1', ['Default radius is the smallest option with at least 20 items (pickAutoRadius), up to 10 km', 'The chosen radius is shown and can be overridden'], deps='GL-33', prio='P0', id=74)
 t('Map view with approximate locations', 'FS', 'M1', ['Pins offset 150 to 400 m; list alternative for accessibility'], refs='AC-SRCH-5, AC-A11Y-3', deps='GL-33')
 
 epic('LOAN', 'Loan flow', 'Request, hand over, return and rate, with points moving safely.')
@@ -74,8 +78,9 @@ epic('SAFE', 'Trust, safety and privacy', 'Neighbors feel safe lending and borro
 t('Report and block users and listings', 'FS', 'M2', ['Reports reach an admin queue; blocking hides both ways', 'Required by App Store rules for apps with user content'], refs='AC-SAFE-1, AC-SAFE-2', deps='GL-30')
 t('Disputes for damage or no-return', 'FS', 'M2', ['Points stay held until an admin resolves to returned or lost'], refs='AC-LOAN-8', deps='GL-39')
 t('Banned items list and moderation admin view', 'FS', 'M2', ['Configurable banned categories and words', 'Admin actions logged; non-admins get 403; suspension'], refs='AC-MOD-1 to 4', deps='GL-44')
+t('Estimated item value and lost-item process', 'FS', 'M1', ['Every listing has a required estimated value in SEK, shown to borrowers; no value ceiling (decided by Elvis)', 'Lost-item process: dispute resolved as lost pays the lender, flags the borrower and is explained in the terms'], refs='AC-LOAN-8', deps='GL-30, GL-45', prio='P0', id=75)
 t('GDPR: data export and account deletion', 'FS', 'M2', ['Machine-readable export; deletion anonymises while keeping the ledger valid'], refs='AC-SAFE-3, AC-SAFE-4', deps='GL-24')
-t('Terms of use and privacy policy with versioned acceptance', 'DS', 'M2', ['States responsibility for damage or loss and the dispute process', 'Re-acceptance on new versions'], refs='AC-TERMS-1 to 3')
+t('Terms of use and privacy policy with versioned acceptance', 'LA', 'M2', ['States responsibility for damage or loss and the dispute process', 'Re-acceptance on new versions'], refs='AC-TERMS-1 to 3')
 t('FAQ in Swedish and English', 'DS', 'M2', ['Covers points, 48 h payout, disputes, privacy, BankID, impact figures'], refs='AC-TERMS-4, AC-IMP-4')
 
 epic('NOTIF', 'Notifications', 'People hear about what matters, in their language.')
@@ -95,7 +100,7 @@ t('Per-item availability calendar', 'FS', 'M2', ['Shows available, booked and un
 t('Waitlist for booked periods', 'FS', 'M2', ['No points held; notified when a slot frees up; can leave'], refs='AC-RES-3 to 5', deps='GL-56, GL-50')
 
 epic('WANT', '"Looking for" posts', 'Ask neighbors for something nobody has listed yet.')
-t('Post, answer and close "Looking for" requests', 'FS', 'M2', ['Visible within 5 km only; answer by linking a listing; expire after 14 days; banned items apply'], refs='AC-WANT-1 to 5', deps='GL-33')
+t('Post, answer and close "Looking for" requests, shown as "needed in your area"', 'FS', 'M1', ['Open requests nearby are shown on the home screen as "needed in your area"', 'Visible within the search radius only; answer by linking a listing; expire after 14 days; banned items apply'], refs='AC-WANT-1 to 5', deps='GL-33')
 
 epic('GRP', 'Neighbourhood groups', 'Share within a housing association (BRF) or street group.')
 t('Create groups and invite members', 'FS', 'M2', ['Invite by link or code; admins can remove members'], refs='AC-GRP-1, AC-GRP-5', deps='GL-21')
@@ -116,19 +121,26 @@ epic('REL', 'Quality and release', 'Ship to the App Store, Google Play and the w
 t('Integration tests for ledger and concurrency (pgTAP)', 'QA', 'M1', ['No double spend, idempotency and overlap tests run against real Postgres in CI'], refs='AC-PTS-2 to 8, AC-DATE-3, 4', deps='GL-36', prio='P0')
 t('End-to-end tests for the core loop', 'QA', 'M1', ['Sign up, list, search, request, accept, hand over, return, rate on web'], refs='AC-UX-2', deps='GL-42')
 t('UAT round with personas', 'QA', 'M2', ['Run docs/qa/uat-plan.md on staging; log findings as tickets'], deps='GL-9, GL-11')
-t('Store listings, icons and release builds', 'H', 'M3', ['App Store and Google Play listings, privacy labels, production EAS builds, web hosting'], deps='GL-9', prio='P1')
+t('Store listings and privacy forms', 'LA', 'M3', ['App Store and Google Play listing copy, screenshots plan, privacy labels / data safety forms, age rating'], deps='GL-9', prio='P1')
+t('App icons, splash and production release builds', 'H', 'M3', ['Final icon and splash from the design tokens', 'Production EAS builds and store submission profiles; production web hosting'], deps='GL-9, GL-12', prio='P1', id=78)
+t('Neighborhood-by-neighborhood launch plan', 'LA', 'M3', ['Pick the first neighborhood and a target of seeded real listings before opening', 'Invite flow, local outreach and success metrics (items per km², loans per week) per area', 'Criteria for opening the next neighborhood'], deps='GL-58, GL-70', prio='P0', id=76)
+t('Seed the first neighborhood with real listings', 'LA', 'M3', ['Target number of real listings in place before invitations go out', 'Admin tooling or script to onboard seed lenders'], deps='GL-76, GL-30', prio='P0', id=77)
 
 # number tickets
 n = 0
 for e in epics:
     for x in e['tickets']:
-        n += 1; x['id'] = f'GL-{n}'
+        if x['fixed_id']:
+            x['id'] = f"GL-{x['fixed_id']}"
+        else:
+            n += 1; x['id'] = f'GL-{n}'
+n = sum(len(e['tickets']) for e in epics)
 
 # Release scope, agreed with Elvis on 2026-12-04: the first version covers accounts,
 # listings, search within the distance cap, the loan flow with points, chat and settings,
 # plus what those need to work and to launch. Everything else is post-launch.
-MVP = {*range(1, 23), 24, 25, 26, 30, 31, 32, 33, 34, 35, *range(36, 44), 44, 45, 46, 47, 48,
-       50, 51, 53, 54, 55, 68, 69, 70, 71}
+MVP = {*range(1, 23), 24, 25, 26, 27, 30, 31, 32, 33, 34, 35, *range(36, 44), 44, 45, 46, 47, 48,
+       50, 51, 53, 54, 55, 58, 68, 69, 70, 71, *range(72, 79)}
 for e in epics:
     for x in e['tickets']:
         num = int(x['id'][3:])
@@ -139,8 +151,8 @@ w = out.append
 w('# GrannLån backlog\n')
 w('Internal tickets for every deliverable, grouped into epics. Reference ticket IDs in branch names, PR titles and commits, for example `GL-36: loan state machine`.\n')
 w('This file is generated by `scripts/backlog.py`. Edit the data there and re-run it rather than editing the file by hand, so numbering stays stable. New tickets go at the end of their epic and take the next free number.\n')
-w('**Owners:** Harness (tooling, CI, release), Fullstack (app + Supabase), Design (UI, tokens, content), QA (tests, UAT).  ')
-w('**Release:** `MVP` is the first version (accounts, listings, search within the distance cap, loan flow with points, chat, settings, and what they need to launch). `Post-launch` waits until the MVP ships. Work MVP tickets first.  ')
+w('**Owners:** Harness (tooling, CI), Fullstack (app + Supabase), Design (UI, tokens, content), QA (tests, UAT), Legal & launch (terms, privacy, store listings, launch plan).  ')
+w('**Release:** `MVP` is the first version (accounts, listings, search within the distance cap, loan flow with points and the economy rules, chat, settings, "needed in your area", and what they need to launch). `Post-launch` waits until the MVP ships. Work MVP tickets first.  ')
 w('**Milestones (order of work):** M0 Foundation, M1 core loop, M2 trust and engagement, M3 growth and launch.  ')
 w('**Priority:** P0 blocks the milestone, P1 needed for it, P2 nice to have, P3 later.  ')
 w('**Status:** To do, In progress, In review (PR), Done.  ')
@@ -150,7 +162,7 @@ w('| Epic | Tickets | MVP | Post-launch |'); w('| --- | --- | --- | --- |')
 for e in epics:
     ids = [x['id'] for x in e['tickets']]
     cnt = {m: sum(1 for x in e['tickets'] if x['rel']==m) for m in ['MVP','Post-launch']}
-    w(f"| {e['key']}: {e['name']} | {ids[0]} to {ids[-1]} | " + ' | '.join(str(cnt[m] or '') for m in ['MVP','Post-launch']) + ' |')
+    w(f"| {e['key']}: {e['name']} | {', '.join(ids)} | " + ' | '.join(str(cnt[m] or '') for m in ['MVP','Post-launch']) + ' |')
 mv = sum(1 for e in epics for x in e['tickets'] if x['rel']=='MVP')
 w(f'\nTotal: {n} tickets, {mv} in the MVP.\n')
 w('## MVP checklist\n')
