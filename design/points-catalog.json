@@ -1,0 +1,344 @@
+{
+  "version": 1,
+  "pricing": "per_loan",
+  "startingPoints": 10,
+  "notes": "Source list for seeding item_categories and item_types. Owners pick the closest type; points are charged once per loan.",
+  "categories": [
+    {
+      "slug": "hand_tools",
+      "name": {
+        "sv": "Handverktyg",
+        "en": "Hand tools"
+      },
+      "icon": "wrench",
+      "types": [
+        {
+          "slug": "screwdriver",
+          "name": {
+            "sv": "Skruvmejsel",
+            "en": "Screwdriver"
+          },
+          "points": 3
+        },
+        {
+          "slug": "hammer",
+          "name": {
+            "sv": "Hammare",
+            "en": "Hammer"
+          },
+          "points": 3
+        },
+        {
+          "slug": "saw",
+          "name": {
+            "sv": "Såg",
+            "en": "Saw"
+          },
+          "points": 4
+        }
+      ]
+    },
+    {
+      "slug": "power_tools",
+      "name": {
+        "sv": "Elverktyg",
+        "en": "Power tools"
+      },
+      "icon": "drill",
+      "types": [
+        {
+          "slug": "drill",
+          "name": {
+            "sv": "Borrmaskin",
+            "en": "Drill"
+          },
+          "points": 6
+        },
+        {
+          "slug": "sander",
+          "name": {
+            "sv": "Slipmaskin",
+            "en": "Sander"
+          },
+          "points": 6
+        },
+        {
+          "slug": "circular_saw",
+          "name": {
+            "sv": "Cirkelsåg",
+            "en": "Circular saw"
+          },
+          "points": 8
+        }
+      ]
+    },
+    {
+      "slug": "garden",
+      "name": {
+        "sv": "Trädgård",
+        "en": "Garden"
+      },
+      "icon": "leaf",
+      "types": [
+        {
+          "slug": "lawnmower",
+          "name": {
+            "sv": "Gräsklippare",
+            "en": "Lawnmower"
+          },
+          "points": 10
+        },
+        {
+          "slug": "hedge_trimmer",
+          "name": {
+            "sv": "Häcksax",
+            "en": "Hedge trimmer"
+          },
+          "points": 8
+        },
+        {
+          "slug": "wheelbarrow",
+          "name": {
+            "sv": "Skottkärra",
+            "en": "Wheelbarrow"
+          },
+          "points": 6
+        }
+      ]
+    },
+    {
+      "slug": "ladders",
+      "name": {
+        "sv": "Stegar",
+        "en": "Ladders"
+      },
+      "icon": "ladder",
+      "types": [
+        {
+          "slug": "step_ladder",
+          "name": {
+            "sv": "Trappstege",
+            "en": "Step ladder"
+          },
+          "points": 5
+        },
+        {
+          "slug": "ladder",
+          "name": {
+            "sv": "Stege",
+            "en": "Ladder"
+          },
+          "points": 8
+        }
+      ]
+    },
+    {
+      "slug": "furniture_party",
+      "name": {
+        "sv": "Möbler och fest",
+        "en": "Furniture and party"
+      },
+      "icon": "chair",
+      "types": [
+        {
+          "slug": "folding_chair",
+          "name": {
+            "sv": "Fällstol",
+            "en": "Folding chair"
+          },
+          "points": 2
+        },
+        {
+          "slug": "table",
+          "name": {
+            "sv": "Bord",
+            "en": "Table"
+          },
+          "points": 4
+        },
+        {
+          "slug": "canopy",
+          "name": {
+            "sv": "Partytält",
+            "en": "Tent/canopy"
+          },
+          "points": 10
+        }
+      ]
+    },
+    {
+      "slug": "kitchen",
+      "name": {
+        "sv": "Kök",
+        "en": "Kitchen"
+      },
+      "icon": "utensils",
+      "types": [
+        {
+          "slug": "stand_mixer",
+          "name": {
+            "sv": "Köksmaskin",
+            "en": "Stand mixer"
+          },
+          "points": 6
+        },
+        {
+          "slug": "waffle_iron",
+          "name": {
+            "sv": "Våffeljärn",
+            "en": "Waffle iron"
+          },
+          "points": 3
+        }
+      ]
+    },
+    {
+      "slug": "transport",
+      "name": {
+        "sv": "Fordon och transport",
+        "en": "Vehicles and transport"
+      },
+      "icon": "truck",
+      "types": [
+        {
+          "slug": "trailer",
+          "name": {
+            "sv": "Släpvagn",
+            "en": "Trailer"
+          },
+          "points": 20
+        },
+        {
+          "slug": "bike_trailer",
+          "name": {
+            "sv": "Cykelkärra",
+            "en": "Bike trailer"
+          },
+          "points": 8
+        }
+      ]
+    },
+    {
+      "slug": "sport_outdoor",
+      "name": {
+        "sv": "Sport och friluftsliv",
+        "en": "Sport and outdoor"
+      },
+      "icon": "tent",
+      "types": [
+        {
+          "slug": "tent",
+          "name": {
+            "sv": "Tält",
+            "en": "Tent"
+          },
+          "points": 8
+        },
+        {
+          "slug": "kayak",
+          "name": {
+            "sv": "Kajak",
+            "en": "Kayak"
+          },
+          "points": 15
+        }
+      ]
+    },
+    {
+      "slug": "kids",
+      "name": {
+        "sv": "Barn",
+        "en": "Kids"
+      },
+      "icon": "baby",
+      "types": [
+        {
+          "slug": "stroller",
+          "name": {
+            "sv": "Barnvagn",
+            "en": "Stroller"
+          },
+          "points": 6
+        },
+        {
+          "slug": "car_seat",
+          "name": {
+            "sv": "Bilbarnstol",
+            "en": "Car seat"
+          },
+          "points": 6
+        }
+      ]
+    },
+    {
+      "slug": "electronics",
+      "name": {
+        "sv": "Elektronik",
+        "en": "Electronics"
+      },
+      "icon": "speaker",
+      "types": [
+        {
+          "slug": "projector",
+          "name": {
+            "sv": "Projektor",
+            "en": "Projector"
+          },
+          "points": 8
+        },
+        {
+          "slug": "speaker",
+          "name": {
+            "sv": "Högtalare",
+            "en": "Speaker"
+          },
+          "points": 5
+        }
+      ]
+    },
+    {
+      "slug": "cleaning",
+      "name": {
+        "sv": "Städ",
+        "en": "Cleaning"
+      },
+      "icon": "spray",
+      "types": [
+        {
+          "slug": "pressure_washer",
+          "name": {
+            "sv": "Högtryckstvätt",
+            "en": "Pressure washer"
+          },
+          "points": 8
+        },
+        {
+          "slug": "carpet_cleaner",
+          "name": {
+            "sv": "Mattvätt",
+            "en": "Carpet cleaner"
+          },
+          "points": 8
+        }
+      ]
+    },
+    {
+      "slug": "other",
+      "name": {
+        "sv": "Övrigt",
+        "en": "Other"
+      },
+      "icon": "box",
+      "types": [
+        {
+          "slug": "other",
+          "name": {
+            "sv": "Övrigt",
+            "en": "Other"
+          },
+          "points": 3
+        }
+      ]
+    }
+  ]
+}
