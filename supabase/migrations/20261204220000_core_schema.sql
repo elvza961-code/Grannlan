@@ -241,7 +241,7 @@ create trigger listings_touch before update on public.listings
 create trigger loans_touch before update on public.loans
   for each row execute function public.touch_updated_at();
 
--- Highest available balance a user can earn up to. Earnings (signup grant,
+-- Highest balance (available + held) a user can earn up to. Earnings (signup grant,
 -- payouts, bonuses) above it are forfeited and recorded on the ledger row,
 -- so the economy can't pile up with a few lenders. Released holds and
 -- support adjustments are not capped.
@@ -264,8 +264,9 @@ declare
   v_forfeited integer := 0;
 begin
   if p_kind in ('signup_grant', 'payout', 'bonus') and p_delta_available > 0 then
-    select points_available into v_available from public.profiles where id = p_user for update;
-    v_forfeited := greatest(0, least(p_delta_available, v_available + p_delta_available - public.max_points_balance()));
+    select points_available, points_held into v_available, v_held from public.profiles where id = p_user for update;
+    v_forfeited := greatest(0, least(p_delta_available,
+                                     v_available + v_held + p_delta_available - public.max_points_balance()));
     p_delta_available := p_delta_available - v_forfeited;
   end if;
 

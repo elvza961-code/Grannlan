@@ -279,6 +279,10 @@ begin
   if not public.is_verified(v_uid) then raise exception 'verification_required'; end if;
   if p_start is null or p_end is null or p_end < p_start then raise exception 'invalid_dates'; end if;
   if p_start < public.today() then raise exception 'start_in_past'; end if;
+  -- A borrower with an unresolved dispute can't borrow more (terms §7).
+  if exists (select 1 from public.loans where borrower_id = v_uid and status = 'disputed') then
+    raise exception 'open_dispute';
+  end if;
 
   select * into v_listing from public.listings where id = p_listing;
   if not found or v_listing.status <> 'active' then raise exception 'listing_not_available'; end if;

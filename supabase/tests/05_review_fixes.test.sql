@@ -1,5 +1,5 @@
 begin;
-select plan(14);
+select plan(15);
 -- Test helpers (created inside the test transaction, rolled back at the end).
 create schema tests;
 grant usage on schema tests to anon, authenticated;
@@ -110,6 +110,16 @@ select is(tests.status(:'l1'), 'expired', 'expired status is persisted');
 
 -- 3. Dates use Swedish local time.
 select is(public.today(), (now() at time zone 'Europe/Stockholm')::date, 'today() is the Swedish date');
+
+-- A borrower with an open dispute can't request new loans.
+select tests.create_listing(:'nb', 'saw') as l_saw \gset
+insert into loans (listing_id, borrower_id, lender_id, start_date, end_date, points_cost, status)
+values (:'l_saw', :'me', :'nb', public.today(), public.today() + 1, 4, 'disputed');
+delete from blocks;
+select tests.as_user(:'me');
+select throws_ok(format('select request_loan(%L, public.today() + 20, public.today() + 21)', :'l_nb'),
+                 'P0001', 'open_dispute', 'borrower with an open dispute cannot request');
+reset role;
 
 select * from finish();
 rollback;

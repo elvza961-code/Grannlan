@@ -56,7 +56,7 @@ keep both ≥ 0, so no sequence of calls can overdraw.
 
 Prices are per loan and always the catalog value of the listing's item type.
 
-Earnings (signup grant, payouts, bonuses) are capped at 100 available points;
+Earnings (signup grant, payouts, bonuses) are capped so available + held stays at most 100;
 the part above the cap is not credited and is recorded in the ledger row's
 `forfeited` column. Released holds and support adjustments are not capped.
 Conservation: sum(available + held) = minted (signup_grant + bonus +
@@ -85,7 +85,7 @@ and mirror `packages/shared/src/constants.ts` and `economy.ts`.
 | `search_listings(query, item_type, category, from, to, max_km, limit, offset)` | anyone | Active listings within the radius (auto by default: smallest of 0.5/1/2/5/10 km with ≥ 20 items; max 10 km), rounded distance, fuzzed map point, chosen `radius_km` |
 | `get_listing(listing)` | anyone | One listing for the detail screen, same distance/block rules as search |
 | `listing_booked_ranges(listing)` | anyone | Booked date ranges for the date picker |
-| `request_loan(listing, start, end, message)` | borrower | `requested`; checks verified, ≤ max distance, dates, availability, balance |
+| `request_loan(listing, start, end, message)` | borrower | `requested`; checks verified, no open dispute, ≤ max distance, dates, availability, balance |
 | `respond_to_loan(loan, accept)` | lender | `accepted` (hold, auto-declines overlapping requests) or `declined` |
 | `cancel_loan(loan)` | borrower (requested), either (accepted) | `cancelled`, releases held points |
 | `confirm_handover(loan)` | each party | `on_loan` when both have confirmed |

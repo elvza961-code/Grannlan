@@ -1,5 +1,5 @@
 begin;
-select plan(18);
+select plan(19);
 -- Test helpers (created inside the test transaction, rolled back at the end).
 create schema tests;
 grant usage on schema tests to anon, authenticated;
@@ -127,6 +127,13 @@ select is((select distinct radius_km from search_listings()), 2::numeric,
 select ok(not exists (select 1 from search_listings() where id = :'far_listing'), 'auto radius leaves out items beyond it');
 select ok(exists (select 1 from search_listings(p_max_km => 5) where id = :'far_listing'), 'an explicit radius overrides auto');
 reset role;
+
+-- Cap counts held points too: 90 available + 6 held, +9 bonus -> only 4 credited.
+select tests.create_user('Holding') as hold \gset
+select admin_adjust_points(:'hold', 80, 'Test: to 90');
+update profiles set points_held = 6 where id = :'hold';
+select apply_points(:'hold', 'bonus', 9, 0, null, 'Test', 'test:1');
+select is(tests.avail(:'hold'), 94, 'cap counts available + held');
 
 select * from finish();
 rollback;
