@@ -18,7 +18,7 @@ This folder holds the quality plan for GrannLån, the neighbour item-lending app
 - Neighbours should be verified with **BankID** if a free or affordable integration exists; otherwise email verification plus address check is the fallback. The criteria below cover both and mark BankID-only ones.
 - Proximity is capped at **5 km**.
 - The lender is paid when both confirm the return, or **automatically 48 hours after the lender confirms** if the borrower hasn't objected. An objection opens a dispute.
-- Scope added: "looking for" posts, reservation calendar with waitlist, point bonuses, banned items and admin moderation, terms of use, FAQ, neighbourhood groups, and a settings panel with Swedish/English and dark mode.
+- Scope added: "looking for" posts, reservation calendar with waitlist, point bonuses, banned items and admin moderation, terms of use, FAQ, neighbourhood groups, and a settings panel with Swedish/English and dark mode. Later also: QR handover, before/after photos, invite bonuses, bundles, impact stats, badges, favourites and accessibility from the start.
 
 ## Open questions QA needs answered
 
@@ -33,4 +33,6 @@ These change expected results. Until they are answered, tests assume the **defau
 | Q6 | Is the 5 km limit measured from the user's verified home address or their live GPS position? | Verified home address. |
 | Q8 | Do group-only listings still require the 5 km radius? | Yes. |
 | Q9 | Bonus amounts? | First listing +2, 5-star return +1 to the lender. |
+| Q10 | Does a QR-confirmed return pay out immediately? | Yes, it counts as both parties confirming. |
+| Q11 | Invite bonus amount and monthly cap? | 3 points, max 10 invites paid per month. |
 | Q7 | Can a user with active loans delete their account? | No, deletion is blocked until all loans are closed. |

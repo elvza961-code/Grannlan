@@ -119,6 +119,21 @@ Each scenario lists steps and the expected result. Record pass/fail, device, bui
 1. Switch to English; restart; sign in on another device. **Expected:** English everywhere, including the next push.
 2. Set Dark, then System, and toggle OS dark mode. **Expected:** the app follows live; maps and date pickers are readable.
 
+### UAT-18 QR handover with photos (AC-QR, AC-PHOTO)
+1. At pickup, Bertil shows the QR code and adds two photos; Anna scans it. **Expected:** loan is on loan after one scan.
+2. Anna scans the same code again, and Cecilia scans a screenshot of it. **Expected:** both refused.
+3. At return, scan the return QR. **Expected:** Bertil is paid immediately, once.
+
+### UAT-19 Invite, bundles and favourites (AC-INV, AC-BUN, AC-FAV)
+1. Anna invites Greta; Greta verifies. **Expected:** Anna gets the bonus once. Anna invites herself with a second email. **Expected:** nothing paid.
+2. Bertil bundles drill and ladder (14 points). Fredrik books it while the ladder is booked. **Expected:** refused. Book free dates. **Expected:** 14 held once, both items booked.
+3. Anna favourites the booked ladder. When it is returned, **Expected:** Anna gets one notification.
+
+### UAT-20 Impact, badges and accessibility (AC-IMP, AC-BADGE, AC-A11Y)
+1. After completed loans, check Anna's stats. **Expected:** only returned loans counted.
+2. Seed a user with 10 good loans. **Expected:** "Trusted neighbour" badge.
+3. Set OS text size to maximum and run UAT-03 with a screen reader. **Expected:** completes, nothing clipped.
+
 ## Bug severity
 
 | Severity | Meaning | Example |

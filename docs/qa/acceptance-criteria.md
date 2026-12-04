@@ -199,3 +199,68 @@ See [loan-state-machine.md](loan-state-machine.md) for the transaction types.
 | AC-SET-4 | Must: dark mode offers Light, Dark and System. System follows the OS setting and updates live when the OS changes. | E |
 | AC-SET-5 | Must: every screen, including maps, date pickers, modals and empty states, is readable in dark mode and meets WCAG AA contrast. | E, M |
 | AC-SET-6 | Should: dates and numbers are formatted for the chosen language (e.g. "4 dec" vs "Dec 4"). | U |
+
+## 16. QR handover and before/after photos (QR)
+
+| ID | Criterion | Layer |
+|---|---|---|
+| AC-QR-1 | Must: at handover and return, the lender's app shows a QR code for that loan; the borrower scanning it confirms that step for both parties in one tap. | I, E |
+| AC-QR-2 | Must: a QR code is single-use, tied to one loan and one step, and expires after 10 minutes. Scanning an expired, reused or other-loan code is refused with no state change. | I |
+| AC-QR-3 | Must: only the other participant of the loan can confirm by scanning; a third user scanning it is refused. | I |
+| AC-QR-4 | Must: the manual two-tap confirmation still works if the camera is unavailable or denied. | E |
+| AC-QR-5 | Must: a QR return confirmation counts as both confirmed and pays out immediately (no 48 h wait), exactly once. | I |
+| AC-PHOTO-1 | Must: at handover and at return, either party can attach up to 5 photos; photos are timestamped by the server and cannot be edited or deleted afterwards. | I, E |
+| AC-PHOTO-2 | Must: photos are visible only to the two participants and to admins handling a dispute. EXIF location is stripped. | I |
+| AC-PHOTO-3 | Should: when a dispute is opened, the admin view shows the before and after photos side by side. | E |
+
+## 17. Invite a neighbour (INV)
+
+| ID | Criterion | Layer |
+|---|---|---|
+| AC-INV-1 | Must: each user has a personal invite link/code. | E |
+| AC-INV-2 | Must: the inviter gets the invite bonus (`BONUS`, server-configured amount) only when the invitee is verified (BankID if enabled) and lives within 5 km, and only once per invitee. | I |
+| AC-INV-3 | Must: anti-farming. Self-invites, a second account on the same BankID, or an invitee who is later found to be a duplicate pay nothing; a cap of bonuses per inviter per month (default 10) is enforced. | I |
+| AC-INV-4 | Should: the invitee sees who invited them, and the inviter is notified when the bonus is paid. | E |
+
+## 18. Bundles (BUN)
+
+| ID | Criterion | Layer |
+|---|---|---|
+| AC-BUN-1 | Must: an owner can group 2 or more of their own listings into a bundle (e.g. "Festpaket"). | I, E |
+| AC-BUN-2 | Must: a bundle's cost is the sum of its items' catalog points (consistent with fixed catalog pricing). | U, I |
+| AC-BUN-3 | Must: a bundle is bookable only for dates when every item in it is available; booking it books all items atomically, holds the total in one `HOLD`, and pays out the total once. If any item is unavailable the whole booking fails. | I |
+| AC-BUN-4 | Must: a single item booked inside a bundle cannot be booked separately for overlapping dates, and vice versa. | I |
+| AC-BUN-5 | Must: removing or pausing an item makes the bundle unavailable until fixed; loans already accepted are unaffected. | I |
+
+## 19. Impact stats and badges (IMP)
+
+| ID | Criterion | Layer |
+|---|---|---|
+| AC-IMP-1 | Must: each catalog type has a reference purchase price (SEK) and CO₂ figure (kg) with a cited source. | U |
+| AC-IMP-2 | Must: a user's stats count only RETURNED or CLOSED loans (not cancelled, disputed or lost), once per loan, for the borrower. | U, I |
+| AC-IMP-3 | Must: neighbourhood stats aggregate users within the area without showing any individual's data. | I |
+| AC-IMP-4 | Should: the app explains how the figures are estimated (FAQ link). | M |
+| AC-BADGE-1 | Must: "Trusted neighbour" is awarded after 10 completed loans (as lender or borrower) with an average rating ≥ 4.5 and no upheld disputes against the user. Other badges have written rules in config. | U, I |
+| AC-BADGE-2 | Must: badges are awarded once, shown on the profile, and revoked if the rules stop holding (e.g. a dispute is upheld). | I |
+
+## 20. Favourites (FAV)
+
+| ID | Criterion | Layer |
+|---|---|---|
+| AC-FAV-1 | Must: a user can save and unsave listings and neighbours; favourites persist across devices. | I, E |
+| AC-FAV-2 | Must: when a favourited listing becomes available again (loan returned, paused listing resumed, booked dates freed), the user is notified once per change. | I |
+| AC-FAV-3 | Must: a user can opt in to "notify me when someone nearby lists X" (item type); a new matching listing within 5 km sends one notification. | I |
+| AC-FAV-4 | Must: favourites of blocked users or removed listings disappear and trigger no notifications. | I |
+
+## 21. Accessibility (A11Y)
+
+Extends AC-UX-3.
+
+| ID | Criterion | Layer |
+|---|---|---|
+| AC-A11Y-1 | Must: every main flow (sign-up, search, request, accept, handover, return, rate) can be completed with VoiceOver, TalkBack, and keyboard only on web. | E, M |
+| AC-A11Y-2 | Must: the app respects the OS text size up to 200% with no clipped or overlapping text and no lost functions. | E, M |
+| AC-A11Y-3 | Must: images have alt text (listing photos use the title by default); the map has a list alternative. | E |
+| AC-A11Y-4 | Must: status is never shown by colour alone (e.g. calendar booked days also have a pattern or label). | M |
+| AC-A11Y-5 | Should: reduced-motion setting disables non-essential animations. | E |
+| AC-A11Y-6 | Must: automated accessibility checks (axe on web) report zero serious or critical violations on main screens. | E |
