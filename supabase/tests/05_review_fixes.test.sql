@@ -1,5 +1,5 @@
 begin;
-select plan(14);
+select plan(15);
 -- Test helpers (created inside the test transaction, rolled back at the end).
 create schema tests;
 grant usage on schema tests to anon, authenticated;
@@ -13,6 +13,7 @@ begin
   values (v_id, lower(p_name) || '-' || v_id || '@test.grannlan.se',
           case when p_verified then now() end, jsonb_build_object('display_name', p_name));
   insert into public.user_locations (user_id, lat, lng) values (v_id, p_lat, p_lng);
+  update public.profiles set birth_date = date '1990-01-01' where id = v_id;
   return v_id;
 end $$;
 
@@ -26,8 +27,8 @@ create function tests.create_listing(p_owner uuid, p_type text default 'drill',
 returns uuid language plpgsql as $$
 declare v_id uuid := gen_random_uuid();
 begin
-  insert into public.listings (id, owner_id, item_type, title, photo_paths, available_from, available_to)
-  values (v_id, p_owner, p_type, p_title, array[p_owner || '/' || v_id || '/1.jpg'], p_from, p_to);
+  insert into public.listings (id, owner_id, item_type, title, photo_paths, available_from, available_to, estimated_value_sek)
+  values (v_id, p_owner, p_type, p_title, array[p_owner || '/' || v_id || '/1.jpg'], p_from, p_to, 500);
   return v_id;
 end $$;
 
@@ -110,6 +111,16 @@ select is(tests.status(:'l1'), 'expired', 'expired status is persisted');
 
 -- 3. Dates use Swedish local time.
 select is(public.today(), (now() at time zone 'Europe/Stockholm')::date, 'today() is the Swedish date');
+
+-- A borrower with an open dispute can't request new loans.
+select tests.create_listing(:'nb', 'saw') as l_saw \gset
+insert into loans (listing_id, borrower_id, lender_id, start_date, end_date, points_cost, status)
+values (:'l_saw', :'me', :'nb', public.today(), public.today() + 1, 4, 'disputed');
+delete from blocks;
+select tests.as_user(:'me');
+select throws_ok(format('select request_loan(%L, public.today() + 20, public.today() + 21)', :'l_nb'),
+                 'P0001', 'open_dispute', 'borrower with an open dispute cannot request');
+reset role;
 
 select * from finish();
 rollback;

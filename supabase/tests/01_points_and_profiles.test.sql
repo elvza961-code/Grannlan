@@ -13,6 +13,7 @@ begin
   values (v_id, lower(p_name) || '-' || v_id || '@test.grannlan.se',
           case when p_verified then now() end, jsonb_build_object('display_name', p_name));
   insert into public.user_locations (user_id, lat, lng) values (v_id, p_lat, p_lng);
+  update public.profiles set birth_date = date '1990-01-01' where id = v_id;
   return v_id;
 end $$;
 
@@ -26,8 +27,8 @@ create function tests.create_listing(p_owner uuid, p_type text default 'drill',
 returns uuid language plpgsql as $$
 declare v_id uuid := gen_random_uuid();
 begin
-  insert into public.listings (id, owner_id, item_type, title, photo_paths, available_from, available_to)
-  values (v_id, p_owner, p_type, p_title, array[p_owner || '/' || v_id || '/1.jpg'], p_from, p_to);
+  insert into public.listings (id, owner_id, item_type, title, photo_paths, available_from, available_to, estimated_value_sek)
+  values (v_id, p_owner, p_type, p_title, array[p_owner || '/' || v_id || '/1.jpg'], p_from, p_to, 500);
   return v_id;
 end $$;
 

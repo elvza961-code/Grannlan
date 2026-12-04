@@ -13,6 +13,7 @@ begin
   values (v_id, lower(p_name) || '-' || v_id || '@test.grannlan.se',
           case when p_verified then now() end, jsonb_build_object('display_name', p_name));
   insert into public.user_locations (user_id, lat, lng) values (v_id, p_lat, p_lng);
+  update public.profiles set birth_date = date '1990-01-01' where id = v_id;
   return v_id;
 end $$;
 
@@ -26,8 +27,8 @@ create function tests.create_listing(p_owner uuid, p_type text default 'drill',
 returns uuid language plpgsql as $$
 declare v_id uuid := gen_random_uuid();
 begin
-  insert into public.listings (id, owner_id, item_type, title, photo_paths, available_from, available_to)
-  values (v_id, p_owner, p_type, p_title, array[p_owner || '/' || v_id || '/1.jpg'], p_from, p_to);
+  insert into public.listings (id, owner_id, item_type, title, photo_paths, available_from, available_to, estimated_value_sek)
+  values (v_id, p_owner, p_type, p_title, array[p_owner || '/' || v_id || '/1.jpg'], p_from, p_to, 500);
   return v_id;
 end $$;
 
@@ -62,9 +63,9 @@ delete from loans; delete from listings;
 
 select tests.create_user('Searcher') as me \gset
 select tests.create_user('Near', tests.north(0.8)) as near \gset
-select tests.create_user('At499', tests.north(4.99)) as at499 \gset
-select tests.create_user('At500', tests.north(5.0)) as at500 \gset
-select tests.create_user('At501', tests.north(5.01)) as at501 \gset
+select tests.create_user('At999', tests.north(9.99)) as at499 \gset
+select tests.create_user('At1000', tests.north(10.0)) as at500 \gset
+select tests.create_user('At1001', tests.north(10.01)) as at501 \gset
 select tests.create_user('Blocker', tests.north(1.0)) as blocker \gset
 
 select tests.create_listing(:'near', 'drill', p_title => 'Borrmaskin') as l_near \gset
@@ -80,11 +81,11 @@ insert into blocks (blocker_id, blocked_id) values (:'blocker', :'me');
 
 select tests.as_user(:'me');
 
--- AC-SRCH-1/2: 5 km boundary and clamping.
-select ok(exists (select 1 from search_listings() where id = :'l_499'), '4.99 km is included');
-select ok(exists (select 1 from search_listings() where id = :'l_500'), '5.00 km is included');
-select ok(not exists (select 1 from search_listings() where id = :'l_501'), '5.01 km is excluded');
-select ok(not exists (select 1 from search_listings(p_max_km => 50) where id = :'l_501'), 'radius 50 is clamped to 5 km');
+-- AC-SRCH-1/2: max distance (10 km) boundary and clamping.
+select ok(exists (select 1 from search_listings() where id = :'l_499'), '9.99 km is included');
+select ok(exists (select 1 from search_listings() where id = :'l_500'), '10.00 km is included');
+select ok(not exists (select 1 from search_listings() where id = :'l_501'), '10.01 km is excluded');
+select ok(not exists (select 1 from search_listings(p_max_km => 50) where id = :'l_501'), 'radius 50 is clamped to 10 km');
 select is((select count(*) from search_listings(p_max_km => 1)), 2::bigint, 'radius 1 km returns only nearby listings');
 
 -- AC-SRCH-9: own, paused and blocked listings excluded.
