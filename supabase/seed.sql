@@ -35,7 +35,7 @@ insert into public.listings (id, owner_id, item_type, title, description, condit
                              available_from, available_to)
 select l.id, l.owner, l.item_type, l.title, l.descr, l.cond::public.item_condition,
        array[l.owner::text || '/' || l.id::text || '/1.jpg'],
-       current_date, current_date + 90
+       public.today(), public.today() + 90
   from (values
     ('10000000-0000-4000-a000-000000000001'::uuid, '00000000-0000-4000-a000-000000000002'::uuid,
      'drill', 'Borrmaskin Bosch 18V', 'Två batterier och bitsats ingår.', 'good'),

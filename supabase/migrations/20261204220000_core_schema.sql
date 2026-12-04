@@ -164,7 +164,7 @@ create table public.loans (
   constraint loans_no_overlap exclude using gist (
     listing_id with =,
     daterange(start_date, end_date, '[]') with &&
-  ) where (status in ('accepted', 'on_loan'))
+  ) where (status in ('accepted', 'on_loan', 'disputed'))
 );
 create index loans_borrower_idx on public.loans (borrower_id, status);
 create index loans_lender_idx on public.loans (lender_id, status);
@@ -274,6 +274,11 @@ end $$;
 revoke all on function public.admin_adjust_points(uuid, integer, text) from public, anon, authenticated;
 
 
+-- "Today" in Sweden. Dates in the app are local Swedish dates, so date rules
+-- must not use UTC public.today() (off by one around midnight, AC-DATE-7).
+create or replace function public.today()
+returns date language sql stable as $$ select (now() at time zone 'Europe/Stockholm')::date $$;
+
 -- Great-circle distance in km.
 create or replace function public.distance_km(lat1 double precision, lng1 double precision,
                                               lat2 double precision, lng2 double precision)
@@ -360,17 +365,17 @@ begin
     if new.points_cost is not null and new.points_cost <> v_points then
       raise exception 'points_cost_mismatch';
     end if;
-    if new.available_from < current_date then raise exception 'start_in_past'; end if;
+    if new.available_from < public.today() then raise exception 'start_in_past'; end if;
   else
     new.owner_id := old.owner_id;
     if new.points_cost is distinct from old.points_cost and new.points_cost <> v_points then
       raise exception 'points_cost_mismatch';
     end if;
-    if new.available_from is distinct from old.available_from and new.available_from < current_date then
+    if new.available_from is distinct from old.available_from and new.available_from < public.today() then
       raise exception 'start_in_past';
     end if;
     if new.status = 'removed' and old.status <> 'removed' and exists (
-         select 1 from public.loans where listing_id = new.id and status in ('accepted', 'on_loan')) then
+         select 1 from public.loans where listing_id = new.id and status in ('accepted', 'on_loan', 'disputed')) then
       raise exception 'listing_has_active_loan';
     end if;
   end if;
@@ -414,8 +419,8 @@ alter table public.listings            enable row level security;
 alter table public.loans               enable row level security;
 alter table public.point_transactions  enable row level security;
 
--- Profiles: any signed-in user can read public profile fields; you edit your own.
-create policy profiles_read on public.profiles for select to authenticated using (true);
+-- Profiles: you read and edit your own row. Others see public_profiles.
+create policy profiles_read_own on public.profiles for select to authenticated using (id = auth.uid());
 create policy profiles_update_own on public.profiles for update to authenticated
   using (id = auth.uid()) with check (id = auth.uid());
 
@@ -431,9 +436,13 @@ create policy blocks_own on public.blocks for all to authenticated
 create policy item_categories_read on public.item_categories for select to anon, authenticated using (true);
 create policy item_types_read on public.item_types for select to anon, authenticated using (true);
 
--- Listings: signed-in users see active listings and all of their own.
+-- Listings: direct reads are limited to your own listings and listings you
+-- have a loan on. Browsing goes through search_listings/get_listing, which
+-- apply the distance limit and blocks.
 create policy listings_read on public.listings for select to authenticated
-  using (status = 'active' or owner_id = auth.uid());
+  using (owner_id = auth.uid()
+         or exists (select 1 from public.loans lo
+                     where lo.listing_id = listings.id and lo.borrower_id = auth.uid()));
 create policy listings_insert_own on public.listings for insert to authenticated
   with check (owner_id = auth.uid());
 create policy listings_update_own on public.listings for update to authenticated
@@ -447,6 +456,16 @@ create policy loans_read_party on public.loans for select to authenticated
 -- Ledger: you see your own transactions.
 create policy point_transactions_read_own on public.point_transactions for select to authenticated
   using (user_id = auth.uid());
+
+-- What other users may see about a person: no points, no contact details.
+create view public.public_profiles as
+  select p.id, p.display_name, p.avatar_url, p.bio,
+         (p.email_verified or p.phone_verified or p.bankid_verified) as is_verified,
+         p.bankid_verified, p.created_at
+    from public.profiles p;
+comment on view public.public_profiles is 'Public profile fields for other users. Ratings are added with the ratings feature.';
+revoke all on public.public_profiles from anon, public;
+grant select on public.public_profiles to authenticated;
 
 -- Column-level hardening on top of RLS.
 revoke insert, update, delete on public.loans, public.point_transactions from anon, authenticated;
