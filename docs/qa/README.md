@@ -17,7 +17,7 @@ This folder holds the quality plan for GrannLån, the neighbour item-lending app
 - Owners **cannot change** an item's point cost; it is always the catalog value for the item type.
 - Neighbours should be verified with **BankID** if a free or affordable integration exists; otherwise email verification plus address check is the fallback. The criteria below cover both and mark BankID-only ones.
 - Proximity is capped at **10 km** (`MAX_DISTANCE_KM`), default radius **Auto** (smallest of 0.5/1/2/5/10 km with at least 20 items).
-- Economy: monthly top-up toward **6** (max +3), **+3** for each of the first **3** listings, balance cap **100** (available + held; excess not credited), and an item value limit with a lost-item process.
+- Economy: monthly top-up toward **6** (max +3), **+3** for each of the first **3** listings, balance cap **100** (available + held; excess not credited), every listing has an estimated value in SEK (no upper limit), and lost items go through disputes.
 - The lender is paid when both confirm the return, or **automatically 48 hours after the lender confirms** if the borrower hasn't objected. An objection opens a dispute.
 - Scope added: "looking for" posts, reservation calendar with waitlist, point bonuses, banned items and admin moderation, terms of use, FAQ, neighbourhood groups, and a settings panel with Swedish/English and dark mode. Later also: QR handover, before/after photos, invite bonuses, bundles, impact stats, badges, favourites and accessibility from the start.
 

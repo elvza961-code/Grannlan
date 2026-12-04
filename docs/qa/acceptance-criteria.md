@@ -37,7 +37,7 @@ Format: each criterion has an ID, is written so a test can pass or fail it, and 
 | AC-LIST-5 | Must: an owner can edit, pause and remove their listing. Paused and removed listings disappear from search within one refresh. | I, E |
 | AC-LIST-6 | Must: a listing with an accepted or on-loan loan cannot be removed; it can only be paused. Editing it does not change the cost of loans already requested. | I |
 | AC-LIST-7 | Should: photos are resized/compressed on upload, and EXIF location data is stripped. | I |
-| AC-LIST-9 | Must: listing an item whose declared value exceeds the configured item value limit is refused, with a message explaining why (no deposit exists). The limit is server config. | I, E |
+| AC-LIST-9 | Must: every listing has an estimated value in SEK (whole number > 0). There is no upper limit (decided by Elvis); the value is shown to borrowers and used in lost-item disputes. | I, E |
 | AC-LIST-8 | Must: a user cannot edit, pause or remove another user's listing. | I |
 
 ## 3. Search, filter and proximity (SRCH)
