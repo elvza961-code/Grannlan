@@ -71,6 +71,8 @@ export interface NewListing {
   title: string;
   description?: string;
   condition: ItemCondition;
+  /** Owner's estimate in SEK, shown to borrowers. Required, no upper limit. */
+  estimatedValueSek: number;
   availableFrom: string;
   availableTo: string;
   /** Local image URIs (from expo-image-picker), already resized and EXIF-stripped. */
@@ -118,6 +120,7 @@ export async function createListing(input: NewListing): Promise<Listing> {
         title: input.title.trim(),
         description: input.description?.trim() ?? '',
         condition: input.condition,
+        estimated_value_sek: Math.round(input.estimatedValueSek),
         photo_paths,
         available_from: input.availableFrom,
         available_to: input.availableTo,

@@ -35,6 +35,21 @@ export async function setHomeLocation(lat: number, lng: number): Promise<void> {
   unwrap(await supabase.rpc('set_home_location', { p_lat: lat, p_lng: lng }));
 }
 
+/** Set once at sign-up; users must be 18 or older to list or borrow. */
+export async function setBirthDate(isoDate: string): Promise<void> {
+  unwrap(await supabase.rpc('set_birth_date', { p_birth_date: isoDate }));
+}
+
+/** What is still missing before the user can list or borrow. */
+export function onboardingGaps(p: Profile, hasLocation: boolean) {
+  return {
+    verify: !(p.email_verified || p.phone_verified || p.bankid_verified),
+    birthDate: p.birth_date === null,
+    name: p.display_name.trim() === '',
+    location: !hasLocation,
+  };
+}
+
 export async function hasHomeLocation(): Promise<boolean> {
   const id = await requireUserId();
   const data = unwrap(

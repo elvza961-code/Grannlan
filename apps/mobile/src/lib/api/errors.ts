@@ -28,14 +28,18 @@ export const API_ERROR_CODES = [
   'listing_has_active_loan',
   'invalid_photo_path',
   'unknown_item_type',
+  'open_dispute',
+  'too_many_open_posts',
+  'post_not_found',
+  'birth_date_already_set',
 ] as const;
 export type ApiErrorCode = (typeof API_ERROR_CODES)[number] | 'unknown';
 
 const messages: Record<ApiErrorCode, { sv: string; en: string }> = {
   not_authenticated: { sv: 'Du behöver logga in.', en: 'Please sign in.' },
   verification_required: {
-    sv: 'Verifiera din e-post eller ditt telefonnummer först.',
-    en: 'Verify your email or phone number first.',
+    sv: 'Verifiera din e-post eller ditt telefonnummer och ange ditt födelsedatum (18+) först.',
+    en: 'Verify your email or phone number and enter your birth date (18+) first.',
   },
   location_required: { sv: 'Ange din hemadress först.', en: 'Set your home address first.' },
   insufficient_points: {
@@ -94,6 +98,19 @@ const messages: Record<ApiErrorCode, { sv: string; en: string }> = {
   },
   invalid_photo_path: { sv: 'Bilduppladdningen misslyckades.', en: 'Photo upload failed.' },
   unknown_item_type: { sv: 'Välj en typ av sak.', en: 'Choose an item type.' },
+  open_dispute: {
+    sv: 'Du har en pågående tvist. Du kan låna igen när den är avgjord.',
+    en: 'You have an open dispute. You can borrow again once it is resolved.',
+  },
+  too_many_open_posts: {
+    sv: 'Du kan ha högst 5 efterfrågningar öppna samtidigt.',
+    en: 'You can have at most 5 open requests at a time.',
+  },
+  post_not_found: { sv: 'Efterfrågan hittades inte.', en: 'Post not found.' },
+  birth_date_already_set: {
+    sv: 'Födelsedatumet är redan sparat. Kontakta supporten för att ändra det.',
+    en: 'Your birth date is already saved. Contact support to change it.',
+  },
   unknown: { sv: 'Något gick fel. Försök igen.', en: 'Something went wrong. Please try again.' },
 };
 

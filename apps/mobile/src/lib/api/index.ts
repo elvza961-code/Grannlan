@@ -10,3 +10,4 @@ export * from './listings';
 export * from './loans';
 export * from './points';
 export * from './profile';
+export * from './wanted';

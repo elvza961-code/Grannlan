@@ -80,6 +80,7 @@ export type Database = {
           condition: Database['public']['Enums']['item_condition'];
           photo_paths: string[];
           points_cost: number;
+          estimated_value_sek: number;
           status: Database['public']['Enums']['listing_status'];
           available_from: string;
           available_to: string;
@@ -95,6 +96,7 @@ export type Database = {
           condition?: Database['public']['Enums']['item_condition'];
           photo_paths: string[];
           points_cost: number;
+          estimated_value_sek: number;
           status?: Database['public']['Enums']['listing_status'];
           available_from: string;
           available_to: string;
@@ -110,6 +112,7 @@ export type Database = {
           condition?: Database['public']['Enums']['item_condition'];
           photo_paths?: string[];
           points_cost?: number;
+          estimated_value_sek?: number;
           status?: Database['public']['Enums']['listing_status'];
           available_from?: string;
           available_to?: string;
@@ -203,6 +206,8 @@ export type Database = {
           delta_held: number;
           available_after: number;
           held_after: number;
+          forfeited: number;
+          bonus_key: string | null;
           actor_id: string | null;
           note: string | null;
           created_at: string;
@@ -216,6 +221,8 @@ export type Database = {
           delta_held: number;
           available_after: number;
           held_after: number;
+          forfeited?: number;
+          bonus_key?: string | null;
           actor_id?: string | null;
           note?: string | null;
           created_at?: string;
@@ -229,6 +236,8 @@ export type Database = {
           delta_held?: number;
           available_after?: number;
           held_after?: number;
+          forfeited?: number;
+          bonus_key?: string | null;
           actor_id?: string | null;
           note?: string | null;
           created_at?: string;
@@ -249,6 +258,7 @@ export type Database = {
           locale: string;
           created_at: string;
           updated_at: string;
+          birth_date: string | null;
         };
         Insert: {
           id: string;
@@ -263,6 +273,7 @@ export type Database = {
           locale?: string;
           created_at?: string;
           updated_at?: string;
+          birth_date?: string | null;
         };
         Update: {
           id?: string;
@@ -277,6 +288,7 @@ export type Database = {
           locale?: string;
           created_at?: string;
           updated_at?: string;
+          birth_date?: string | null;
         };
         Relationships: [];
       };
@@ -301,6 +313,51 @@ export type Database = {
         };
         Relationships: [];
       };
+      wanted_posts: {
+        Row: {
+          id: string;
+          user_id: string;
+          item_type: string | null;
+          title: string;
+          description: string;
+          needed_from: string | null;
+          needed_to: string | null;
+          status: Database['public']['Enums']['wanted_status'];
+          fulfilled_listing_id: string | null;
+          expires_at: string;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          user_id: string;
+          item_type?: string | null;
+          title: string;
+          description?: string;
+          needed_from?: string | null;
+          needed_to?: string | null;
+          status?: Database['public']['Enums']['wanted_status'];
+          fulfilled_listing_id?: string | null;
+          expires_at?: string;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          id?: string;
+          user_id?: string;
+          item_type?: string | null;
+          title?: string;
+          description?: string;
+          needed_from?: string | null;
+          needed_to?: string | null;
+          status?: Database['public']['Enums']['wanted_status'];
+          fulfilled_listing_id?: string | null;
+          expires_at?: string;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Relationships: [];
+      };
     };
     Views: {
       public_profiles: {
@@ -317,6 +374,8 @@ export type Database = {
       };
     };
     Functions: {
+      auto_radius_min_items: { Args: Record<PropertyKey, never>; Returns: number };
+      auto_radius_steps_km: { Args: Record<PropertyKey, never>; Returns: number[] };
       cancel_loan: {
         Args: { p_loan: string };
         Returns: Database['public']['Tables']['loans']['Row'];
@@ -337,6 +396,12 @@ export type Database = {
         Args: { lat1: number; lng1: number; lat2: number; lng2: number };
         Returns: number;
       };
+      first_listing_bonus: { Args: Record<PropertyKey, never>; Returns: number };
+      first_listing_bonus_count: { Args: Record<PropertyKey, never>; Returns: number };
+      fulfill_wanted: {
+        Args: { p_post: string; p_listing?: string };
+        Returns: Database['public']['Tables']['wanted_posts']['Row'];
+      };
       fuzz_point: { Args: { p_id: string; p_lat: number; p_lng: number }; Returns: string };
       get_listing: {
         Args: { p_listing: string };
@@ -349,6 +414,7 @@ export type Database = {
           condition: Database['public']['Enums']['item_condition'] | null;
           photo_paths: string[] | null;
           points_cost: number | null;
+          estimated_value_sek: number | null;
           status: Database['public']['Enums']['listing_status'] | null;
           available_from: string | null;
           available_to: string | null;
@@ -361,12 +427,15 @@ export type Database = {
           created_at: string | null;
         }[];
       };
+      is_adult: { Args: { p_user: string }; Returns: boolean };
       is_verified: { Args: { p_user: string }; Returns: boolean };
       listing_booked_ranges: {
         Args: { p_listing: string };
         Returns: { start_date: string | null; end_date: string | null }[];
       };
       max_distance_km: { Args: Record<PropertyKey, never>; Returns: number };
+      max_points_balance: { Args: Record<PropertyKey, never>; Returns: number };
+      minimum_age_years: { Args: Record<PropertyKey, never>; Returns: number };
       request_loan: {
         Args: { p_listing: string; p_start: string; p_end: string; p_message?: string };
         Returns: Database['public']['Tables']['loans']['Row'];
@@ -396,6 +465,7 @@ export type Database = {
           condition: Database['public']['Enums']['item_condition'] | null;
           photo_paths: string[] | null;
           points_cost: number | null;
+          estimated_value_sek: number | null;
           available_from: string | null;
           available_to: string | null;
           owner_id: string | null;
@@ -405,10 +475,42 @@ export type Database = {
           approx_lat: number | null;
           approx_lng: number | null;
           created_at: string | null;
+          radius_km: number | null;
         }[];
       };
+      search_wanted: {
+        Args: {
+          p_query?: string;
+          p_category?: string;
+          p_max_km?: number;
+          p_limit?: number;
+          p_offset?: number;
+        };
+        Returns: {
+          id: string | null;
+          title: string | null;
+          description: string | null;
+          item_type: string | null;
+          category: string | null;
+          needed_from: string | null;
+          needed_to: string | null;
+          user_id: string | null;
+          user_name: string | null;
+          user_avatar: string | null;
+          distance_km: number | null;
+          created_at: string | null;
+          expires_at: string | null;
+        }[];
+      };
+      set_birth_date: { Args: { p_birth_date: string }; Returns: undefined };
       set_home_location: { Args: { p_lat: number; p_lng: number }; Returns: undefined };
       today: { Args: Record<PropertyKey, never>; Returns: string };
+      topup_amount: { Args: Record<PropertyKey, never>; Returns: number };
+      topup_floor: { Args: Record<PropertyKey, never>; Returns: number };
+      wanted_summary: {
+        Args: { p_limit?: number };
+        Returns: { item_type: string | null; category: string | null; post_count: number | null }[];
+      };
     };
     Enums: {
       item_condition: 'new' | 'good' | 'used' | 'worn';
@@ -426,6 +528,7 @@ export type Database = {
         | 'disputed'
         | 'lost';
       point_tx_kind: 'signup_grant' | 'hold' | 'release' | 'payout' | 'bonus' | 'admin_adjust';
+      wanted_status: 'open' | 'fulfilled' | 'closed';
     };
     CompositeTypes: { [_ in never]: never };
   };
