@@ -105,3 +105,21 @@ expires requests after 48 h, cancels accepted loans with no handover by start
 Errors are raised as stable codes (`insufficient_points`, `too_far_away`,
 `dates_taken`, `invalid_status`, …) for the app to translate. Repeating a call
 that already took effect returns the loan unchanged.
+
+## Looking-for posts (GL-58)
+
+`wanted_posts` holds "looking for" posts, shown to neighbors as "Efterfrågas
+nära dig". Owners read and edit their own; others browse through RPCs.
+Posts expire after 30 days, and a user can have at most 5 open at once.
+
+| RPC                                                     | Effect                                                            |
+| ------------------------------------------------------- | ----------------------------------------------------------------- |
+| `search_wanted(query, category, max_km, limit, offset)` | Open posts from neighbors within the max distance, blocks applied |
+| `wanted_summary(limit)`                                 | Most wanted item types nearby, for the nudge strip                |
+| `fulfill_wanted(post, listing)`                         | Owner marks their post fulfilled                                  |
+
+## Minimum age (18+)
+
+`profiles.birth_date` is set once with `set_birth_date(date)`. `is_verified()`
+requires a verified email/phone/BankID **and** age 18 or older, so listing,
+borrowing and posting are blocked until both are done.
