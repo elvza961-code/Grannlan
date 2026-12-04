@@ -267,7 +267,7 @@ export const layout = {
   tabBarHeight: 84,
   maxContentWidthWeb: 1120,
   maxDistanceKm: 5,
-  distanceOptionsKm: [0.5, 1, 2, 5],
+  distanceOptionsKm: ['auto', 0.5, 1, 2, 5, 10] as const,
 } as const;
 
 export const motion = {

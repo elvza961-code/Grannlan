@@ -31,7 +31,7 @@ const t = getTheme(scheme);
 - Spacing is a 4 pt scale (`space[1]` = 4 … `space[16]` = 64). Screen side padding is 20.
 - Radii: 8 small chips and tags, 12 inputs and small buttons, 16 cards, 24 sheets and the map card, pill for chips and points.
 - Loan status colors and sv/en labels: `colors.status.<requested|accepted|active|completed|declined|cancelled|overdue|available>`, matching the backend statuses.
-- Distance copy must read `MAX_DISTANCE_KM` from config; `layout.maxDistanceKm` is only the design default. Distance options: 0,5 / 1 / 2 / 5 km, default 2.
+- Distance copy must read `MAX_DISTANCE_KM` from config; `layout.maxDistanceKm` is only the design default. Distance options: Auto / 0,5 / 1 / 2 / 5 / 10 km, default Auto. Auto shows the radius the search actually used from `radius_km`, e.g. "Auto (2 km)".
 - Fonts: `npx expo install @expo-google-fonts/inter @expo-google-fonts/space-grotesk expo-font` in `apps/mobile`.
 
 ## Components
@@ -61,13 +61,13 @@ MVP screens are 1–10 and 16–19 below (GL-17 core loop, GL-48 terms). 11–15
 1. **Registration**: email or mobile number with a one-time code. Shows the 10 starting points and that the address is never shown. BankID comes later as a profile badge.
 2. **Browse, list**: area name, points balance pill, search, filter button, active filter chips, Lista/Karta toggle, 2-column cards. Empty state: "Inga saker inom 2 km. Prova 5 km." with a button that widens the radius.
 3. **Browse, map**: approximate circles per item, never on the house; your position in blue; radius ring; a card for the selected pin; "Platser visas ungefärligt" note.
-4. **Filter** (sheet): item text, category chips, from/to dates, distance segments, "Bara saker jag har poäng till", "Visa N saker".
-5. **Listing**: photos, status, title, category and condition, points pill, description, owner card with rating and group, chosen dates, sticky footer with cost and "Saldo efter". Insufficient points: inline alert "Du har 4 poäng. Den här kostar 6." and the button is disabled.
-6. **Create listing**: photos, title, category chips, then the item types from the points catalog as a radio list with points; condition; next step is availability. Points are per loan.
+4. **Filter** (sheet): item text, category chips, from/to dates, distance segments (Auto plus fixed radii; label shows "Auto (N km)"), "Bara saker jag har poäng till", "Visa N saker".
+5. **Listing**: photos, status, title, category, condition and estimated value ("värde ca 2 500 kr", borrowers only), points pill, description, owner card with rating and group, chosen dates, sticky footer with cost and "Saldo efter". Insufficient points: inline alert "Du har 4 poäng. Den här kostar 6." and the button is disabled.
+6. **Create listing**: photos, title, category chips, then the item types from the points catalog as a radio list with points; a required "Uppskattat värde (kr)" field (numeric, no upper limit, note that only borrowers see it); condition; next step is availability. Points are per loan.
 7. **Request (owner)**: requester card with rating and badges, pickup and return, "+6 poäng vid retur", message, Godkänn / Föreslå andra datum / Neka. Explains that points are reserved on accept.
 8. **Loan status**: timeline requested → accepted (points reserved) → handover (QR scan + before photo) → returned (after photo) → rating (lender paid). QR code card, photo slots, chat shortcut.
 9. **Chat**: loan banner with status and link, bubbles (own = primary), shared pickup location card visible only to the two people, photo attach.
-10. **Profile**: available and reserved points, invite CTA, money and CO₂ saved, badges, "Verifiera med BankID · snart", points history with signed amounts.
+10. **Profile**: available and reserved points, invite CTA, money and CO₂ saved, badges, "Verifiera med BankID · snart", points history with signed amounts. Bonus rows use the backend note ("Månadspåfyllning", "Bonus för annons N"). When the 100-point cap swallows a payout or bonus, the row shows "+0 (taket 100 nått)" in muted text.
 11. **Calendar** (post-launch): month grid, booked dates greyed and struck through, selected range banded, waitlist ("Ställ dig i kö").
 12. **Looking for** (post-launch): posts by neighbours with "Jag har en" and "Svara".
 13. **Bundles** (post-launch): bundle of items with sum and discounted bundle price.
