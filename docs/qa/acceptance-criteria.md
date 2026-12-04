@@ -1,5 +1,7 @@
 # Acceptance criteria
 
+**Release scope:** sections 1–9, 12 (moderation), 13 (terms/FAQ), 15 (settings) and 21 (accessibility) are **MVP**. Sections 10, 11, 14, 16–20, bonus rules (AC-PTS-16/17) and BankID-only criteria are **post-launch** per the backlog (docs/backlog/BACKLOG.md). MVP sign-in is email or phone one-time code; BankID comes later.
+
 Format: each criterion has an ID, is written so a test can pass or fail it, and is tagged with the lowest test layer that should cover it: **U** unit, **I** integration (API + real DB), **E** end-to-end (web or mobile UI), **M** manual/UAT only.
 
 "Must" = release blocker. "Should" = fix before public launch.
@@ -11,14 +13,14 @@ Format: each criterion has an ID, is written so a test can pass or fail it, and 
 | ID | Criterion | Layer |
 |---|---|---|
 | AC-AUTH-1 | Must: a visitor who is not signed in can see only the landing, sign-up and sign-in screens. Every listing, profile, loan and points endpoint returns 401 without a valid session. | I, E |
-| AC-AUTH-2 | Must: sign-up with email requires a valid email, a password of at least 10 characters, name, and home address. Missing or invalid fields show an inline error and create no account. | I, E |
+| AC-AUTH-2 | Must: sign-up with email or phone (one-time code) requires a valid email or Swedish mobile number, name, and home address. Missing or invalid fields show an inline error and create no account. | I, E |
 | AC-AUTH-3 | Must: an email already registered (case-insensitive, trimmed) cannot register again. The error does not reveal whether the email exists to an unauthenticated caller beyond the sign-up form's standard message. | I |
 | AC-AUTH-4 | Must: an account cannot list, request or lend until its email is verified (and BankID completed, if BankID is enabled). | I, E |
 | AC-AUTH-5 | Must: the 10-point `SIGNUP_GRANT` is created exactly once, at verification, never at unverified sign-up. Re-verifying, re-logging in or re-sending the email does not grant again. | I |
 | AC-AUTH-6 | Must (BankID): one personal identity number can be linked to only one account. A second account attempting the same BankID is refused. This blocks farming the 10-point grant. | I |
-| AC-AUTH-7 | Must: passwords are stored hashed (bcrypt/argon2/scrypt), never in plain text or reversible form, and never logged. | U, code review |
-| AC-AUTH-8 | Must: sign-in with wrong credentials gives one generic error. After 5 failures in 15 minutes the account or IP is rate-limited. | I |
-| AC-AUTH-9 | Must: password reset sends a single-use link that expires within 1 hour. Using it signs out all other sessions. | I |
+| AC-AUTH-7 | Must: one-time codes are 6+ digits, single-use, expire within 10 minutes, are stored only hashed (or by the auth provider), and are never logged. If passwords are added later they are hashed with bcrypt/argon2/scrypt. | I, code review |
+| AC-AUTH-8 | Must: a wrong or expired code gives one generic error. After 5 wrong codes the code is invalidated; code sends are rate-limited (default max 5 per hour per email/phone and per IP). | I |
+| AC-AUTH-9 | Must: a user can sign out of all devices from settings, which invalidates every other session. | I |
 | AC-AUTH-10 | Must: sign-out invalidates the session/refresh token server side; reusing it returns 401. | I |
 | AC-AUTH-11 | Must: a user can only read and change their own profile, listings, loans and ledger. Changing an id in the URL or payload to another user's returns 403/404. | I |
 | AC-AUTH-12 | Must: the user's exact home address and coordinates are never returned by any API to another user. | I |
