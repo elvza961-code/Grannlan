@@ -61,36 +61,56 @@ grant execute on all functions in schema tests to anon, authenticated;
 delete from loans; delete from listings;
 
 -- ---- Balance cap (100) --------------------------------------------------
+create function tests.complete_loan(p_borrower uuid, p_listing uuid, p_offset integer) returns uuid
+language plpgsql as $$
+declare v_loan uuid; v_lender uuid;
+begin
+  select owner_id into v_lender from public.listings where id = p_listing;
+  perform tests.as_user(p_borrower);
+  v_loan := (public.request_loan(p_listing, public.today() + p_offset, public.today() + p_offset)).id;
+  perform tests.as_user(v_lender);
+  perform public.respond_to_loan(v_loan, true);
+  perform public.confirm_handover(v_loan);
+  perform tests.as_user(p_borrower);
+  perform public.confirm_handover(v_loan);
+  perform public.confirm_return(v_loan);
+  perform tests.as_user(v_lender);
+  perform public.confirm_return(v_loan);
+  perform set_config('role', 'none', true);
+  return v_loan;
+end $$;
+
 select tests.create_user('Rich', tests.north(0.3)) as rich \gset
 select tests.create_user('Borrower') as bor \gset
-select admin_adjust_points(:'rich', 88, 'Test: to 98');
+select admin_adjust_points(:'bor', 50, 'Test: top up');
 select tests.create_listing(:'rich', 'drill') as drill \gset
-select is(tests.avail(:'rich'), 100, 'first-listing bonus is capped at 100');
-select is((select forfeited from point_transactions where user_id = :'rich' and bonus_key = 'first_listing:1'), 1,
-          'capped bonus records the forfeited point');
-select tests.as_user(:'bor');
-select (request_loan(:'drill', public.today(), public.today() + 1)).id as loan \gset
-select tests.as_user(:'rich');
-select respond_to_loan(:'loan', true); select confirm_handover(:'loan');
-select tests.as_user(:'bor');
-select confirm_handover(:'loan'); select confirm_return(:'loan');
-select tests.as_user(:'rich');
-select confirm_return(:'loan');
+select is(tests.avail(:'rich'), 10, 'no bonus when a listing is created');
+select admin_adjust_points(:'rich', 88, 'Test: to 98');
+select tests.complete_loan(:'bor', :'drill', 0) as loan \gset
 reset role;
 select is(tests.status(:'loan'), 'returned', 'loan completed');
 select is(tests.avail(:'rich'), 100, 'payout above the cap is not credited');
-select is((select forfeited from point_transactions where user_id = :'rich' and kind = 'payout'), 6, 'payout records 6 forfeited');
+select is((select forfeited from point_transactions where user_id = :'rich' and kind = 'payout'), 4, 'payout records 4 forfeited');
+select is((select forfeited from point_transactions where user_id = :'rich' and kind = 'bonus'), 3,
+          'first-loan bonus at the cap is fully forfeited');
 select is(tests.held(:'bor'), 0, 'borrower still pays the full cost');
 
--- ---- First-listing bonus: 3 x 3 points, then none -------------------------
-select tests.create_user('Newbie') as nb \gset
-select tests.create_listing(:'nb', 'hammer');
-select tests.create_listing(:'nb', 'saw');
-select tests.create_listing(:'nb', 'ladder') as third \gset
-select is(tests.avail(:'nb'), 19, 'three listings earn 3 x 3 points');
-update listings set status = 'removed' where id = :'third';
-select tests.create_listing(:'nb', 'tent');
-select is(tests.avail(:'nb'), 19, 'a 4th listing (even after removing one) earns nothing');
+-- ---- First-listing bonus: paid on each listing's first completed loan, max 3
+select tests.create_user('Newbie', tests.north(0.2)) as nb \gset
+select tests.create_listing(:'nb', 'hammer') as h \gset
+select tests.create_listing(:'nb', 'saw') as s \gset
+select tests.create_listing(:'nb', 'step_ladder') as sl \gset
+select tests.create_listing(:'nb', 'waffle_iron') as w \gset
+select tests.complete_loan(:'bor', :'h', 1);
+select tests.complete_loan(:'bor', :'h', 2);
+reset role;
+select is(tests.avail(:'nb'), 10 + 3 + 3 + 3, 'two loans of one listing: two payouts, one bonus');
+select tests.complete_loan(:'bor', :'s', 3);
+select tests.complete_loan(:'bor', :'sl', 4);
+select tests.complete_loan(:'bor', :'w', 5);
+reset role;
+select is((select count(*) from point_transactions where user_id = :'nb' and kind = 'bonus'), 3::bigint,
+          'bonus paid for at most 3 listings');
 
 -- ---- Monthly top-up ----------------------------------------------------
 select tests.create_user('Broke') as broke \gset

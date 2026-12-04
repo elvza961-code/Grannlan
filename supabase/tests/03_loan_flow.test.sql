@@ -125,8 +125,7 @@ select is((respond_to_loan(:'loan1', true)).status, 'accepted', 'AC-PTS-8: accep
 reset role;
 select is(tests.avail(:'borrower'), 34, 'AC-PTS-4: available -6 on accept');
 select is(tests.held(:'borrower'), 6, 'AC-PTS-4: held +6 on accept');
--- Lender has 10 + 3 x 3 first-listing bonuses = 19.
-select is(tests.avail(:'lender'), 19, 'AC-PTS-4: lender unchanged on accept');
+select is(tests.avail(:'lender'), 10, 'AC-PTS-4: lender unchanged on accept');
 
 select tests.as_user(:'borrower');
 select is((confirm_handover(:'loan1')).status, 'accepted', 'AC-LOAN-4: one handover confirmation does not change state');
@@ -142,7 +141,8 @@ select is((confirm_return(:'loan1')).status, 'returned', 'both confirmed return 
 select is((confirm_return(:'loan1')).status, 'returned', 'AC-PTS-8: return confirm is idempotent');
 reset role;
 select is(tests.held(:'borrower'), 0, 'AC-PTS-6: borrower held -6 on payout');
-select is(tests.avail(:'lender'), 25, 'AC-PTS-6: lender available +6 on payout');
+-- 10 + 6 payout + 3 first-loan bonus for this listing.
+select is(tests.avail(:'lender'), 19, 'AC-PTS-6: lender available +6 on payout (+3 first-loan bonus)');
 select is((select count(*) from point_transactions where loan_id = :'loan1' and kind = 'payout'), 2::bigint,
           'payout written once per party');
 
@@ -162,7 +162,8 @@ update loans set lender_return_at = now() - interval '48 hours 1 second' where i
 select is((settle_loans() ->> 'paid_out')::int, 1, 'AC-LOAN-4b: payout after 48 h without objection');
 select is((settle_loans() ->> 'paid_out')::int, 0, 'AC-LOAN-4c: job running again pays nothing');
 select is(tests.status(:'loan2'), 'returned', 'auto-paid loan is returned');
-select is(tests.avail(:'lender'), 28, 'lender paid exactly once');
+-- 19 + 3 payout + 3 first-loan bonus for the screwdriver.
+select is(tests.avail(:'lender'), 25, 'lender paid exactly once');
 
 -- ---- Borrower objects within 48 h -> disputed, points stay held --------
 select tests.as_user(:'borrower');

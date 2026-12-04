@@ -3,7 +3,8 @@
 --   * Monthly top-up: verified users whose balance (available + held) is
 --     below 6 get up to 3 points, never above 6. Keeps borrowers from going broke when
 --     active lenders accumulate points.
---   * +3 points for each of a user's first 3 listings, to seed supply.
+--   * +3 points for each of a user's first 3 listings, paid when the listing
+--     completes its first loan, to seed supply without rewarding fake listings.
 --   * Earnings are capped at max_points_balance() (100), see apply_points().
 -- Bonuses use the 'bonus' ledger kind with a bonus_key, which makes each one
 -- happen at most once per user.
@@ -41,24 +42,43 @@ begin
 end $$;
 revoke all on function public.monthly_topup() from public, anon, authenticated;
 
--- +3 points for each of the owner's first 3 listings. Counted from the bonuses
--- already paid, so removing and re-creating listings doesn't earn more.
-create or replace function public.listings_first_bonus()
-returns trigger language plpgsql security definer set search_path = public as $$
+-- +3 points for each of the owner's first 3 listings, paid when that
+-- listing completes its first loan (research report: paying on the first
+-- loan, not at creation, stops throwaway listings). Called from _payout.
+-- Keyed by listing id, so it's paid at most once per listing and at most
+-- first_listing_bonus_count() times per user.
+create or replace function public.maybe_first_listing_bonus(p_owner uuid, p_listing uuid)
+returns void language plpgsql security definer set search_path = public as $$
 declare
-  v_n integer;
+  v_paid integer;
 begin
-  select count(*) + 1 into v_n from public.point_transactions
-   where user_id = new.owner_id and bonus_key like 'first\_listing:%';
-  if v_n <= public.first_listing_bonus_count() then
-    perform public.apply_points(new.owner_id, 'bonus', public.first_listing_bonus(), 0, null,
-                                'Bonus för annons ' || v_n, 'first_listing:' || v_n);
+  select count(*) into v_paid from public.point_transactions
+   where user_id = p_owner and bonus_key like 'first\_listing:%';
+  if v_paid < public.first_listing_bonus_count()
+     and not exists (select 1 from public.point_transactions
+                      where user_id = p_owner and bonus_key = 'first_listing:' || p_listing) then
+    perform public.apply_points(p_owner, 'bonus', public.first_listing_bonus(), 0, null,
+                                'Bonus för första lånet av en annons', 'first_listing:' || p_listing);
   end if;
-  return new;
 end $$;
+revoke all on function public.maybe_first_listing_bonus(uuid, uuid) from public, anon, authenticated;
 
-create trigger listings_first_bonus after insert on public.listings
-  for each row execute function public.listings_first_bonus();
+-- Hook the bonus into payouts (redefines _payout from the loan-flow migration).
+create or replace function public._payout(p_loan public.loans, p_status public.loan_status default 'returned')
+returns public.loans language plpgsql security definer set search_path = public as $$
+declare
+  v_loan public.loans;
+begin
+  update public.loans set status = p_status, returned_at = now()
+   where id = p_loan.id returning * into v_loan;
+  perform public.apply_points(p_loan.borrower_id, 'payout', 0, -p_loan.points_cost, p_loan.id, 'Lån återlämnat');
+  perform public.apply_points(p_loan.lender_id, 'payout', p_loan.points_cost, 0, p_loan.id, 'Utlåning klar');
+  if p_status = 'returned' then
+    perform public.maybe_first_listing_bonus(p_loan.lender_id, p_loan.listing_id);
+  end if;
+  return v_loan;
+end $$;
+revoke all on function public._payout(public.loans, public.loan_status) from public, anon, authenticated;
 
 do $$
 begin

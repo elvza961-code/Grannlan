@@ -51,7 +51,7 @@ keep both ≥ 0, so no sequence of calls can overdraw.
 | `hold` | available → held | Lender accepts |
 | `release` | held → available | Accepted loan cancelled, no handover by start + 48 h, or dispute refunded |
 | `payout` | borrower held −cost, lender available +cost | Return confirmed by both, or 48 h after the lender confirms without objection |
-| `bonus` | +n available | Monthly top-up (balance below 6 gets up to +3, never above 6) and +3 for each of the first 3 listings; one per `bonus_key` |
+| `bonus` | +n available | Monthly top-up (balance below 6 gets up to +3, never above 6) and +3 for each of the first 3 listings, paid on that listing's first completed loan; one per `bonus_key` |
 | `admin_adjust` | ±n with reason | Support only (`admin_adjust_points`) |
 
 Prices are per loan and always the catalog value of the listing's item type.
