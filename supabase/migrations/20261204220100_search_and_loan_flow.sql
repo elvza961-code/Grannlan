@@ -102,7 +102,8 @@ declare
   v_dlng  double precision;
   v_from  date := coalesce(p_from, p_to);
   v_to    date := coalesce(p_to, p_from);
-  v_q     text := nullif(btrim(p_query), '');
+  -- Escape LIKE wildcards so "%" or "_" in the query match literally.
+  v_q     text := replace(replace(replace(nullif(btrim(p_query), ''), '\', '\\'), '%', '\%'), '_', '\_');
 begin
   if v_uid is null then raise exception 'not_authenticated'; end if;
   select ul.lat, ul.lng into v_lat, v_lng from public.user_locations ul where ul.user_id = v_uid;
@@ -153,7 +154,7 @@ begin
         and n.available_to   >= v_to
         and not exists (select 1 from public.loans lo
                          where lo.listing_id = n.id
-                           and lo.status in ('accepted', 'on_loan')
+                           and lo.status in ('accepted', 'on_loan', 'disputed')
                            and daterange(lo.start_date, lo.end_date, '[]') && daterange(v_from, v_to, '[]'))))
    order by n.dist, n.created_at desc
    limit least(greatest(coalesce(p_limit, 50), 1), 100) offset greatest(coalesce(p_offset, 0), 0);
@@ -164,11 +165,67 @@ create or replace function public.listing_booked_ranges(p_listing uuid)
 returns table (start_date date, end_date date)
 language sql stable security definer set search_path = public as $$
   select lo.start_date, lo.end_date from public.loans lo
-   where lo.listing_id = p_listing and lo.status in ('accepted', 'on_loan')
-     and lo.end_date >= current_date
+   where lo.listing_id = p_listing and lo.status in ('accepted', 'on_loan', 'disputed')
+     and lo.end_date >= public.today()
      and auth.uid() is not null
    order by lo.start_date;
 $$;
+
+-- One listing for the detail screen, with the same shape, distance limit and
+-- block rules as search. Your own listings and listings you have a loan on
+-- are always returned (distance shown as 0 for your own).
+create or replace function public.get_listing(p_listing uuid)
+returns table (
+  id              uuid,
+  title           text,
+  description     text,
+  item_type       text,
+  category        text,
+  condition       public.item_condition,
+  photo_paths     text[],
+  points_cost     integer,
+  status          public.listing_status,
+  available_from  date,
+  available_to    date,
+  owner_id        uuid,
+  owner_name      text,
+  owner_avatar    text,
+  distance_km     numeric,
+  approx_lat      double precision,
+  approx_lng      double precision,
+  created_at      timestamptz
+)
+language plpgsql stable security definer set search_path = public as $$
+declare
+  v_uid  uuid := auth.uid();
+  v_me   public.user_locations;
+begin
+  if v_uid is null then raise exception 'not_authenticated'; end if;
+  select * into v_me from public.user_locations ul where ul.user_id = v_uid;
+
+  return query
+  select l.id, l.title, l.description, l.item_type, it.category, l.condition, l.photo_paths,
+         l.points_cost, l.status, l.available_from, l.available_to,
+         l.owner_id, p.display_name, p.avatar_url,
+         round(public.distance_km(v_me.lat, v_me.lng, o.lat, o.lng)::numeric, 1),
+         f.lat, f.lng, l.created_at
+    from public.listings l
+    join public.item_types it on it.slug = l.item_type
+    join public.profiles p on p.id = l.owner_id
+    left join public.user_locations o on o.user_id = l.owner_id
+    left join lateral public.fuzz_point(l.id, o.lat, o.lng) f on true
+   where l.id = p_listing
+     and (
+       l.owner_id = v_uid
+       or exists (select 1 from public.loans lo where lo.listing_id = l.id and lo.borrower_id = v_uid)
+       or (l.status = 'active'
+           and v_me.user_id is not null and o.user_id is not null
+           and public.distance_km(v_me.lat, v_me.lng, o.lat, o.lng) <= public.max_distance_km() + 0.001
+           and not exists (select 1 from public.blocks b
+                            where (b.blocker_id = v_uid and b.blocked_id = l.owner_id)
+                               or (b.blocker_id = l.owner_id and b.blocked_id = v_uid)))
+     );
+end $$;
 
 -- ---------------------------------------------------------------------------
 -- Loan flow
@@ -188,7 +245,7 @@ begin
   if v_uid is null then raise exception 'not_authenticated'; end if;
   if not public.is_verified(v_uid) then raise exception 'verification_required'; end if;
   if p_start is null or p_end is null or p_end < p_start then raise exception 'invalid_dates'; end if;
-  if p_start < current_date then raise exception 'start_in_past'; end if;
+  if p_start < public.today() then raise exception 'start_in_past'; end if;
 
   select * into v_listing from public.listings where id = p_listing;
   if not found or v_listing.status <> 'active' then raise exception 'listing_not_available'; end if;
@@ -211,7 +268,7 @@ begin
   end if;
 
   if exists (select 1 from public.loans
-              where listing_id = p_listing and status in ('accepted', 'on_loan')
+              where listing_id = p_listing and status in ('accepted', 'on_loan', 'disputed')
                 and daterange(start_date, end_date, '[]') && daterange(p_start, p_end, '[]')) then
     raise exception 'dates_taken';
   end if;
@@ -288,8 +345,9 @@ begin
   end if;
   if v_loan.status <> 'requested' then raise exception 'invalid_status'; end if;
   if v_loan.expires_at <= now() then
-    update public.loans set status = 'expired' where id = p_loan;
-    raise exception 'request_expired';
+    -- Return the expired loan (raising would roll the update back).
+    update public.loans set status = 'expired' where id = p_loan returning * into v_loan;
+    return v_loan;
   end if;
 
   if not p_accept then
@@ -298,7 +356,15 @@ begin
     return v_loan;
   end if;
 
-  if not exists (select 1 from public.listings where id = v_loan.listing_id and status = 'active') then
+  if not exists (select 1 from public.listings
+                  where id = v_loan.listing_id and status = 'active'
+                    and v_loan.start_date >= available_from and v_loan.end_date <= available_to) then
+    raise exception 'listing_not_available';
+  end if;
+  if v_loan.start_date < public.today() then raise exception 'start_in_past'; end if;
+  if exists (select 1 from public.blocks
+              where (blocker_id = v_loan.lender_id and blocked_id = v_loan.borrower_id)
+                 or (blocker_id = v_loan.borrower_id and blocked_id = v_loan.lender_id)) then
     raise exception 'listing_not_available';
   end if;
 
@@ -435,6 +501,9 @@ begin
   if p_outcome not in ('returned', 'lost') then raise exception 'invalid_outcome'; end if;
   select * into v_loan from public.loans where id = p_loan for update;
   if not found or v_loan.status <> 'disputed' then raise exception 'invalid_status'; end if;
+  if p_outcome = 'lost' then
+    update public.listings set status = 'paused' where id = v_loan.listing_id and status = 'active';
+  end if;
   if p_pay_lender then
     return public._payout(v_loan, p_outcome);
   end if;
@@ -461,7 +530,7 @@ begin
 
   for v_loan in
     select * from public.loans
-     where status = 'accepted' and (start_date + 2) <= current_date
+     where status = 'accepted' and (start_date + 2) <= public.today()
        and (borrower_handover_at is null or lender_handover_at is null)
      for update skip locked
   loop
@@ -489,6 +558,8 @@ revoke all on function public.resolve_dispute(uuid, public.loan_status, boolean,
 revoke all on function public.set_home_location(double precision, double precision) from public, anon;
 revoke all on function public.search_listings(text, text, text, date, date, numeric, integer, integer) from public, anon;
 revoke all on function public.listing_booked_ranges(uuid) from public, anon;
+revoke all on function public.get_listing(uuid) from public, anon;
+grant execute on function public.get_listing(uuid) to authenticated;
 revoke all on function public.request_loan(uuid, date, date, text) from public, anon;
 revoke all on function public.respond_to_loan(uuid, boolean) from public, anon;
 revoke all on function public.cancel_loan(uuid) from public, anon;

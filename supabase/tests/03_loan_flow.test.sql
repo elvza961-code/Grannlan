@@ -21,7 +21,7 @@ create function tests.north(p_km double precision) returns double precision
 language sql immutable as $$ select 59.3050 + p_km / 111.19508 $$;
 
 create function tests.create_listing(p_owner uuid, p_type text default 'drill',
-                                     p_from date default current_date, p_to date default current_date + 30,
+                                     p_from date default public.today(), p_to date default public.today() + 30,
                                      p_title text default 'Test item')
 returns uuid language plpgsql as $$
 declare v_id uuid := gen_random_uuid();
@@ -77,22 +77,22 @@ select tests.create_listing(:'lender', 'screwdriver') as screw \gset
 
 -- ---- Request validation -------------------------------------------------
 select tests.as_user(:'lender');
-select throws_ok(format('select request_loan(%L, current_date, current_date + 1)', :'drill'),
+select throws_ok(format('select request_loan(%L, public.today(), public.today() + 1)', :'drill'),
                  'P0001', 'cannot_borrow_own_item', 'AC-PTS-10: cannot request own listing');
 select tests.as_user(:'far');
-select throws_ok(format('select request_loan(%L, current_date, current_date + 1)', :'drill'),
+select throws_ok(format('select request_loan(%L, public.today(), public.today() + 1)', :'drill'),
                  'P0001', 'too_far_away', 'cannot request beyond 5 km');
 select tests.as_user(:'unv');
-select throws_ok(format('select request_loan(%L, current_date, current_date + 1)', :'drill'),
+select throws_ok(format('select request_loan(%L, public.today(), public.today() + 1)', :'drill'),
                  'P0001', 'verification_required', 'AC-AUTH-4: unverified user cannot request');
 select tests.as_user(:'borrower');
-select throws_ok(format('select request_loan(%L, current_date, current_date + 1)', :'trailer'),
+select throws_ok(format('select request_loan(%L, public.today(), public.today() + 1)', :'trailer'),
                  'P0001', 'insufficient_points', 'AC-PTS-3: request refused when available < cost');
-select throws_ok(format('select request_loan(%L, current_date - 1, current_date + 1)', :'drill'),
+select throws_ok(format('select request_loan(%L, public.today() - 1, public.today() + 1)', :'drill'),
                  'P0001', 'start_in_past', 'AC-DATE-2: cannot start in the past');
-select throws_ok(format('select request_loan(%L, current_date + 2, current_date + 1)', :'drill'),
+select throws_ok(format('select request_loan(%L, public.today() + 2, public.today() + 1)', :'drill'),
                  'P0001', 'invalid_dates', 'AC-DATE-2: to must be >= from');
-select throws_ok(format('select request_loan(%L, current_date, current_date + 31)', :'drill'),
+select throws_ok(format('select request_loan(%L, public.today(), public.today() + 31)', :'drill'),
                  'P0001', 'outside_availability', 'AC-DATE-1: must be inside availability');
 
 -- Top up the borrower so the later scenarios can afford their loans.
@@ -101,9 +101,9 @@ select admin_adjust_points(:'borrower', 30, 'Testpåfyllning');
 select tests.as_user(:'borrower');
 
 -- ---- Happy path: request, accept, handover, return (both confirm) --------
-select (request_loan(:'drill', current_date + 1, current_date + 3, 'Hej!')).id as loan1 \gset
+select (request_loan(:'drill', public.today() + 1, public.today() + 3, 'Hej!')).id as loan1 \gset
 select is(tests.status(:'loan1'), 'requested', 'request created');
-select throws_ok(format('select request_loan(%L, current_date + 1, current_date + 3)', :'drill'),
+select throws_ok(format('select request_loan(%L, public.today() + 1, public.today() + 3)', :'drill'),
                  'P0001', 'request_already_pending', 'no duplicate pending request');
 select is(tests.avail(:'borrower'), 40, 'AC-PTS-9/Q3: requesting holds nothing');
 select throws_ok(format('select respond_to_loan(%L, true)', :'loan1'),
@@ -144,7 +144,7 @@ select is((select count(*) from point_transactions where loan_id = :'loan1' and 
 
 -- ---- Lender confirms first: 48 h window, auto payout ---------------------
 select tests.as_user(:'borrower');
-select (request_loan(:'screw', current_date, current_date + 1)).id as loan2 \gset
+select (request_loan(:'screw', public.today(), public.today() + 1)).id as loan2 \gset
 select tests.as_user(:'lender');
 select respond_to_loan(:'loan2', true);
 select confirm_handover(:'loan2');
@@ -162,7 +162,7 @@ select is(tests.avail(:'lender'), 19, 'lender paid exactly once');
 
 -- ---- Borrower objects within 48 h -> disputed, points stay held --------
 select tests.as_user(:'borrower');
-select (request_loan(:'screw', current_date + 5, current_date + 6)).id as loan3 \gset
+select (request_loan(:'screw', public.today() + 5, public.today() + 6)).id as loan3 \gset
 select tests.as_user(:'lender');
 select respond_to_loan(:'loan3', true);
 select confirm_handover(:'loan3');
@@ -182,10 +182,10 @@ select is(tests.held(:'borrower'), 0, 'release returns held points');
 
 -- ---- Cancel, decline, expiry, auto-decline, overlap ---------------------
 select tests.as_user(:'borrower');
-select (request_loan(:'ladder', current_date + 10, current_date + 12)).id as loan4 \gset
+select (request_loan(:'ladder', public.today() + 10, public.today() + 12)).id as loan4 \gset
 select tests.as_user(:'other');
-select (request_loan(:'ladder', current_date + 12, current_date + 14)).id as loan5 \gset
-select (request_loan(:'ladder', current_date + 20, current_date + 21)).id as loan6 \gset
+select (request_loan(:'ladder', public.today() + 12, public.today() + 14)).id as loan5 \gset
+select (request_loan(:'ladder', public.today() + 20, public.today() + 21)).id as loan6 \gset
 select tests.as_user(:'lender');
 select respond_to_loan(:'loan4', true);
 reset role;
@@ -205,14 +205,14 @@ select is((select count(*) from point_transactions where loan_id = :'loan6'), 0:
 
 -- Exclusion constraint: overlapping accepted loans are impossible (AC-DATE-3/4).
 select throws_ok(format($$insert into loans (listing_id, borrower_id, lender_id, start_date, end_date, points_cost, status)
-                          values (%L, %L, %L, current_date + 3, current_date + 5, 6, 'accepted'),
-                                 (%L, %L, %L, current_date + 5, current_date + 7, 6, 'accepted')$$,
+                          values (%L, %L, %L, public.today() + 3, public.today() + 5, 6, 'accepted'),
+                                 (%L, %L, %L, public.today() + 5, public.today() + 7, 6, 'accepted')$$,
                         :'drill', :'borrower', :'lender', :'drill', :'other', :'lender'),
                  '23P01', null, 'AC-DATE-3: overlapping accepted loans violate the constraint');
 
 -- Listing with an accepted loan can't be removed (AC-LIST-6).
 select tests.as_user(:'borrower');
-select (request_loan(:'screw', current_date + 8, current_date + 9)).id as loan7 \gset
+select (request_loan(:'screw', public.today() + 8, public.today() + 9)).id as loan7 \gset
 select tests.as_user(:'lender');
 select respond_to_loan(:'loan7', true);
 select throws_ok(format($$update listings set status = 'removed' where id = %L$$, :'screw'),

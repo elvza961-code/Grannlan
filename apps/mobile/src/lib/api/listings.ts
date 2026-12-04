@@ -5,6 +5,7 @@ import { requireUserId } from './profile';
 
 export type Listing = Tables<'listings'>;
 export type SearchResult = FunctionReturns<'search_listings'>[number];
+export type ListingDetail = FunctionReturns<'get_listing'>[number];
 export type ItemCondition = Enums<'item_condition'>;
 
 export const PHOTO_BUCKET = 'listing-photos';
@@ -38,14 +39,21 @@ export async function searchListings(f: SearchFilters = {}): Promise<SearchResul
   );
 }
 
-export async function getListing(id: string): Promise<Listing> {
-  return unwrap(await supabase.from('listings').select('*').eq('id', id).single());
+/** Detail view; null if the listing is gone, too far away or hidden by a block. */
+export async function getListing(id: string): Promise<ListingDetail | null> {
+  const rows = unwrap(await supabase.rpc('get_listing', { p_listing: id }));
+  return rows[0] ?? null;
 }
 
 export async function getMyListings(): Promise<Listing[]> {
   const me = await requireUserId();
   return unwrap(
-    await supabase.from('listings').select('*').eq('owner_id', me).neq('status', 'removed').order('created_at', { ascending: false }),
+    await supabase
+      .from('listings')
+      .select('*')
+      .eq('owner_id', me)
+      .neq('status', 'removed')
+      .order('created_at', { ascending: false }),
   );
 }
 
@@ -73,13 +81,20 @@ function newId(): string {
   return globalThis.crypto.randomUUID();
 }
 
-async function uploadPhoto(ownerId: string, listingId: string, uri: string, index: number): Promise<string> {
+async function uploadPhoto(
+  ownerId: string,
+  listingId: string,
+  uri: string,
+  index: number,
+): Promise<string> {
   const res = await fetch(uri);
   const body = await res.arrayBuffer();
   const contentType = res.headers.get('content-type') ?? 'image/jpeg';
   const ext = contentType.includes('png') ? 'png' : contentType.includes('webp') ? 'webp' : 'jpg';
   const path = `${ownerId}/${listingId}/${Date.now()}-${index}.${ext}`;
-  unwrap(await supabase.storage.from(PHOTO_BUCKET).upload(path, body, { contentType, upsert: false }));
+  unwrap(
+    await supabase.storage.from(PHOTO_BUCKET).upload(path, body, { contentType, upsert: false }),
+  );
   return path;
 }
 
@@ -90,7 +105,9 @@ async function uploadPhoto(ownerId: string, listingId: string, uri: string, inde
 export async function createListing(input: NewListing): Promise<Listing> {
   const me = await requireUserId();
   const id = newId();
-  const photo_paths = await Promise.all(input.photoUris.map((uri, i) => uploadPhoto(me, id, uri, i)));
+  const photo_paths = await Promise.all(
+    input.photoUris.map((uri, i) => uploadPhoto(me, id, uri, i)),
+  );
   return unwrap(
     await supabase
       .from('listings')
@@ -114,7 +131,13 @@ export async function createListing(input: NewListing): Promise<Listing> {
 
 export type ListingPatch = Pick<
   TablesUpdate<'listings'>,
-  'item_type' | 'title' | 'description' | 'condition' | 'available_from' | 'available_to' | 'photo_paths'
+  | 'item_type'
+  | 'title'
+  | 'description'
+  | 'condition'
+  | 'available_from'
+  | 'available_to'
+  | 'photo_paths'
 >;
 
 export async function updateListing(id: string, patch: ListingPatch): Promise<Listing> {
@@ -122,6 +145,11 @@ export async function updateListing(id: string, patch: ListingPatch): Promise<Li
 }
 
 /** Paused listings are hidden from search; removed ones are gone (blocked while on loan). */
-export async function setListingStatus(id: string, status: Enums<'listing_status'>): Promise<Listing> {
-  return unwrap(await supabase.from('listings').update({ status }).eq('id', id).select('*').single());
+export async function setListingStatus(
+  id: string,
+  status: Enums<'listing_status'>,
+): Promise<Listing> {
+  return unwrap(
+    await supabase.from('listings').update({ status }).eq('id', id).select('*').single(),
+  );
 }

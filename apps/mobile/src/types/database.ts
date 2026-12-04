@@ -302,27 +302,129 @@ export type Database = {
         Relationships: [];
       };
     };
-    Views: { [_ in never]: never };
+    Views: {
+      public_profiles: {
+        Row: {
+          id: string | null;
+          display_name: string | null;
+          avatar_url: string | null;
+          bio: string | null;
+          is_verified: boolean | null;
+          bankid_verified: boolean | null;
+          created_at: string | null;
+        };
+        Relationships: [];
+      };
+    };
     Functions: {
-      cancel_loan: { Args: { p_loan: string }; Returns: Database['public']['Tables']['loans']['Row'] };
-      confirm_handover: { Args: { p_loan: string }; Returns: Database['public']['Tables']['loans']['Row'] };
-      confirm_return: { Args: { p_loan: string }; Returns: Database['public']['Tables']['loans']['Row'] };
-      dispute_loan: { Args: { p_loan: string; p_reason: string }; Returns: Database['public']['Tables']['loans']['Row'] };
-      distance_km: { Args: { lat1: number; lng1: number; lat2: number; lng2: number }; Returns: number };
+      cancel_loan: {
+        Args: { p_loan: string };
+        Returns: Database['public']['Tables']['loans']['Row'];
+      };
+      confirm_handover: {
+        Args: { p_loan: string };
+        Returns: Database['public']['Tables']['loans']['Row'];
+      };
+      confirm_return: {
+        Args: { p_loan: string };
+        Returns: Database['public']['Tables']['loans']['Row'];
+      };
+      dispute_loan: {
+        Args: { p_loan: string; p_reason: string };
+        Returns: Database['public']['Tables']['loans']['Row'];
+      };
+      distance_km: {
+        Args: { lat1: number; lng1: number; lat2: number; lng2: number };
+        Returns: number;
+      };
       fuzz_point: { Args: { p_id: string; p_lat: number; p_lng: number }; Returns: string };
+      get_listing: {
+        Args: { p_listing: string };
+        Returns: {
+          id: string | null;
+          title: string | null;
+          description: string | null;
+          item_type: string | null;
+          category: string | null;
+          condition: Database['public']['Enums']['item_condition'] | null;
+          photo_paths: string[] | null;
+          points_cost: number | null;
+          status: Database['public']['Enums']['listing_status'] | null;
+          available_from: string | null;
+          available_to: string | null;
+          owner_id: string | null;
+          owner_name: string | null;
+          owner_avatar: string | null;
+          distance_km: number | null;
+          approx_lat: number | null;
+          approx_lng: number | null;
+          created_at: string | null;
+        }[];
+      };
       is_verified: { Args: { p_user: string }; Returns: boolean };
-      listing_booked_ranges: { Args: { p_listing: string }; Returns: { start_date: string | null; end_date: string | null }[] };
+      listing_booked_ranges: {
+        Args: { p_listing: string };
+        Returns: { start_date: string | null; end_date: string | null }[];
+      };
       max_distance_km: { Args: Record<PropertyKey, never>; Returns: number };
-      request_loan: { Args: { p_listing: string; p_start: string; p_end: string; p_message?: string }; Returns: Database['public']['Tables']['loans']['Row'] };
-      respond_to_loan: { Args: { p_loan: string; p_accept: boolean }; Returns: Database['public']['Tables']['loans']['Row'] };
+      request_loan: {
+        Args: { p_listing: string; p_start: string; p_end: string; p_message?: string };
+        Returns: Database['public']['Tables']['loans']['Row'];
+      };
+      respond_to_loan: {
+        Args: { p_loan: string; p_accept: boolean };
+        Returns: Database['public']['Tables']['loans']['Row'];
+      };
       return_objection_window: { Args: Record<PropertyKey, never>; Returns: string };
-      search_listings: { Args: { p_query?: string; p_item_type?: string; p_category?: string; p_from?: string; p_to?: string; p_max_km?: number; p_limit?: number; p_offset?: number }; Returns: { id: string | null; title: string | null; description: string | null; item_type: string | null; category: string | null; condition: Database['public']['Enums']['item_condition'] | null; photo_paths: string[] | null; points_cost: number | null; available_from: string | null; available_to: string | null; owner_id: string | null; owner_name: string | null; owner_avatar: string | null; distance_km: number | null; approx_lat: number | null; approx_lng: number | null; created_at: string | null }[] };
+      search_listings: {
+        Args: {
+          p_query?: string;
+          p_item_type?: string;
+          p_category?: string;
+          p_from?: string;
+          p_to?: string;
+          p_max_km?: number;
+          p_limit?: number;
+          p_offset?: number;
+        };
+        Returns: {
+          id: string | null;
+          title: string | null;
+          description: string | null;
+          item_type: string | null;
+          category: string | null;
+          condition: Database['public']['Enums']['item_condition'] | null;
+          photo_paths: string[] | null;
+          points_cost: number | null;
+          available_from: string | null;
+          available_to: string | null;
+          owner_id: string | null;
+          owner_name: string | null;
+          owner_avatar: string | null;
+          distance_km: number | null;
+          approx_lat: number | null;
+          approx_lng: number | null;
+          created_at: string | null;
+        }[];
+      };
       set_home_location: { Args: { p_lat: number; p_lng: number }; Returns: undefined };
+      today: { Args: Record<PropertyKey, never>; Returns: string };
     };
     Enums: {
       item_condition: 'new' | 'good' | 'used' | 'worn';
       listing_status: 'active' | 'paused' | 'removed';
-      loan_status: 'requested' | 'accepted' | 'on_loan' | 'return_pending' | 'returned' | 'closed' | 'declined' | 'cancelled' | 'expired' | 'disputed' | 'lost';
+      loan_status:
+        | 'requested'
+        | 'accepted'
+        | 'on_loan'
+        | 'return_pending'
+        | 'returned'
+        | 'closed'
+        | 'declined'
+        | 'cancelled'
+        | 'expired'
+        | 'disputed'
+        | 'lost';
       point_tx_kind: 'signup_grant' | 'hold' | 'release' | 'payout' | 'bonus' | 'admin_adjust';
     };
     CompositeTypes: { [_ in never]: never };
@@ -331,7 +433,11 @@ export type Database = {
 
 type PublicSchema = Database['public'];
 export type Tables<T extends keyof PublicSchema['Tables']> = PublicSchema['Tables'][T]['Row'];
-export type TablesInsert<T extends keyof PublicSchema['Tables']> = PublicSchema['Tables'][T]['Insert'];
-export type TablesUpdate<T extends keyof PublicSchema['Tables']> = PublicSchema['Tables'][T]['Update'];
+export type TablesInsert<T extends keyof PublicSchema['Tables']> =
+  PublicSchema['Tables'][T]['Insert'];
+export type TablesUpdate<T extends keyof PublicSchema['Tables']> =
+  PublicSchema['Tables'][T]['Update'];
+export type Views<T extends keyof PublicSchema['Views']> = PublicSchema['Views'][T]['Row'];
 export type Enums<T extends keyof PublicSchema['Enums']> = PublicSchema['Enums'][T];
-export type FunctionReturns<T extends keyof PublicSchema['Functions']> = PublicSchema['Functions'][T]['Returns'];
+export type FunctionReturns<T extends keyof PublicSchema['Functions']> =
+  PublicSchema['Functions'][T]['Returns'];

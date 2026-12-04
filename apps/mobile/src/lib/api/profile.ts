@@ -1,9 +1,11 @@
-import type { Tables, TablesUpdate } from '@/types/database';
+import type { Tables, TablesUpdate, Views } from '@/types/database';
 import { supabase } from '@/lib/supabase';
 import { ApiError, unwrap } from './errors';
 import { currentUserId } from './auth';
 
 export type Profile = Tables<'profiles'>;
+/** What other users can see about a person (no points or contact details). */
+export type PublicProfile = Views<'public_profiles'>;
 
 async function requireUserId(): Promise<string> {
   const id = await currentUserId();
@@ -16,8 +18,8 @@ export async function getMyProfile(): Promise<Profile> {
   return unwrap(await supabase.from('profiles').select('*').eq('id', id).single());
 }
 
-export async function getProfile(id: string): Promise<Profile> {
-  return unwrap(await supabase.from('profiles').select('*').eq('id', id).single());
+export async function getPublicProfile(id: string): Promise<PublicProfile> {
+  return unwrap(await supabase.from('public_profiles').select('*').eq('id', id).single());
 }
 
 /** Name, bio, avatar and language. Points and verification flags are server-controlled. */
@@ -35,7 +37,9 @@ export async function setHomeLocation(lat: number, lng: number): Promise<void> {
 
 export async function hasHomeLocation(): Promise<boolean> {
   const id = await requireUserId();
-  const data = unwrap(await supabase.from('user_locations').select('user_id').eq('user_id', id).maybeSingle());
+  const data = unwrap(
+    await supabase.from('user_locations').select('user_id').eq('user_id', id).maybeSingle(),
+  );
   return data !== null;
 }
 

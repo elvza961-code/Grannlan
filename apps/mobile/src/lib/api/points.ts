@@ -19,7 +19,11 @@ export async function getMyPoints(): Promise<PointsBalance> {
 
 /** Newest first. Each row has the balance after it, for the history screen. */
 export async function getMyLedger(limit = 50, before?: string): Promise<PointTransaction[]> {
-  let q = supabase.from('point_transactions').select('*').order('created_at', { ascending: false }).limit(limit);
+  let q = supabase
+    .from('point_transactions')
+    .select('*')
+    .order('created_at', { ascending: false })
+    .limit(limit);
   if (before) q = q.lt('created_at', before);
   return unwrap(await q);
 }

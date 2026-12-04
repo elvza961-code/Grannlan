@@ -21,7 +21,7 @@ create function tests.north(p_km double precision) returns double precision
 language sql immutable as $$ select 59.3050 + p_km / 111.19508 $$;
 
 create function tests.create_listing(p_owner uuid, p_type text default 'drill',
-                                     p_from date default current_date, p_to date default current_date + 30,
+                                     p_from date default public.today(), p_to date default public.today() + 30,
                                      p_title text default 'Test item')
 returns uuid language plpgsql as $$
 declare v_id uuid := gen_random_uuid();
@@ -64,24 +64,24 @@ select gen_random_uuid() as lid \gset
 
 select tests.as_user(:'owner');
 select lives_ok(format($$insert into listings (id, owner_id, item_type, title, photo_paths, available_from, available_to)
-                        values (%L, %L, 'drill', 'Borrmaskin', array[%L], current_date, current_date + 7)$$,
+                        values (%L, %L, 'drill', 'Borrmaskin', array[%L], public.today(), public.today() + 7)$$,
                         :'lid', :'owner', :'owner' || '/' || :'lid' || '/1.jpg'),
                 'AC-LIST-2: owner creates a listing');
 select is((select points_cost from listings where id = :'lid'), 6, 'AC-LIST-3: cost set from catalog');
 select throws_ok(format($$insert into listings (owner_id, item_type, title, photo_paths, available_from, available_to, points_cost)
-                          values (%L, 'drill', 'Billig borr', array[%L], current_date, current_date + 7, 1)$$,
+                          values (%L, 'drill', 'Billig borr', array[%L], public.today(), public.today() + 7, 1)$$,
                         :'owner', :'owner' || '/x/1.jpg'),
                  'P0001', 'points_cost_mismatch', 'AC-LIST-3: client-sent cost different from catalog is rejected');
 select throws_ok(format($$update listings set points_cost = 99 where id = %L$$, :'lid'),
                  'P0001', 'points_cost_mismatch', 'AC-LIST-3: cost cannot be changed on update');
 select throws_ok(format($$insert into listings (owner_id, item_type, title, photo_paths, available_from, available_to)
-                          values (%L, 'drill', 'Borr', '{}', current_date, current_date + 7)$$, :'owner'),
+                          values (%L, 'drill', 'Borr', '{}', public.today(), public.today() + 7)$$, :'owner'),
                  '23514', null, 'AC-LIST-2: at least one photo required');
 select throws_ok(format($$insert into listings (owner_id, item_type, title, photo_paths, available_from, available_to)
-                          values (%L, 'drill', 'Borr', array['x/1.jpg'], current_date - 1, current_date + 7)$$, :'owner'),
+                          values (%L, 'drill', 'Borr', array['x/1.jpg'], public.today() - 1, public.today() + 7)$$, :'owner'),
                  'P0001', 'start_in_past', 'AC-LIST-4: availability cannot start in the past');
 select throws_ok(format($$insert into listings (owner_id, item_type, title, photo_paths, available_from, available_to)
-                          values (%L, 'drill', 'Borr', array[%L], current_date, current_date + 7)$$, :'other', :'other' || '/1.jpg'),
+                          values (%L, 'drill', 'Borr', array[%L], public.today(), public.today() + 7)$$, :'other', :'other' || '/1.jpg'),
                  '42501', null, 'AC-AUTH-11: cannot create a listing for another user');
 select lives_ok(format($$update listings set status = 'paused' where id = %L$$, :'lid'), 'AC-LIST-5: owner pauses listing');
 
@@ -93,7 +93,7 @@ select is((select title from listings where id = :'lid'), 'Borrmaskin', 'AC-LIST
 
 select tests.as_user(:'unv');
 select throws_ok(format($$insert into listings (owner_id, item_type, title, photo_paths, available_from, available_to)
-                          values (%L, 'drill', 'Borr', array[%L], current_date, current_date + 7)$$, :'unv', :'unv' || '/1.jpg'),
+                          values (%L, 'drill', 'Borr', array[%L], public.today(), public.today() + 7)$$, :'unv', :'unv' || '/1.jpg'),
                  'P0001', 'verification_required', 'AC-AUTH-4: unverified user cannot list');
 
 select tests.as_anon();

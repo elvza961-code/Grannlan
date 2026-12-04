@@ -21,7 +21,7 @@ create function tests.north(p_km double precision) returns double precision
 language sql immutable as $$ select 59.3050 + p_km / 111.19508 $$;
 
 create function tests.create_listing(p_owner uuid, p_type text default 'drill',
-                                     p_from date default current_date, p_to date default current_date + 30,
+                                     p_from date default public.today(), p_to date default public.today() + 30,
                                      p_title text default 'Test item')
 returns uuid language plpgsql as $$
 declare v_id uuid := gen_random_uuid();
@@ -68,7 +68,7 @@ select tests.create_user('At501', tests.north(5.01)) as at501 \gset
 select tests.create_user('Blocker', tests.north(1.0)) as blocker \gset
 
 select tests.create_listing(:'near', 'drill', p_title => 'Borrmaskin') as l_near \gset
-select tests.create_listing(:'near', 'saw', p_title => 'Bågsåg', p_to => current_date + 5) as l_saw \gset
+select tests.create_listing(:'near', 'saw', p_title => 'Bågsåg', p_to => public.today() + 5) as l_saw \gset
 select tests.create_listing(:'at499', 'ladder', p_title => 'Stege') as l_499 \gset
 select tests.create_listing(:'at500', 'folding_chair', p_title => 'Fällstol') as l_500 \gset
 select tests.create_listing(:'at501', 'trailer', p_title => 'Släpvagn') as l_501 \gset
@@ -107,16 +107,16 @@ select ok(exists (select 1 from search_listings(p_query => 'elverktyg') where id
 select is((select array_agg(title) from search_listings(p_category => 'ladders')), array['Stege'], 'category filter');
 
 -- AC-SRCH-8: availability must contain the range; booked ranges excluded.
-select ok(not exists (select 1 from search_listings(p_from => current_date + 3, p_to => current_date + 7) where id = :'l_saw'),
+select ok(not exists (select 1 from search_listings(p_from => public.today() + 3, p_to => public.today() + 7) where id = :'l_saw'),
           'listing not available for whole range is excluded');
 reset role;
 select tests.create_user('Borrower2', tests.north(0.5)) as b2 \gset
 insert into loans (listing_id, borrower_id, lender_id, start_date, end_date, points_cost, status, decided_at)
-values (:'l_near', :'b2', :'near', current_date + 2, current_date + 4, 6, 'accepted', now());
+values (:'l_near', :'b2', :'near', public.today() + 2, public.today() + 4, 6, 'accepted', now());
 select tests.as_user(:'me');
-select ok(not exists (select 1 from search_listings(p_from => current_date + 4, p_to => current_date + 6) where id = :'l_near'),
+select ok(not exists (select 1 from search_listings(p_from => public.today() + 4, p_to => public.today() + 6) where id = :'l_near'),
           'listing booked in the range is excluded (inclusive overlap)');
-select ok(exists (select 1 from search_listings(p_from => current_date + 5, p_to => current_date + 6) where id = :'l_near'),
+select ok(exists (select 1 from search_listings(p_from => public.today() + 5, p_to => public.today() + 6) where id = :'l_near'),
           'listing free in the range is included');
 
 -- AC-AUTH-1: anon cannot search.

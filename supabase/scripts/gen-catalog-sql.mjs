@@ -18,7 +18,11 @@ const lines = [
   '',
   'insert into public.item_types (slug, category, name_sv, name_en, points) values',
   catalog.categories
-    .flatMap((c) => c.types.map((t) => `  (${q(t.slug)}, ${q(c.slug)}, ${q(t.name.sv)}, ${q(t.name.en)}, ${t.points})`))
+    .flatMap((c) =>
+      c.types.map(
+        (t) => `  (${q(t.slug)}, ${q(c.slug)}, ${q(t.name.sv)}, ${q(t.name.en)}, ${t.points})`,
+      ),
+    )
     .join(',\n'),
   'on conflict (slug) do update set category = excluded.category, name_sv = excluded.name_sv, name_en = excluded.name_en, points = excluded.points;',
   '',

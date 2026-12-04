@@ -56,12 +56,23 @@ keep both ≥ 0, so no sequence of calls can overdraw.
 
 Prices are per loan and always the catalog value of the listing's item type.
 
+## Privacy
+
+- `profiles` is readable only by its owner. Other users see `public_profiles`
+  (name, avatar, bio, verified badge), never points or contact details.
+- `user_locations` is owner-only. Search returns distance rounded to 0.1 km
+  and a map point offset 150–400 m, stable per listing.
+- `listings` can be read directly only by the owner or a borrower on it;
+  browsing goes through `search_listings` / `get_listing`.
+- Dates use Swedish local time (`public.today()`), not UTC.
+
 ## Loan flow (RPCs callable by signed-in users)
 
 | RPC | Who | Effect |
 |---|---|---|
 | `set_home_location(lat, lng)` | anyone | Stores exact home position (never readable by others) |
 | `search_listings(query, item_type, category, from, to, max_km, limit, offset)` | anyone | Active listings within ≤ 5 km, rounded distance, fuzzed map point |
+| `get_listing(listing)` | anyone | One listing for the detail screen, same distance/block rules as search |
 | `listing_booked_ranges(listing)` | anyone | Booked date ranges for the date picker |
 | `request_loan(listing, start, end, message)` | borrower | `requested`; checks verified, ≤ 5 km, dates, availability, balance |
 | `respond_to_loan(loan, accept)` | lender | `accepted` (hold, auto-declines overlapping requests) or `declined` |

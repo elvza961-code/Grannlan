@@ -21,7 +21,7 @@ create function tests.north(p_km double precision) returns double precision
 language sql immutable as $$ select 59.3050 + p_km / 111.19508 $$;
 
 create function tests.create_listing(p_owner uuid, p_type text default 'drill',
-                                     p_from date default current_date, p_to date default current_date + 30,
+                                     p_from date default public.today(), p_to date default public.today() + 30,
                                      p_title text default 'Test item')
 returns uuid language plpgsql as $$
 declare v_id uuid := gen_random_uuid();
