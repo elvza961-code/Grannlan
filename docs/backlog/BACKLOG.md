@@ -44,7 +44,7 @@ Total: 77 tickets, 61 in the MVP.
 - **LIST:** GL-30 Create, edit, pause and remove a listing, GL-31 Photo upload with compression and EXIF stripping, GL-32 My items screen
 - **SRCH:** GL-33 Proximity search capped at the distance limit (PostGIS), GL-34 Filters: item text, category, dates and radius, GL-74 Auto radius as the default, GL-35 Map view with approximate locations
 - **LOAN:** GL-36 Loan state machine and RPCs in the database, GL-37 Request an item for dates, GL-38 Accept or decline; overlapping requests auto-declined, GL-39 Handover and return confirmation with 48 h auto-payout, GL-40 Expiry and timeout jobs, GL-41 Chat per loan, GL-42 Ratings after return, GL-43 Loans screen: active, upcoming and history
-- **SAFE:** GL-44 Report and block users and listings, GL-45 Disputes for damage or no-return, GL-46 Banned items list and moderation admin view, GL-75 Item value limit and lost-item process, GL-47 GDPR: data export and account deletion, GL-48 Terms of use and privacy policy with versioned acceptance
+- **SAFE:** GL-44 Report and block users and listings, GL-45 Disputes for damage or no-return, GL-46 Banned items list and moderation admin view, GL-75 Estimated item value and lost-item process, GL-47 GDPR: data export and account deletion, GL-48 Terms of use and privacy policy with versioned acceptance
 - **NOTIF:** GL-50 Push notifications (Expo) with email fallback, GL-51 Reminder the day before the end date
 - **SET:** GL-53 Settings screen: language and appearance
 - **A11Y:** GL-54 Screen reader labels and large text across main flows, GL-55 Automated accessibility checks in CI
@@ -518,7 +518,7 @@ Neighbors feel safe lending and borrowing.
 | GL-44 | Report and block users and listings                       | Fullstack      | MVP         | M2        | P1       | GL-30        | To do  |
 | GL-45 | Disputes for damage or no-return                          | Fullstack      | MVP         | M2        | P1       | GL-39        | To do  |
 | GL-46 | Banned items list and moderation admin view               | Fullstack      | MVP         | M2        | P1       | GL-44        | To do  |
-| GL-75 | Item value limit and lost-item process                    | Fullstack      | MVP         | M1        | P0       | GL-30, GL-45 | To do  |
+| GL-75 | Estimated item value and lost-item process                | Fullstack      | MVP         | M1        | P0       | GL-30, GL-45 | To do  |
 | GL-47 | GDPR: data export and account deletion                    | Fullstack      | MVP         | M2        | P1       | GL-24        | To do  |
 | GL-48 | Terms of use and privacy policy with versioned acceptance | Legal & launch | MVP         | M2        | P1       |              | To do  |
 | GL-49 | FAQ in Swedish and English                                | Design         | Post-launch | M2        | P1       |              | To do  |
@@ -549,11 +549,11 @@ Fullstack · MVP · M2 · P1
 
 Acceptance criteria: AC-MOD-1 to 4
 
-### GL-75: Item value limit and lost-item process
+### GL-75: Estimated item value and lost-item process
 
 Fullstack · MVP · M1 · P0
 
-- [ ] Listings above a configurable item value limit are refused (no deposit exists)
+- [ ] Every listing has a required estimated value in SEK, shown to borrowers; no value ceiling (decided by Elvis)
 - [ ] Lost-item process: dispute resolved as lost pays the lender, flags the borrower and is explained in the terms
 
 Acceptance criteria: AC-LOAN-8

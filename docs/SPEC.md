@@ -16,7 +16,7 @@ Status: agreed with the product owner (Elvis) on 2026-12-04, updated the same da
 | Point top-up                | Once a month, anyone below **6** points gets up to **3** points, never above 6.                                                                                                         |
 | Listing bonus               | **+3** points for each of a user's first **3** listings.                                                                                                                                |
 | Balance cap                 | **100** points (available + held). Payouts and bonuses above the cap are not credited, and the app warns lenders near the cap so they borrow instead.                                   |
-| Item value limit            | Items worth more than a set limit cannot be listed (no deposit); a lost-item process handles items that are not returned.                                                               |
+| Item value                  | No value ceiling. Every listing states an estimated value in SEK, shown to borrowers; a lost-item process (via disputes) handles items that are not returned.                           |
 | Launch                      | One neighborhood at a time, seeded with real listings before opening, with "needed in your area" shown from day one.                                                                    |
 | Languages                   | Swedish first, English second.                                                                                                                                                          |
 
@@ -29,7 +29,7 @@ Status: agreed with the product owner (Elvis) on 2026-12-04, updated the same da
 5. **Browse and filter.** Search by item or category, filter by available from/to dates, and set a distance up to 10 km (default auto, see Decisions). Results show in a list and on a map, with only the approximate location shown.
 6. **Loan flow.** Request, owner accepts or declines, chat to arrange pickup, both confirm handover, both confirm return, then both rate each other. Points are held from the borrower when the owner accepts and paid to the lender when both confirm the return, or 48 h after the lender confirms it if the borrower has not objected. A cancelled loan releases the reservation.
 7. **Point economy.** Points are earned by lending and spent by borrowing, with a monthly top-up, a listing bonus and a balance cap (see Decisions; values in `packages/shared/src/economy.ts`). The balance is stored per user and every change is recorded as a ledger transaction (no balance changes without a ledger row). A borrower cannot request an item they cannot afford.
-8. **Trust and safety.** Ratings, reporting users or listings, blocking, disputes for damage or no-return, an item value limit and a lost-item process (there is no deposit), and GDPR (data export and account deletion).
+8. **Trust and safety.** Ratings, reporting users or listings, blocking, disputes for damage or no-return, a required estimated item value shown to borrowers and a lost-item process (there is no deposit), and GDPR (data export and account deletion).
 9. **Notifications.** Push and email for requests, replies, chat messages and return reminders.
 10. **Design.** Sleek, modern and intuitive.
 11. **"Needed in your area".** Neighbors post items they are looking for; open requests nearby show on the home screen so lenders know what to list.
