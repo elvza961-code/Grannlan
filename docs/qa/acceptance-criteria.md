@@ -24,6 +24,7 @@ Format: each criterion has an ID, is written so a test can pass or fail it, and 
 | AC-AUTH-10 | Must: sign-out invalidates the session/refresh token server side; reusing it returns 401. | I |
 | AC-AUTH-11 | Must: a user can only read and change their own profile, listings, loans and ledger. Changing an id in the URL or payload to another user's returns 403/404. | I |
 | AC-AUTH-12 | Must: the user's exact home address and coordinates are never returned by any API to another user. | I |
+| AC-AUTH-14 | Must: users must be 18 or older to list, request or post. The birth date is entered once (`set_birth_date`), the user can't change it afterwards (`birth_date_already_set`), and a user under 18 or with no birth date gets `verification_required`. When BankID arrives, the birth date comes from BankID. | I, E |
 | AC-AUTH-13 | Should: sessions persist across app restarts on iOS/Android and survive a browser refresh on web. | E |
 
 ## 2. Listings and points catalog (LIST)
@@ -157,7 +158,7 @@ See [loan-state-machine.md](loan-state-machine.md) for the transaction types.
 | AC-WANT-1 | Must: a verified user can post a request for an item (title, category, optional dates, optional max points). | I, E |
 | AC-WANT-2 | Must: posts are visible only to users within the distance limit (`MAX_DISTANCE_KM`) (same rules as AC-SRCH-1, 2, 5, 9). | I |
 | AC-WANT-3 | Must: a neighbour can answer by linking an existing or new listing; the poster is notified and can request it through the normal loan flow. | I, E |
-| AC-WANT-4 | Must: posts expire after 14 days and can be closed by the author; closed posts disappear from feeds. | I |
+| AC-WANT-4 | Must: posts expire after 30 days and can be closed by the author; closed posts disappear from feeds. A user has at most 5 open posts, enforced on create and on reopen (`too_many_open_posts`). | I |
 | AC-WANT-5 | Must: banned-item rules (AC-MOD-1) apply to posts too. | I |
 
 ## 11. Reservations calendar and waitlist (RES)
