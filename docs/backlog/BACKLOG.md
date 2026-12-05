@@ -810,15 +810,15 @@ Acceptance criteria: AC-IMP-1 to 4
 
 Ship to the App Store, Google Play and the web with confidence.
 
-| ID    | Ticket                                               | Owner          | Release | Milestone | Priority | Depends on   | Status |
-| ----- | ---------------------------------------------------- | -------------- | ------- | --------- | -------- | ------------ | ------ |
-| GL-68 | Integration tests for ledger and concurrency (pgTAP) | QA             | MVP     | M1        | P0       | GL-36        | To do  |
-| GL-69 | End-to-end tests for the core loop                   | QA             | MVP     | M1        | P1       | GL-42        | To do  |
-| GL-70 | UAT round with personas                              | QA             | MVP     | M2        | P1       | GL-9, GL-11  | To do  |
-| GL-71 | Store listings and privacy forms                     | Legal & launch | MVP     | M3        | P1       | GL-9         | To do  |
-| GL-78 | App icons, splash and production release builds      | Harness        | MVP     | M3        | P1       | GL-9, GL-12  | To do  |
-| GL-76 | Neighborhood-by-neighborhood launch plan             | Legal & launch | MVP     | M3        | P0       | GL-58, GL-70 | To do  |
-| GL-77 | Seed the first neighborhood with real listings       | Legal & launch | MVP     | M3        | P0       | GL-76, GL-30 | To do  |
+| ID    | Ticket                                               | Owner          | Release | Milestone | Priority | Depends on   | Status                                          |
+| ----- | ---------------------------------------------------- | -------------- | ------- | --------- | -------- | ------------ | ----------------------------------------------- |
+| GL-68 | Integration tests for ledger and concurrency (pgTAP) | QA             | MVP     | M1        | P0       | GL-36        | To do                                           |
+| GL-69 | End-to-end tests for the core loop                   | QA             | MVP     | M1        | P1       | GL-42        | To do                                           |
+| GL-70 | UAT round with personas                              | QA             | MVP     | M2        | P1       | GL-9, GL-11  | To do                                           |
+| GL-71 | Store listings and privacy forms                     | Legal & launch | MVP     | M3        | P1       | GL-9         | To do                                           |
+| GL-78 | App icons, splash and production release builds      | Harness        | MVP     | M3        | P1       | GL-9, GL-12  | In progress (icons and localized name in PR #2) |
+| GL-76 | Neighborhood-by-neighborhood launch plan             | Legal & launch | MVP     | M3        | P0       | GL-58, GL-70 | To do                                           |
+| GL-77 | Seed the first neighborhood with real listings       | Legal & launch | MVP     | M3        | P0       | GL-76, GL-30 | To do                                           |
 
 ### GL-68: Integration tests for ledger and concurrency (pgTAP)
 
@@ -852,7 +852,7 @@ Legal & launch · MVP · M3 · P1
 
 Harness · MVP · M3 · P1
 
-- [ ] Final icon and splash from the design tokens
+- [ ] Final icon and splash from design/brand; app name Grannlån on Swedish devices, Neighborrow elsewhere
 - [ ] Production EAS builds and store submission profiles; production web hosting
 
 ### GL-76: Neighborhood-by-neighborhood launch plan
