@@ -17,7 +17,7 @@ export interface SearchFilters {
   /** ISO dates (YYYY-MM-DD), inclusive. */
   from?: string;
   to?: string;
-  /** Clamped server-side to the max distance (5 km). */
+  /** Omit for auto radius. Clamped server-side to MAX_DISTANCE_KM. */
   maxKm?: number;
   limit?: number;
   offset?: number;
@@ -110,6 +110,21 @@ export async function createListing(input: NewListing): Promise<Listing> {
   const photo_paths = await Promise.all(
     input.photoUris.map((uri, i) => uploadPhoto(me, id, uri, i)),
   );
+  try {
+    return await insertListing(me, id, input, photo_paths);
+  } catch (e) {
+    // Don't leave orphan photos behind when the insert is rejected.
+    await supabase.storage.from(PHOTO_BUCKET).remove(photo_paths);
+    throw e;
+  }
+}
+
+async function insertListing(
+  me: string,
+  id: string,
+  input: NewListing,
+  photo_paths: string[],
+): Promise<Listing> {
   return unwrap(
     await supabase
       .from('listings')

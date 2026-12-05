@@ -1,3 +1,4 @@
+import { RETURN_AUTO_PAYOUT_HOURS } from '@grannlan/shared';
 import type { Enums, Tables } from '@/types/database';
 import { supabase } from '@/lib/supabase';
 import { unwrap } from './errors';
@@ -85,6 +86,7 @@ export function nextActions(loan: Loan, me: string) {
       (s === 'return_pending' &&
         isBorrower &&
         loan.lender_return_at !== null &&
-        Date.now() < new Date(loan.lender_return_at).getTime() + 48 * 3600 * 1000),
+        Date.now() <
+          new Date(loan.lender_return_at).getTime() + RETURN_AUTO_PAYOUT_HOURS * 3600 * 1000),
   };
 }

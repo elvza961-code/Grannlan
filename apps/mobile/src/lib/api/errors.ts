@@ -32,6 +32,7 @@ export const API_ERROR_CODES = [
   'too_many_open_posts',
   'post_not_found',
   'birth_date_already_set',
+  'invalid_birth_date',
 ] as const;
 export type ApiErrorCode = (typeof API_ERROR_CODES)[number] | 'unknown';
 
@@ -111,6 +112,7 @@ const messages: Record<ApiErrorCode, { sv: string; en: string }> = {
     sv: 'Födelsedatumet är redan sparat. Kontakta supporten för att ändra det.',
     en: 'Your birth date is already saved. Contact support to change it.',
   },
+  invalid_birth_date: { sv: 'Ange ett giltigt födelsedatum.', en: 'Enter a valid birth date.' },
   unknown: { sv: 'Något gick fel. Försök igen.', en: 'Something went wrong. Please try again.' },
 };
 
