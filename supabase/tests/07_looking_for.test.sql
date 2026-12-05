@@ -1,5 +1,5 @@
 begin;
-select plan(13);
+select plan(15);
 -- Test helpers (created inside the test transaction, rolled back at the end).
 create schema tests;
 grant usage on schema tests to anon, authenticated;
@@ -88,6 +88,13 @@ select throws_ok(format($$insert into wanted_posts (user_id, title) values (%L, 
 update wanted_posts set expires_at = now() + interval '1 year' where user_id = :'me';
 select ok((select expires_at < now() + interval '31 days' from wanted_posts where user_id = :'me'), 'users cannot extend expiry');
 select is((fulfill_wanted((select id from wanted_posts where user_id = :'me'))).status, 'fulfilled', 'owner marks post fulfilled');
+
+-- Reopening closed posts can't get past the 5-open cap.
+insert into wanted_posts (user_id, title) select :'me', 'Post ' || g from generate_series(1, 5) g;
+select throws_ok(format($$update wanted_posts set status = 'open' where user_id = %L and status = 'fulfilled'$$, :'me'),
+                 'P0001', 'too_many_open_posts', 'reopening respects the 5-open cap');
+select throws_ok(format($$update wanted_posts set needed_from = date '2020-01-01' where user_id = %L$$, :'me'),
+                 'P0001', 'start_in_past', 'needed_from cannot be moved into the past');
 
 select tests.as_user(:'unv');
 select throws_ok(format($$insert into wanted_posts (user_id, title) values (%L, 'Overifierad')$$, :'unv'),

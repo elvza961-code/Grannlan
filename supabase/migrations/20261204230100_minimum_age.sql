@@ -29,7 +29,7 @@ returns void language plpgsql security definer set search_path = public as $$
 begin
   if auth.uid() is null then raise exception 'not_authenticated'; end if;
   if p_birth_date is null or p_birth_date > public.today() or p_birth_date < date '1900-01-01' then
-    raise exception 'invalid_dates';
+    raise exception 'invalid_birth_date';
   end if;
   update public.profiles set birth_date = p_birth_date
    where id = auth.uid() and birth_date is null;
