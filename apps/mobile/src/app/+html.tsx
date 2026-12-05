@@ -3,8 +3,8 @@ import type { PropsWithChildren } from 'react';
 
 /**
  * Web-only document shell for static rendering. Adds the PWA manifest and icons from
- * design/brand. The manifest is Swedish (Grannlån) by default; a host that can read
- * Accept-Language may serve /manifest.en.webmanifest (Neighborrow) instead.
+ * design/brand. The manifest uses the Swedish name; an English manifest can be added
+ * once hosting can choose by Accept-Language (names live in brand.json).
  */
 export default function Root({ children }: PropsWithChildren) {
   return (

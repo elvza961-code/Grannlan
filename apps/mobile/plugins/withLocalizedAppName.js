@@ -1,13 +1,12 @@
 // Expo config plugin: localized Android launcher name.
-// Default (English and every other language): "Neighborrow". Swedish devices: "Grannlån".
-// iOS uses the "locales" key in app.json (see design/brand/README.md).
+// Names come from brand.json via app.config.js: the default name for English and every
+// other language, and the Swedish name for Swedish devices. iOS uses `locales` in app.config.js.
 const { withStringsXml, withDangerousMod, AndroidConfig } = require('expo/config-plugins');
 const fs = require('fs');
 const path = require('path');
 
-const NAMES = { default: 'Neighborrow', sv: 'Grannlån' };
-
-function withLocalizedAppName(config) {
+function withLocalizedAppName(config, { defaultName, svName }) {
+  const NAMES = { default: defaultName, sv: svName };
   config = withStringsXml(config, (c) => {
     c.modResults = AndroidConfig.Strings.setStringItem(
       [{ $: { name: 'app_name', translatable: 'true' }, _: NAMES.default }],

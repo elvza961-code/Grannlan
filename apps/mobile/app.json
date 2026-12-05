@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "Neighborrow",
+    "name": "GrannLan",
     "slug": "grannlan",
     "scheme": "grannlan",
     "version": "0.1.0",
@@ -30,13 +30,9 @@
       "output": "static",
       "favicon": "./assets/favicon.png"
     },
-    "plugins": ["expo-router", "./plugins/withLocalizedAppName"],
+    "plugins": ["expo-router"],
     "experiments": {
       "typedRoutes": true
-    },
-    "locales": {
-      "sv": "./locales/sv.json",
-      "en": "./locales/en.json"
     },
     "splash": {
       "image": "./assets/splash-icon.png",

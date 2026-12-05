@@ -852,7 +852,7 @@ Legal & launch · MVP · M3 · P1
 
 Harness · MVP · M3 · P1
 
-- [ ] Final icon and splash from design/brand; app name Grannlån on Swedish devices, Neighborrow elsewhere
+- [ ] Final icon and splash from design/brand; Swedish and English app names from apps/mobile/brand.json (English name to be chosen)
 - [ ] Production EAS builds and store submission profiles; production web hosting
 
 ### GL-76: Neighborhood-by-neighborhood launch plan
