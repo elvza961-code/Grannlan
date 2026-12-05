@@ -31,6 +31,10 @@ select id, 59.3050 + km / 111.19508, 18.0950
     ('00000000-0000-4000-a000-000000000005'::uuid, 5.2)
   ) as t(id, km);
 
+-- All personas are adults (18+ rule).
+update public.profiles set birth_date = date '1985-06-15'
+ where id::text like '00000000-0000-4000-a000-00000000000%';
+
 insert into public.listings (id, owner_id, item_type, title, description, condition, photo_paths,
                              available_from, available_to, estimated_value_sek)
 select l.id, l.owner, l.item_type, l.title, l.descr, l.cond::public.item_condition,
