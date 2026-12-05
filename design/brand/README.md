@@ -2,40 +2,13 @@
 
 The icon is a sand-coloured house with an amber points coin, on forest green (`#1E6B47`). The SVG masters are in this folder, and `png/` holds the exported files.
 
-## Localized name
+## App name
 
-| Device language                  | Name under the icon |
-| -------------------------------- | ------------------- |
-| Swedish (`sv`)                   | Grannlån            |
-| English and every other language | Neighborrow         |
+The app shows a Swedish name on Swedish devices and an English name everywhere else. Both names live only in `apps/mobile/brand.json` (`appNameSv`, `appNameEn`). `app.config.js` passes them to the iOS locales and to the Android plugin, so don't hard-code either name anywhere else. The English name is still being chosen.
 
-## Wiring (apps/mobile)
+## Wiring
 
-1. Copy `png/icon.png`, `png/splash-icon.png`, `png/favicon.png` and `png/android-icon-{foreground,background,monochrome}.png` over the files of the same name in `apps/mobile/assets/`.
-2. Copy `locales/` to `apps/mobile/locales/` and `withLocalizedAppName.js` to `apps/mobile/plugins/`.
-3. In `app.json`:
-
-```json
-{
-  "expo": {
-    "name": "Neighborrow",
-    "locales": { "sv": "./locales/sv.json", "en": "./locales/en.json" },
-    "ios": {
-      "infoPlist": { "CFBundleAllowMixedLocalizations": true, "CFBundleDevelopmentRegion": "en" }
-    },
-    "android": { "adaptiveIcon": { "backgroundColor": "#1E6B47" } },
-    "plugins": ["expo-router", "./plugins/withLocalizedAppName"]
-  }
-}
-```
-
-iOS reads `CFBundleDisplayName` from `locales/*.json`. On Android, the plugin sets `app_name` to Neighborrow and adds `values-sv/strings.xml` with Grannlån. Both changes need a new native build (`expo prebuild` or EAS); they don't show up in Expo Go.
-
-## Web
-
-- Copy `png/icon-192.png`, `png/icon-512.png`, `png/maskable-512.png` and `png/apple-touch-icon.png` to `apps/mobile/public/`, along with `favicon.svg`.
-- Serve `manifest.webmanifest` (Grannlån) by default and `manifest.en.webmanifest` (Neighborrow) to browsers whose `Accept-Language` doesn't start with `sv`. A static host can't choose between them, so it falls back to Grannlån.
-- The page `<title>` follows the in-app language setting.
+The harness has wired this in under GL-78 in `apps/mobile`: icons, splash, adaptive icon, `brand.json`, `app.config.js`, the plugin, and the web manifest with `favicon.svg` and `apple-touch-icon` in `public/`. This folder keeps only the SVG masters and the PNG exports.
 
 ## Sizes
 
