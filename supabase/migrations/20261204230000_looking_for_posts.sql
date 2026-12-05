@@ -27,24 +27,35 @@ create trigger wanted_posts_touch before update on public.wanted_posts
   for each row execute function public.touch_updated_at();
 
 -- Not security definer: current_user must be the caller's role so clients
--- can't move expires_at, while support (service role) can.
+-- can't move expires_at, while support (service role) can. The table CHECK
+-- keeps needed_to >= needed_from on every write.
+-- Banned-item rules (GL-46) will also apply here when moderation lands.
 create or replace function public.wanted_posts_guard()
 returns trigger language plpgsql set search_path = public as $$
 begin
-  if tg_op = 'INSERT' then
-    if not public.is_verified(new.user_id) then raise exception 'verification_required'; end if;
-    if (select count(*) from public.wanted_posts
-         where user_id = new.user_id and status = 'open' and expires_at > now()) >= 5 then
-      raise exception 'too_many_open_posts';
-    end if;
-    if new.needed_from is not null and new.needed_from < public.today() then
-      raise exception 'start_in_past';
-    end if;
-    new.expires_at := now() + interval '30 days';
-  elsif current_user in ('authenticated', 'anon') then
+  if tg_op = 'UPDATE' and current_user in ('authenticated', 'anon') then
     new.user_id := old.user_id;
     new.created_at := old.created_at;
     new.expires_at := old.expires_at;
+  end if;
+
+  -- Cap of 5 open posts, checked whenever a post becomes open.
+  if new.status = 'open' and (tg_op = 'INSERT' or old.status <> 'open') then
+    if (select count(*) from public.wanted_posts
+         where user_id = new.user_id and status = 'open' and expires_at > now()
+           and id <> new.id) >= 5 then
+      raise exception 'too_many_open_posts';
+    end if;
+  end if;
+
+  if tg_op = 'INSERT' then
+    if not public.is_verified(new.user_id) then raise exception 'verification_required'; end if;
+    new.expires_at := now() + interval '30 days';
+  end if;
+
+  if new.needed_from is distinct from (case when tg_op = 'UPDATE' then old.needed_from end)
+     and new.needed_from < public.today() then
+    raise exception 'start_in_past';
   end if;
   return new;
 end $$;
