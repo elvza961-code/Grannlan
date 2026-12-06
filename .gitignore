@@ -27,3 +27,7 @@ supabase/.temp/
 .DS_Store
 *.log
 *.pem
+
+# playwright
+test-results/
+playwright-report/
