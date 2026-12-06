@@ -122,9 +122,10 @@ t('Integration tests for ledger and concurrency (pgTAP)', 'QA', 'M1', ['No doubl
 t('End-to-end tests for the core loop', 'QA', 'M1', ['Sign up, list, search, request, accept, hand over, return, rate on web'], refs='AC-UX-2', deps='GL-42')
 t('UAT round with personas', 'QA', 'M2', ['Run docs/qa/uat-plan.md on staging; log findings as tickets'], deps='GL-9, GL-11')
 t('Store listings and privacy forms', 'LA', 'M3', ['App Store and Google Play listing copy, screenshots plan, privacy labels / data safety forms, age rating'], deps='GL-9', prio='P1')
-t('App icons, splash and production release builds', 'H', 'M3', ['Final icon and splash from design/brand; Swedish and English app names from apps/mobile/brand.json (English name to be chosen)', 'Production EAS builds and store submission profiles; production web hosting'], deps='GL-9, GL-12', prio='P1', id=78, status='In progress (icons and localized name in PR #2)')
+t('App icons, splash and production release builds', 'H', 'M3', ['Final icon and splash from design/brand; Swedish and English app names from apps/mobile/brand.json (Grannlån in Swedish, Nearlend in English)', 'Production EAS builds and store submission profiles; production web hosting'], deps='GL-9, GL-12', prio='P1', id=78, status='In progress (icons and localized name in PR #2)')
 t('Neighborhood-by-neighborhood launch plan', 'LA', 'M3', ['Pick the first neighborhood and a target of seeded real listings before opening', 'Invite flow, local outreach and success metrics (items per km², loans per week) per area', 'Criteria for opening the next neighborhood'], deps='GL-58, GL-70', prio='P0', id=76)
-t('Seed the first neighborhood with real listings', 'LA', 'M3', ['Target number of real listings in place before invitations go out', 'Admin tooling or script to onboard seed lenders'], deps='GL-76, GL-30', prio='P0', id=77)
+t('Seed the first neighborhood with real listings', 'LA', 'M3', ['Target number of real listings in place before invitations go out', 'Admin tooling or script to onboard seed lenders'], deps='GL-76, GL-30, GL-79', prio='P0', id=77)
+t('Fill in deferred company details and first neighbourhood', 'LA', 'M3', ['EZ Solutions org. number and postal address replace [TODO: ORG.NR] and [TODO: ADRESS] in the terms and privacy policy', 'First launch neighbourhood chosen', 'Tracked in docs/launch/TODO.md; deferred by Elvis on 2026-12-06', 'Blocks the public store release'], deps='GL-48', prio='P0', id=79)
 
 # number tickets
 n = 0
@@ -140,7 +141,7 @@ n = sum(len(e['tickets']) for e in epics)
 # listings, search within the distance cap, the loan flow with points, chat and settings,
 # plus what those need to work and to launch. Everything else is post-launch.
 MVP = {*range(1, 23), 24, 25, 26, 27, 30, 31, 32, 33, 34, 35, *range(36, 44), 44, 45, 46, 47, 48,
-       50, 51, 53, 54, 55, 58, 68, 69, 70, 71, *range(72, 79)}
+       50, 51, 53, 54, 55, 58, 68, 69, 70, 71, *range(72, 80)}
 for e in epics:
     for x in e['tickets']:
         num = int(x['id'][3:])

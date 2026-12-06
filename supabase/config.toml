@@ -1,0 +1,41 @@
+# Supabase CLI config. Only non-default settings are listed; see
+# https://supabase.com/docs/guides/local-development/cli/config
+project_id = "grannlan"
+
+[api]
+enabled = true
+port = 54321
+schemas = ["public", "graphql_public"]
+extra_search_path = ["public", "extensions"]
+max_rows = 1000
+
+[db]
+port = 54322
+major_version = 15
+
+[db.seed]
+enabled = true
+sql_paths = ["./seed.sql"]
+
+[auth]
+enabled = true
+site_url = "http://localhost:8081"
+additional_redirect_urls = ["grannlan://", "http://localhost:8081"]
+jwt_expiry = 3600
+enable_signup = true
+
+[auth.email]
+enable_signup = true
+enable_confirmations = true
+# Email OTP (6-digit code) is used by the app instead of magic links.
+otp_length = 6
+otp_expiry = 3600
+
+[auth.sms]
+# Phone verification. Enable and configure a provider (e.g. Twilio) in production.
+enable_signup = true
+enable_confirmations = true
+
+# Local testing: phone OTP for this number is always 123456.
+[auth.sms.test_otp]
+46700000000 = "123456"
