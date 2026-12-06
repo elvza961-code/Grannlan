@@ -4,13 +4,13 @@ The stack is still being chosen by the harness and fullstack roles. Tool names b
 
 ## Layers
 
-| Layer | Covers | Default tool | Runs |
-|---|---|---|---|
-| Unit | Pure logic: distance calc, date overlap, state transition table, catalog | Jest or Vitest | Every PR |
-| Integration | API + real Postgres: ledger, state machine, auth, authorization, concurrency | Jest/Vitest + Supertest against a Postgres container | Every PR |
-| E2E web | Main user journeys in a browser | Playwright | Every PR (smoke), nightly (full) |
-| E2E mobile | Main journeys on iOS and Android | Maestro | Nightly and before release |
-| Manual UAT | [uat-plan.md](uat-plan.md) | People on real devices | Before each release |
+| Layer       | Covers                                                                       | Default tool                                         | Runs                             |
+| ----------- | ---------------------------------------------------------------------------- | ---------------------------------------------------- | -------------------------------- |
+| Unit        | Pure logic: distance calc, date overlap, state transition table, catalog     | Jest or Vitest                                       | Every PR                         |
+| Integration | API + real Postgres: ledger, state machine, auth, authorization, concurrency | Jest/Vitest + Supertest against a Postgres container | Every PR                         |
+| E2E web     | Main user journeys in a browser                                              | Playwright                                           | Every PR (smoke), nightly (full) |
+| E2E mobile  | Main journeys on iOS and Android                                             | Maestro                                              | Nightly and before release       |
+| Manual UAT  | [uat-plan.md](uat-plan.md)                                                   | People on real devices                               | Before each release              |
 
 ## Must-have tests for the riskiest areas
 
@@ -29,6 +29,7 @@ The stack is still being chosen by the harness and fullstack roles. Tool names b
 ## How PRs are reviewed by QA
 
 QA reviews each feature PR against the IDs it claims. A review lists:
+
 - which AC IDs are covered by tests in the PR, and which are missing,
 - bugs found, each in the format below.
 
