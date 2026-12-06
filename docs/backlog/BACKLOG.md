@@ -852,7 +852,7 @@ Legal & launch · MVP · M3 · P1
 
 Harness · MVP · M3 · P1
 
-- [ ] Final icon and splash from design/brand; Swedish and English app names from apps/mobile/brand.json (English name to be chosen)
+- [ ] Final icon and splash from design/brand; Swedish and English app names from apps/mobile/brand.json (Grannlån in Swedish, Nearlend in English)
 - [ ] Production EAS builds and store submission profiles; production web hosting
 
 ### GL-76: Neighborhood-by-neighborhood launch plan
