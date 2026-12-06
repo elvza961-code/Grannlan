@@ -2,24 +2,24 @@
 
 > **These are drafts, not legal advice.** They were written from the product spec (`docs/SPEC.md`) and the QA acceptance criteria to give a lawyer something concrete to review. Have a Swedish lawyer review them before launch, especially the liability section of the terms and the retention periods in the privacy policy.
 
-| File | What it is | Shown in the app |
-| --- | --- | --- |
-| [`terms.sv.md`](terms.sv.md) / [`terms.en.md`](terms.en.md) | Terms of use (Användarvillkor) | Sign-up (must accept), Settings, loan screen |
+| File                                                                | What it is                              | Shown in the app                                                 |
+| ------------------------------------------------------------------- | --------------------------------------- | ---------------------------------------------------------------- |
+| [`terms.sv.md`](terms.sv.md) / [`terms.en.md`](terms.en.md)         | Terms of use (Användarvillkor)          | Sign-up (must accept), Settings, loan screen                     |
 | [`privacy.sv.md`](privacy.sv.md) / [`privacy.en.md`](privacy.en.md) | GDPR privacy policy (Integritetspolicy) | Sign-up (must accept), Settings, store listings, public web page |
-| [`faq.sv.md`](faq.sv.md) / [`faq.en.md`](faq.en.md) | FAQ (Vanliga frågor) | Settings and without signing in |
+| [`faq.sv.md`](faq.sv.md) / [`faq.en.md`](faq.en.md)                 | FAQ (Vanliga frågor)                    | Settings and without signing in                                  |
 
 The Swedish text is the binding version; the English text is a translation. Both say so.
 
 ## Placeholders to fill in before launch
 
-| Placeholder | Meaning |
-| --- | --- |
-| ~~`[BOLAGSNAMN]`~~ | Filled in: **EZ Solutions** |
-| `[TODO: ORG.NR]` | Organisationsnummer |
-| `[TODO: ADRESS]` | Postal address of the controller |
-| ~~`[KONTAKT-E-POST]`~~ | Filled in: **elvza961@gmail.com**. Consider a domain address before launch |
-| `[DATUM]` | Date the version takes effect |
-| `[E-POSTLEVERANTÖR]`, `[SMS-LEVERANTÖR]`, `[KARTLEVERANTÖR]`, `[FELRAPPORTERING]` | Processors not yet chosen (see the privacy policy's processor table) |
+| Placeholder                                                                       | Meaning                                                                    |
+| --------------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
+| ~~`[BOLAGSNAMN]`~~                                                                | Filled in: **EZ Solutions**                                                |
+| `[TODO: ORG.NR]`                                                                  | Organisationsnummer                                                        |
+| `[TODO: ADRESS]`                                                                  | Postal address of the controller                                           |
+| ~~`[KONTAKT-E-POST]`~~                                                            | Filled in: **elvza961@gmail.com**. Consider a domain address before launch |
+| `[DATUM]`                                                                         | Date the version takes effect                                              |
+| `[E-POSTLEVERANTÖR]`, `[SMS-LEVERANTÖR]`, `[KARTLEVERANTÖR]`, `[FELRAPPORTERING]` | Processors not yet chosen (see the privacy policy's processor table)       |
 
 ## Decisions these drafts assume (confirm or change)
 

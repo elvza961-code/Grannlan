@@ -18,19 +18,19 @@ EZ Solutions, org.nr [TODO: ORG.NR], [TODO: ADRESS], är personuppgiftsansvarig 
 
 ## 3. Vilka uppgifter behandlar vi och varför?
 
-| Uppgifter | Varför | Rättslig grund |
-| --- | --- | --- |
-| Namn, e-post, telefonnummer, profilbild | Skapa och logga in på kontot, visa din profil för andra användare, skicka engångskoder | Avtal (art. 6.1 b) |
-| Adress och de koordinater vi räknar fram ur den, eller den position du hämtar med "Hitta min plats" (GPS eller IP-adress) | Räkna avstånd till annonser och visa en ungefärlig plats. Adressen och positionen visas aldrig för andra | Avtal (art. 6.1 b). GPS används bara med din behörighet |
-| Annonser: bilder, titel, beskrivning, skick, tillgänglighet | Visa dina saker för grannar | Avtal (art. 6.1 b) |
-| Lån, förfrågningar, poängtransaktioner | Genomföra lån och föra poängbok | Avtal (art. 6.1 b) |
-| Chattmeddelanden | Låta parterna komma överens om lånet | Avtal (art. 6.1 b) |
-| Bilder vid överlämning och återlämning | Visa sakens skick om det uppstår en tvist | Avtal (art. 6.1 b) och berättigat intresse (art. 6.1 f) |
-| Betyg, anmälningar, blockeringar, tvister | Trygghet, moderering och tvistlösning | Berättigat intresse (art. 6.1 f): att hålla tjänsten säker |
-| Godkänd version av villkor och tidpunkt | Visa att du har godkänt villkoren | Avtal (art. 6.1 b) |
-| Push-token och notisinställningar | Skicka notiser om förfrågningar, meddelanden och påminnelser | Avtal (art. 6.1 b). Du kan stänga av notiser |
-| Teknisk data: IP-adress, enhetstyp, app-version, felrapporter, inloggningsloggar | Drift, säkerhet, felsökning och att förhindra missbruk (t.ex. flera konton) | Berättigat intresse (art. 6.1 f) |
-| BankID-verifiering (en gång, när den införs): namn och personnummer | Bekräfta att du är en verklig person ("Verifierad granne") och att varje person bara har ett konto. BankID används inte för daglig inloggning | Avtal (art. 6.1 b) och berättigat intresse (art. 6.1 f). Personnumret lagras krypterat eller som en hash och visas aldrig för andra |
+| Uppgifter                                                                                                                 | Varför                                                                                                                                        | Rättslig grund                                                                                                                      |
+| ------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| Namn, e-post, telefonnummer, profilbild                                                                                   | Skapa och logga in på kontot, visa din profil för andra användare, skicka engångskoder                                                        | Avtal (art. 6.1 b)                                                                                                                  |
+| Adress och de koordinater vi räknar fram ur den, eller den position du hämtar med "Hitta min plats" (GPS eller IP-adress) | Räkna avstånd till annonser och visa en ungefärlig plats. Adressen och positionen visas aldrig för andra                                      | Avtal (art. 6.1 b). GPS används bara med din behörighet                                                                             |
+| Annonser: bilder, titel, beskrivning, skick, tillgänglighet                                                               | Visa dina saker för grannar                                                                                                                   | Avtal (art. 6.1 b)                                                                                                                  |
+| Lån, förfrågningar, poängtransaktioner                                                                                    | Genomföra lån och föra poängbok                                                                                                               | Avtal (art. 6.1 b)                                                                                                                  |
+| Chattmeddelanden                                                                                                          | Låta parterna komma överens om lånet                                                                                                          | Avtal (art. 6.1 b)                                                                                                                  |
+| Bilder vid överlämning och återlämning                                                                                    | Visa sakens skick om det uppstår en tvist                                                                                                     | Avtal (art. 6.1 b) och berättigat intresse (art. 6.1 f)                                                                             |
+| Betyg, anmälningar, blockeringar, tvister                                                                                 | Trygghet, moderering och tvistlösning                                                                                                         | Berättigat intresse (art. 6.1 f): att hålla tjänsten säker                                                                          |
+| Godkänd version av villkor och tidpunkt                                                                                   | Visa att du har godkänt villkoren                                                                                                             | Avtal (art. 6.1 b)                                                                                                                  |
+| Push-token och notisinställningar                                                                                         | Skicka notiser om förfrågningar, meddelanden och påminnelser                                                                                  | Avtal (art. 6.1 b). Du kan stänga av notiser                                                                                        |
+| Teknisk data: IP-adress, enhetstyp, app-version, felrapporter, inloggningsloggar                                          | Drift, säkerhet, felsökning och att förhindra missbruk (t.ex. flera konton)                                                                   | Berättigat intresse (art. 6.1 f)                                                                                                    |
+| BankID-verifiering (en gång, när den införs): namn och personnummer                                                       | Bekräfta att du är en verklig person ("Verifierad granne") och att varje person bara har ett konto. BankID används inte för daglig inloggning | Avtal (art. 6.1 b) och berättigat intresse (art. 6.1 f). Personnumret lagras krypterat eller som en hash och visas aldrig för andra |
 
 Vi behandlar inga känsliga personuppgifter (art. 9) med avsikt. Skriv inte sådana uppgifter i annonser eller chatt.
 
@@ -57,31 +57,31 @@ Vi säljer aldrig personuppgifter.
 
 ### Personuppgiftsbiträden
 
-| Leverantör | Uppgift | Plats |
-| --- | --- | --- |
-| Supabase Inc. | Databas, inloggning, fillagring och serverfunktioner | Data lagras i EU (AWS, Stockholm, eu-north-1). Supabase kan komma åt data från tredje land för support; skyddas av EU:s standardavtalsklausuler |
-| Amazon Web Services (underbiträde till Supabase) | Servrar och lagring | EU |
-| [E-POSTLEVERANTÖR] | Utskick av e-post och engångskoder | [plats] |
-| [SMS-LEVERANTÖR] | SMS med engångskoder | [plats] |
-| Expo (650 Industries) samt Apple och Google | Leverans av push-notiser | USA; EU–US Data Privacy Framework och/eller standardavtalsklausuler |
-| [KARTLEVERANTÖR] | Kartvisning, omvandling av adress till koordinater och ungefärlig position från IP-adress | [plats] |
-| [FELRAPPORTERING] (om sådan används) | Kraschrapporter | [plats] |
-| Idura (tidigare Criipto) eller TIC Identity (när BankID införs) | Engångsverifiering med BankID | EU |
+| Leverantör                                                      | Uppgift                                                                                   | Plats                                                                                                                                           |
+| --------------------------------------------------------------- | ----------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| Supabase Inc.                                                   | Databas, inloggning, fillagring och serverfunktioner                                      | Data lagras i EU (AWS, Stockholm, eu-north-1). Supabase kan komma åt data från tredje land för support; skyddas av EU:s standardavtalsklausuler |
+| Amazon Web Services (underbiträde till Supabase)                | Servrar och lagring                                                                       | EU                                                                                                                                              |
+| [E-POSTLEVERANTÖR]                                              | Utskick av e-post och engångskoder                                                        | [plats]                                                                                                                                         |
+| [SMS-LEVERANTÖR]                                                | SMS med engångskoder                                                                      | [plats]                                                                                                                                         |
+| Expo (650 Industries) samt Apple och Google                     | Leverans av push-notiser                                                                  | USA; EU–US Data Privacy Framework och/eller standardavtalsklausuler                                                                             |
+| [KARTLEVERANTÖR]                                                | Kartvisning, omvandling av adress till koordinater och ungefärlig position från IP-adress | [plats]                                                                                                                                         |
+| [FELRAPPORTERING] (om sådan används)                            | Kraschrapporter                                                                           | [plats]                                                                                                                                         |
+| Idura (tidigare Criipto) eller TIC Identity (när BankID införs) | Engångsverifiering med BankID                                                             | EU                                                                                                                                              |
 
 När uppgifter överförs utanför EU/EES använder vi EU-kommissionens standardavtalsklausuler eller att mottagaren är certifierad enligt EU–US Data Privacy Framework.
 
 ## 6. Hur länge sparar vi uppgifterna?
 
-| Uppgifter | Lagringstid |
-| --- | --- |
-| Kontouppgifter, profil, adress | Så länge du har kontot |
-| Annonser | Tills du tar bort dem eller kontot |
-| Chatt och bilder från lån | Så länge kontot finns, högst 24 månader efter att lånet avslutades (förslag) |
-| Uppgifter i en tvist eller anmälan | 12 månader efter att ärendet avslutades (förslag) |
-| Poängtransaktioner | Sparas utan koppling till dig efter att kontot raderats, så att poängboken går ihop |
-| Avstängda konton: telefonnummer och BankID-hash | 24 månader, för att hindra att samma person registrerar sig igen (förslag) |
-| Tekniska loggar | 90 dagar (förslag) |
-| Säkerhetskopior | Skrivs över inom [30] dagar |
+| Uppgifter                                       | Lagringstid                                                                         |
+| ----------------------------------------------- | ----------------------------------------------------------------------------------- |
+| Kontouppgifter, profil, adress                  | Så länge du har kontot                                                              |
+| Annonser                                        | Tills du tar bort dem eller kontot                                                  |
+| Chatt och bilder från lån                       | Så länge kontot finns, högst 24 månader efter att lånet avslutades (förslag)        |
+| Uppgifter i en tvist eller anmälan              | 12 månader efter att ärendet avslutades (förslag)                                   |
+| Poängtransaktioner                              | Sparas utan koppling till dig efter att kontot raderats, så att poängboken går ihop |
+| Avstängda konton: telefonnummer och BankID-hash | 24 månader, för att hindra att samma person registrerar sig igen (förslag)          |
+| Tekniska loggar                                 | 90 dagar (förslag)                                                                  |
+| Säkerhetskopior                                 | Skrivs över inom [30] dagar                                                         |
 
 ## 7. Dina rättigheter
 

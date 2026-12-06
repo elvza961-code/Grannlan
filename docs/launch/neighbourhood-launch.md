@@ -6,12 +6,12 @@
 
 Choose an area where Elvis (or a founding member) has a real network, and where density is high enough that the auto radius stays small:
 
-| Criterion | Target |
-| --- | --- |
-| Density | Town or suburb (≥ 1,500 people per km²), so 2 km reaches about 19,000 people |
-| Housing | Villas, terraced houses or a large tenant/owner association (bostadsrättsförening): people with tools, sheds and garages |
-| Existing channels | A Facebook group, a housing association newsletter, a notice board, a local school or sports club |
-| Founding members | At least 10 people who agree to list items before launch |
+| Criterion         | Target                                                                                                                   |
+| ----------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| Density           | Town or suburb (≥ 1,500 people per km²), so 2 km reaches about 19,000 people                                             |
+| Housing           | Villas, terraced houses or a large tenant/owner association (bostadsrättsförening): people with tools, sheds and garages |
+| Existing channels | A Facebook group, a housing association newsletter, a notice board, a local school or sports club                        |
+| Founding members  | At least 10 people who agree to list items before launch                                                                 |
 
 ## 2. Opening threshold
 
@@ -39,14 +39,14 @@ The 12+ Google Play closed-test testers and TestFlight testers should be foundin
 
 Track weekly per neighbourhood. Move to the next neighbourhood when the first one has held these for four weeks:
 
-| Metric | Healthy |
-| --- | --- |
-| Share of searches where auto radius finds 20 items within 2 km | ≥ 80% |
-| Requests blocked by balance | ≤ 30% (the research simulation predicts about 29% with top-ups) |
-| Requests accepted within 48 h | ≥ 70% |
-| Loans per active member per month | ≥ 0.5 |
-| "Looking for" posts answered within a week | ≥ 50% |
-| Disputes per 100 loans | ≤ 3 |
+| Metric                                                         | Healthy                                                         |
+| -------------------------------------------------------------- | --------------------------------------------------------------- |
+| Share of searches where auto radius finds 20 items within 2 km | ≥ 80%                                                           |
+| Requests blocked by balance                                    | ≤ 30% (the research simulation predicts about 29% with top-ups) |
+| Requests accepted within 48 h                                  | ≥ 70%                                                           |
+| Loans per active member per month                              | ≥ 0.5                                                           |
+| "Looking for" posts answered within a week                     | ≥ 50%                                                           |
+| Disputes per 100 loans                                         | ≤ 3                                                             |
 
 ## 5. Next neighbourhoods
 

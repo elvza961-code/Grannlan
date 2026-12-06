@@ -20,19 +20,19 @@ EZ Solutions, company reg. no. [TODO: ORG.NR], [TODO: ADRESS], is the controller
 
 ## 3. What data we process and why
 
-| Data | Why | Legal basis |
-| --- | --- | --- |
-| Name, email, phone number, profile photo | Create and sign in to your account, show your profile to other users, send one-time codes | Contract (Art. 6(1)(b)) |
-| Address and the coordinates we derive from it, or the position you get with "Locate me" (GPS or IP address) | Calculate distance to listings and show an approximate location. The address and position are never shown to others | Contract (Art. 6(1)(b)). GPS is only used with your permission |
-| Listings: photos, title, description, condition, availability | Show your items to neighbours | Contract (Art. 6(1)(b)) |
-| Loans, requests, point transactions | Run loans and keep the points ledger | Contract (Art. 6(1)(b)) |
-| Chat messages | Let the parties arrange the loan | Contract (Art. 6(1)(b)) |
-| Handover and return photos | Show the item's condition if there is a dispute | Contract (Art. 6(1)(b)) and legitimate interest (Art. 6(1)(f)) |
-| Ratings, reports, blocks, disputes | Safety, moderation and dispute resolution | Legitimate interest (Art. 6(1)(f)): keeping the service safe |
-| Accepted terms version and time | Show that you accepted the terms | Contract (Art. 6(1)(b)) |
-| Push token and notification settings | Send notifications about requests, messages and reminders | Contract (Art. 6(1)(b)). You can turn notifications off |
-| Technical data: IP address, device type, app version, crash reports, sign-in logs | Operations, security, debugging and preventing abuse (e.g. multiple accounts) | Legitimate interest (Art. 6(1)(f)) |
-| BankID verification (once, when introduced): name and personal identity number | Confirm you are a real person ("Verified neighbour") and that each person has only one account. BankID is not used for everyday sign-in | Contract (Art. 6(1)(b)) and legitimate interest (Art. 6(1)(f)). The identity number is stored encrypted or as a hash and never shown to others |
+| Data                                                                                                        | Why                                                                                                                                     | Legal basis                                                                                                                                    |
+| ----------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| Name, email, phone number, profile photo                                                                    | Create and sign in to your account, show your profile to other users, send one-time codes                                               | Contract (Art. 6(1)(b))                                                                                                                        |
+| Address and the coordinates we derive from it, or the position you get with "Locate me" (GPS or IP address) | Calculate distance to listings and show an approximate location. The address and position are never shown to others                     | Contract (Art. 6(1)(b)). GPS is only used with your permission                                                                                 |
+| Listings: photos, title, description, condition, availability                                               | Show your items to neighbours                                                                                                           | Contract (Art. 6(1)(b))                                                                                                                        |
+| Loans, requests, point transactions                                                                         | Run loans and keep the points ledger                                                                                                    | Contract (Art. 6(1)(b))                                                                                                                        |
+| Chat messages                                                                                               | Let the parties arrange the loan                                                                                                        | Contract (Art. 6(1)(b))                                                                                                                        |
+| Handover and return photos                                                                                  | Show the item's condition if there is a dispute                                                                                         | Contract (Art. 6(1)(b)) and legitimate interest (Art. 6(1)(f))                                                                                 |
+| Ratings, reports, blocks, disputes                                                                          | Safety, moderation and dispute resolution                                                                                               | Legitimate interest (Art. 6(1)(f)): keeping the service safe                                                                                   |
+| Accepted terms version and time                                                                             | Show that you accepted the terms                                                                                                        | Contract (Art. 6(1)(b))                                                                                                                        |
+| Push token and notification settings                                                                        | Send notifications about requests, messages and reminders                                                                               | Contract (Art. 6(1)(b)). You can turn notifications off                                                                                        |
+| Technical data: IP address, device type, app version, crash reports, sign-in logs                           | Operations, security, debugging and preventing abuse (e.g. multiple accounts)                                                           | Legitimate interest (Art. 6(1)(f))                                                                                                             |
+| BankID verification (once, when introduced): name and personal identity number                              | Confirm you are a real person ("Verified neighbour") and that each person has only one account. BankID is not used for everyday sign-in | Contract (Art. 6(1)(b)) and legitimate interest (Art. 6(1)(f)). The identity number is stored encrypted or as a hash and never shown to others |
 
 We do not intentionally process special categories of data (Art. 9). Please do not write such information in listings or chat.
 
@@ -59,31 +59,31 @@ We never sell personal data.
 
 ### Processors
 
-| Provider | Task | Location |
-| --- | --- | --- |
-| Supabase Inc. | Database, sign-in, file storage and server functions | Data stored in the EU (AWS, Stockholm, eu-north-1). Supabase may access data from third countries for support; covered by EU Standard Contractual Clauses |
-| Amazon Web Services (Supabase sub-processor) | Servers and storage | EU |
-| [E-POSTLEVERANTÖR] | Sending email and one-time codes | [location] |
-| [SMS-LEVERANTÖR] | SMS one-time codes | [location] |
-| Expo (650 Industries) and Apple and Google | Delivering push notifications | USA; EU–US Data Privacy Framework and/or Standard Contractual Clauses |
-| [KARTLEVERANTÖR] | Map display, converting addresses to coordinates and approximate position from IP address | [location] |
-| [FELRAPPORTERING] (if used) | Crash reports | [location] |
-| Idura (formerly Criipto) or TIC Identity (when BankID is introduced) | One-time BankID verification | EU |
+| Provider                                                             | Task                                                                                      | Location                                                                                                                                                  |
+| -------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Supabase Inc.                                                        | Database, sign-in, file storage and server functions                                      | Data stored in the EU (AWS, Stockholm, eu-north-1). Supabase may access data from third countries for support; covered by EU Standard Contractual Clauses |
+| Amazon Web Services (Supabase sub-processor)                         | Servers and storage                                                                       | EU                                                                                                                                                        |
+| [E-POSTLEVERANTÖR]                                                   | Sending email and one-time codes                                                          | [location]                                                                                                                                                |
+| [SMS-LEVERANTÖR]                                                     | SMS one-time codes                                                                        | [location]                                                                                                                                                |
+| Expo (650 Industries) and Apple and Google                           | Delivering push notifications                                                             | USA; EU–US Data Privacy Framework and/or Standard Contractual Clauses                                                                                     |
+| [KARTLEVERANTÖR]                                                     | Map display, converting addresses to coordinates and approximate position from IP address | [location]                                                                                                                                                |
+| [FELRAPPORTERING] (if used)                                          | Crash reports                                                                             | [location]                                                                                                                                                |
+| Idura (formerly Criipto) or TIC Identity (when BankID is introduced) | One-time BankID verification                                                              | EU                                                                                                                                                        |
 
 When data is transferred outside the EU/EEA we rely on the European Commission's Standard Contractual Clauses or on the recipient's certification under the EU–US Data Privacy Framework.
 
 ## 6. How long we keep data
 
-| Data | Retention |
-| --- | --- |
-| Account data, profile, address | While you have the account |
-| Listings | Until you delete them or the account |
-| Chat and loan photos | While the account exists, at most 24 months after the loan ended (proposal) |
-| Data in a dispute or report | 12 months after the case was closed (proposal) |
-| Point transactions | Kept without any link to you after account deletion, so the ledger still adds up |
-| Banned accounts: phone number and BankID hash | 24 months, to stop the same person signing up again (proposal) |
-| Technical logs | 90 days (proposal) |
-| Backups | Overwritten within [30] days |
+| Data                                          | Retention                                                                        |
+| --------------------------------------------- | -------------------------------------------------------------------------------- |
+| Account data, profile, address                | While you have the account                                                       |
+| Listings                                      | Until you delete them or the account                                             |
+| Chat and loan photos                          | While the account exists, at most 24 months after the loan ended (proposal)      |
+| Data in a dispute or report                   | 12 months after the case was closed (proposal)                                   |
+| Point transactions                            | Kept without any link to you after account deletion, so the ledger still adds up |
+| Banned accounts: phone number and BankID hash | 24 months, to stop the same person signing up again (proposal)                   |
+| Technical logs                                | 90 days (proposal)                                                               |
+| Backups                                       | Overwritten within [30] days                                                     |
 
 ## 7. Your rights
 

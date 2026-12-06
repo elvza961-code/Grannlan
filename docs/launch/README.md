@@ -2,33 +2,33 @@
 
 > Drafts, not legal advice. Store rules were checked in December 2026 and change often: re-read the official pages before submitting.
 
-| File | Contents |
-| --- | --- |
-| [`listing-copy.md`](listing-copy.md) | Store name, subtitle, descriptions, keywords and screenshot plan (Swedish and English) |
-| [`app-store.md`](app-store.md) | iOS: App Privacy labels, age rating, review guidelines, permission strings, review notes |
-| [`google-play.md`](google-play.md) | Android: Data safety form, account deletion page, IARC rating, target audience |
+| File                                                 | Contents                                                                                                |
+| ---------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| [`listing-copy.md`](listing-copy.md)                 | Store name, subtitle, descriptions, keywords and screenshot plan (Swedish and English)                  |
+| [`app-store.md`](app-store.md)                       | iOS: App Privacy labels, age rating, review guidelines, permission strings, review notes                |
+| [`google-play.md`](google-play.md)                   | Android: Data safety form, account deletion page, IARC rating, target audience                          |
 | [`neighbourhood-launch.md`](neighbourhood-launch.md) | GL-76/GL-77: launch one neighbourhood at a time, opening threshold, seeding with real listings, metrics |
-| [`TODO.md`](TODO.md) | Deferred items: org. number, postal address, first neighbourhood |
-| [`check-lengths.py`](check-lengths.py) | Checks the listing copy against store character limits |
-| [`../legal/`](../legal/) | Terms of use, privacy policy and FAQ |
+| [`TODO.md`](TODO.md)                                 | Deferred items: org. number, postal address, first neighbourhood                                        |
+| [`check-lengths.py`](check-lengths.py)               | Checks the listing copy against store character limits                                                  |
+| [`../legal/`](../legal/)                             | Terms of use, privacy policy and FAQ                                                                    |
 
 ## Release blockers outside the code
 
 These must be done before the first store submission. Most of them have lead time.
 
-| # | Item | Owner | Lead time |
-| --- | --- | --- | --- |
-| 1 | Decide the legal entity (enskild firma or AB) and get an org. number | Elvis | Days to weeks |
-| 2 | D-U-N-S number (needed for organisation accounts on both stores) | Elvis | Up to ~2 weeks |
-| 3 | Apple Developer Program and Google Play Console accounts, DSA trader status on both | Elvis | Days |
-| 4 | Google Play closed test: 12+ testers for 14 days (personal accounts only) | Elvis + testers | 14 days minimum |
-| 5 | Domain and public web pages: privacy, terms, FAQ/support, account deletion | Fullstack | Days |
-| 6 | Supabase project in an EU region (eu-north-1) and the Supabase DPA accepted | Fullstack | Hours |
-| 7 | Choose email, SMS, map/geocoding and crash-reporting providers; sign their DPAs; fill the processor table | Fullstack + Elvis | Days |
-| 8 | Lawyer review of terms and privacy policy | Elvis | 1–3 weeks |
-| 9 | Record of processing activities (art. 30 register), short internal doc | Elvis | Hours |
-| 10 | Demo account with a fixed OTP and seeded listings for app review | Fullstack | Hours |
-| 11 | Screenshots and feature graphic | Design | Days |
+| #   | Item                                                                                                      | Owner             | Lead time       |
+| --- | --------------------------------------------------------------------------------------------------------- | ----------------- | --------------- |
+| 1   | Decide the legal entity (enskild firma or AB) and get an org. number                                      | Elvis             | Days to weeks   |
+| 2   | D-U-N-S number (needed for organisation accounts on both stores)                                          | Elvis             | Up to ~2 weeks  |
+| 3   | Apple Developer Program and Google Play Console accounts, DSA trader status on both                       | Elvis             | Days            |
+| 4   | Google Play closed test: 12+ testers for 14 days (personal accounts only)                                 | Elvis + testers   | 14 days minimum |
+| 5   | Domain and public web pages: privacy, terms, FAQ/support, account deletion                                | Fullstack         | Days            |
+| 6   | Supabase project in an EU region (eu-north-1) and the Supabase DPA accepted                               | Fullstack         | Hours           |
+| 7   | Choose email, SMS, map/geocoding and crash-reporting providers; sign their DPAs; fill the processor table | Fullstack + Elvis | Days            |
+| 8   | Lawyer review of terms and privacy policy                                                                 | Elvis             | 1–3 weeks       |
+| 9   | Record of processing activities (art. 30 register), short internal doc                                    | Elvis             | Hours           |
+| 10  | Demo account with a fixed OTP and seeded listings for app review                                          | Fullstack         | Hours           |
+| 11  | Screenshots and feature graphic                                                                           | Design            | Days            |
 
 ## Product requirements the stores and GDPR depend on
 

@@ -15,31 +15,31 @@
 
 General answers:
 
-| Question | Answer |
-| --- | --- |
-| Does your app collect or share any of the required user data types? | Yes |
-| Is all user data encrypted in transit? | Yes (HTTPS/TLS to Supabase) |
-| Do you provide a way for users to request that their data is deleted? | Yes: in the app and at the account deletion URL |
-| Data **shared** with third parties? | **No.** Transfers to processors (Supabase, email/SMS/push providers) acting on our behalf do not count as sharing |
+| Question                                                              | Answer                                                                                                            |
+| --------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| Does your app collect or share any of the required user data types?   | Yes                                                                                                               |
+| Is all user data encrypted in transit?                                | Yes (HTTPS/TLS to Supabase)                                                                                       |
+| Do you provide a way for users to request that their data is deleted? | Yes: in the app and at the account deletion URL                                                                   |
+| Data **shared** with third parties?                                   | **No.** Transfers to processors (Supabase, email/SMS/push providers) acting on our behalf do not count as sharing |
 
 Data types (all **collected**, **not shared**, **not optional** unless noted, purpose **App functionality** unless noted):
 
-| Category → type | Collected | Purpose / notes |
-| --- | --- | --- |
-| Location → Approximate location | Yes | Derived from the user's address or IP address to calculate distance |
-| Location → Precise location | Yes, **optional** | "Locate me" reads device GPS only when tapped. Not collected in the background |
-| Personal info → Name | Yes | |
-| Personal info → Email address | Yes | Also Account management |
-| Personal info → User IDs | Yes | Account management |
-| Personal info → Address | Yes | Never shown to others |
-| Personal info → Phone number | Yes | Account management (OTP) |
-| Messages → Other in-app messages | Yes | Chat between borrower and lender |
-| Photos and videos → Photos | Yes | Listings, profile, handover/return |
-| App activity → Other user-generated content | Yes | Listings, ratings, reports |
-| App activity → Other actions | Yes | Loans, points ledger |
-| App info and performance → Crash logs, Diagnostics | Only if crash reporting is added. Purpose: Analytics (Google's term for crash/diagnostics) | |
-| Device or other IDs | Yes, if push tokens are stored | Push notifications |
-| Financial info, Health, Contacts, Calendar, Audio, Files, Web browsing | No | |
+| Category → type                                                        | Collected                                                                                  | Purpose / notes                                                                |
+| ---------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ |
+| Location → Approximate location                                        | Yes                                                                                        | Derived from the user's address or IP address to calculate distance            |
+| Location → Precise location                                            | Yes, **optional**                                                                          | "Locate me" reads device GPS only when tapped. Not collected in the background |
+| Personal info → Name                                                   | Yes                                                                                        |                                                                                |
+| Personal info → Email address                                          | Yes                                                                                        | Also Account management                                                        |
+| Personal info → User IDs                                               | Yes                                                                                        | Account management                                                             |
+| Personal info → Address                                                | Yes                                                                                        | Never shown to others                                                          |
+| Personal info → Phone number                                           | Yes                                                                                        | Account management (OTP)                                                       |
+| Messages → Other in-app messages                                       | Yes                                                                                        | Chat between borrower and lender                                               |
+| Photos and videos → Photos                                             | Yes                                                                                        | Listings, profile, handover/return                                             |
+| App activity → Other user-generated content                            | Yes                                                                                        | Listings, ratings, reports                                                     |
+| App activity → Other actions                                           | Yes                                                                                        | Loans, points ledger                                                           |
+| App info and performance → Crash logs, Diagnostics                     | Only if crash reporting is added. Purpose: Analytics (Google's term for crash/diagnostics) |                                                                                |
+| Device or other IDs                                                    | Yes, if push tokens are stored                                                             | Push notifications                                                             |
+| Financial info, Health, Contacts, Calendar, Audio, Files, Web browsing | No                                                                                         |                                                                                |
 
 Ephemeral processing: no.
 
@@ -51,6 +51,7 @@ Google requires both:
 2. A **web page** (`https://grannlan.se/radera-konto`) where a user can request deletion **without reinstalling the app**. It must name the app and developer, list the steps, say what data is deleted and what is kept and for how long. Text for the page:
 
 > **Radera ditt GrannLån-konto**
+>
 > 1. Öppna GrannLån och gå till Inställningar → Radera konto, eller
 > 2. mejla elvza961@gmail.com från den e-postadress du registrerade dig med och skriv "Radera mitt konto".
 >
