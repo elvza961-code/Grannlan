@@ -2,7 +2,9 @@
 // Swedish devices show appNameSv, every other language shows appNameEn.
 const brand = require('./brand.json');
 
-const infoPlistNames = (name) => ({ CFBundleDisplayName: name, CFBundleName: name });
+// Nested under `ios` so these Info.plist keys are not also written to Android strings.xml
+// (Android lint rejects them as untranslated extras). Android names come from the plugin below.
+const infoPlistNames = (name) => ({ ios: { CFBundleDisplayName: name, CFBundleName: name } });
 
 module.exports = ({ config }) => ({
   ...config,
