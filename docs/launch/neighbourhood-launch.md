@@ -54,5 +54,5 @@ Expand to an **adjacent** area, so its 2 km radius overlaps the first and starts
 
 ## Open questions
 
-1. Which neighbourhood is first?
+1. **TODO (deferred by Elvis 2026-12-06):** which neighbourhood is first? Tracked in `docs/launch/TODO.md`.
 2. Does the app gate requests until the threshold is met (needs a small feature in GL-58 / search), or is the threshold only an internal go/no-go for marketing?

@@ -6,7 +6,7 @@ Version: [DATUM] · Gäller från: [DATUM]
 
 ## 1. Vem ansvarar för dina uppgifter?
 
-EZ Solutions, org.nr [ORG.NR], [ADRESS], är personuppgiftsansvarig för behandlingen i GrannLån. Frågor om integritet: elvza961@gmail.com.
+EZ Solutions, org.nr [TODO: ORG.NR], [TODO: ADRESS], är personuppgiftsansvarig för behandlingen i GrannLån. Frågor om integritet: elvza961@gmail.com.
 
 ## 2. Kort sammanfattning
 

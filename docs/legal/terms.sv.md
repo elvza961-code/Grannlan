@@ -6,7 +6,7 @@ Version: [DATUM] · Gäller från: [DATUM]
 
 ## 1. Om GrannLån
 
-GrannLån är en tjänst där grannar lånar ut och lånar saker av varandra och betalar med poäng i stället för pengar. Tjänsten drivs av EZ Solutions, org.nr [ORG.NR], [ADRESS] ("GrannLån", "vi"). Kontakt: elvza961@gmail.com.
+GrannLån är en tjänst där grannar lånar ut och lånar saker av varandra och betalar med poäng i stället för pengar. Tjänsten drivs av EZ Solutions, org.nr [TODO: ORG.NR], [TODO: ADRESS] ("GrannLån", "vi"). Kontakt: elvza961@gmail.com.
 
 Genom att skapa ett konto godkänner du dessa villkor och bekräftar att du har läst vår [integritetspolicy](privacy.sv.md).
 

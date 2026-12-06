@@ -8,7 +8,7 @@ This is a translation. If the Swedish and English versions differ, the Swedish v
 
 ## 1. About GrannLån
 
-GrannLån is a service where neighbours lend and borrow things from each other and pay with points instead of money. The service is run by EZ Solutions, company reg. no. [ORG.NR], [ADRESS] ("GrannLån", "we"). Contact: elvza961@gmail.com.
+GrannLån is a service where neighbours lend and borrow things from each other and pay with points instead of money. The service is run by EZ Solutions, company reg. no. [TODO: ORG.NR], [TODO: ADRESS] ("GrannLån", "we"). Contact: elvza961@gmail.com.
 
 By creating an account you accept these terms and confirm that you have read our [privacy policy](privacy.en.md).
 

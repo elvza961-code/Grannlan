@@ -15,8 +15,8 @@ The Swedish text is the binding version; the English text is a translation. Both
 | Placeholder | Meaning |
 | --- | --- |
 | ~~`[BOLAGSNAMN]`~~ | Filled in: **EZ Solutions** |
-| `[ORG.NR]` | Organisationsnummer |
-| `[ADRESS]` | Postal address of the controller |
+| `[TODO: ORG.NR]` | Organisationsnummer |
+| `[TODO: ADRESS]` | Postal address of the controller |
 | ~~`[KONTAKT-E-POST]`~~ | Filled in: **elvza961@gmail.com**. Consider a domain address before launch |
 | `[DATUM]` | Date the version takes effect |
 | `[E-POSTLEVERANTÖR]`, `[SMS-LEVERANTÖR]`, `[KARTLEVERANTÖR]`, `[FELRAPPORTERING]` | Processors not yet chosen (see the privacy policy's processor table) |

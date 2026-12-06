@@ -8,6 +8,7 @@
 | [`app-store.md`](app-store.md) | iOS: App Privacy labels, age rating, review guidelines, permission strings, review notes |
 | [`google-play.md`](google-play.md) | Android: Data safety form, account deletion page, IARC rating, target audience |
 | [`neighbourhood-launch.md`](neighbourhood-launch.md) | GL-76/GL-77: launch one neighbourhood at a time, opening threshold, seeding with real listings, metrics |
+| [`TODO.md`](TODO.md) | Deferred items: org. number, postal address, first neighbourhood |
 | [`check-lengths.py`](check-lengths.py) | Checks the listing copy against store character limits |
 | [`../legal/`](../legal/) | Terms of use, privacy policy and FAQ |
 
@@ -49,7 +50,7 @@ Launch one neighbourhood at a time and seed it with real listings before opening
 
 ## Open questions for Elvis
 
-1. EZ Solutions: organisation number and postal address for `[ORG.NR]` and `[ADRESS]`. Is EZ Solutions registered (enskild firma or AB)? Store accounts and DSA trader status need the registered details.
+1. EZ Solutions: organisation number and postal address for `[TODO: ORG.NR]` and `[TODO: ADRESS]`. Is EZ Solutions registered (enskild firma or AB)? Store accounts and DSA trader status need the registered details.
 2. Consider a domain email (e.g. `hej@grannlan.se`) instead of a personal Gmail address before launch; the published address appears on store pages.
 3. BankID: required for every new account, or optional for a "Verified neighbour" badge? The terms allow either.
 4. Retention periods marked "(förslag)" in the privacy policy.

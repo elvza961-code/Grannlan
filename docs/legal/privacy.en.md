@@ -8,7 +8,7 @@ This is a translation. If the Swedish and English versions differ, the Swedish v
 
 ## 1. Who is responsible for your data?
 
-EZ Solutions, company reg. no. [ORG.NR], [ADRESS], is the controller for processing in GrannLån. Privacy questions: elvza961@gmail.com.
+EZ Solutions, company reg. no. [TODO: ORG.NR], [TODO: ADRESS], is the controller for processing in GrannLån. Privacy questions: elvza961@gmail.com.
 
 ## 2. In short
 
